@@ -1,0 +1,46 @@
+# k6 smoke on LocalStack: functional checks only, NOT a performance result
+# image grafana/k6:2.4.0, exit code 0
+
+
+
+  â–ˆ THRESHOLDS 
+
+    checks
+    âœ“ 'rate==1.0' rate=100.00%
+
+    http_req_failed
+    âœ“ 'rate==0' rate=0.00%
+
+
+  â–ˆ TOTAL RESULTS 
+
+    checks_total.......: 140     34.662651/s
+    checks_succeeded...: 100.00% 140 out of 140
+    checks_failed......: 0.00%   0 out of 140
+
+    âœ“ claim: 200
+    âœ“ claim: right id
+    âœ“ claim: no member name (PHI)
+    âœ“ no key: 401
+    âœ“ batch: 200
+    âœ“ batch: COMPLETE
+    âœ“ unknown claim: 404
+
+    HTTP
+    http_req_duration..............: avg=99.87ms  min=24.29ms  med=45.74ms max=2.23s p(90)=59.71ms  p(95)=71.19ms
+      { expected_response:true }...: avg=99.87ms  min=24.29ms  med=45.74ms max=2.23s p(90)=59.71ms  p(95)=71.19ms
+    http_req_failed................: 0.00% 0 out of 80
+    http_reqs......................: 80    19.807229/s
+
+    EXECUTION
+    iteration_duration.............: avg=401.34ms min=156.98ms med=181.6ms max=2.38s p(90)=422.84ms p(95)=2.35s  
+    iterations.....................: 20    4.951807/s
+    vus............................: 2     min=2       max=2
+    vus_max........................: 2     min=2       max=2
+
+    NETWORK
+    data_received..................: 43 kB 11 kB/s
+    data_sent......................: 14 kB 3.4 kB/s
+
+
+

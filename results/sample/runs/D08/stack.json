@@ -1,0 +1,24 @@
+{
+  "target": "localstack",
+  "region": "us-east-1",
+  "stack": "claims-lab",
+  "defects": [
+    "D08"
+  ],
+  "allow_chaos": "true",
+  "deploy_seconds": 16.8,
+  "outputs": {
+    "ApiId": "esx8jbo80m",
+    "ApiKeySecretArn": "arn:aws:secretsmanager:us-east-1:000000000000:secret:claims-lab/api-key-bEkwtL",
+    "ApiStage": "lab",
+    "BatchesTableName": "claims-lab-batches",
+    "ClaimsTableName": "claims-lab-claims",
+    "InboundBucketName": "claims-lab-inbound-000000000000-us-east-1",
+    "IntakeDLQUrl": "http://sqs.us-east-1.localhost.localstack.cloud:4566/000000000000/claims-lab-intake-dlq",
+    "IntakeQueueUrl": "http://sqs.us-east-1.localhost.localstack.cloud:4566/000000000000/claims-lab-intake",
+    "LoadCompleteTopicArn": "arn:aws:sns:us-east-1:000000000000:claims-lab-load-complete",
+    "NightlySummaryRuleName": "claims-lab-nightly-summary",
+    "RejectsQueueUrl": "http://sqs.us-east-1.localhost.localstack.cloud:4566/000000000000/claims-lab-rejects",
+    "ReportsBucketName": "claims-lab-reports-000000000000-us-east-1"
+  }
+}

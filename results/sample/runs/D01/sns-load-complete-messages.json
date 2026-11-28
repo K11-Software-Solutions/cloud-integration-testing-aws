@@ -1,0 +1,90 @@
+[
+  {
+    "batch_id": "3336f1-e2e",
+    "correlation_id": "corr-bb792b879a7c465186185032df19ba7f",
+    "received": 26,
+    "loaded": 20,
+    "rejected": 6,
+    "load_date": "2026-11-28"
+  },
+  {
+    "batch_id": "3336f1-transient-failure",
+    "correlation_id": "corr-49f0d3d0691a4ecc9576a3ccd7129239",
+    "received": 4,
+    "loaded": 4,
+    "rejected": 0,
+    "load_date": "2026-11-28"
+  },
+  {
+    "batch_id": "3336f1-timeout-first-attempt",
+    "correlation_id": "corr-9a942a173e9c4f25b6202dc566b715dc",
+    "received": 4,
+    "loaded": 4,
+    "rejected": 0,
+    "load_date": "2026-11-28"
+  },
+  {
+    "batch_id": "3336f1-duplicate-event",
+    "correlation_id": "corr-bf74cae6beb14e2bbb5849bfa8e2bcab",
+    "received": 8,
+    "loaded": 6,
+    "rejected": 2,
+    "load_date": "2026-11-28"
+  },
+  {
+    "batch_id": "3336f1-duplicate-event",
+    "correlation_id": "corr-bf74cae6beb14e2bbb5849bfa8e2bcab",
+    "received": 8,
+    "loaded": 6,
+    "rejected": 2,
+    "load_date": "2026-11-28"
+  },
+  {
+    "batch_id": "3336f1-duplicate-event",
+    "correlation_id": "corr-bf74cae6beb14e2bbb5849bfa8e2bcab",
+    "received": 8,
+    "loaded": 6,
+    "rejected": 2,
+    "load_date": "2026-11-28"
+  },
+  {
+    "batch_id": "3336f1-same-file-twice",
+    "correlation_id": "corr-2927b48255b446028ea2117a7fa9b47d",
+    "received": 6,
+    "loaded": 5,
+    "rejected": 1,
+    "load_date": "2026-11-28"
+  },
+  {
+    "batch_id": "3336f1-same-file-twice",
+    "correlation_id": "corr-2927b48255b446028ea2117a7fa9b47d",
+    "received": 6,
+    "loaded": 5,
+    "rejected": 1,
+    "load_date": "2026-11-28"
+  },
+  {
+    "batch_id": "3336f1-same-file-twice",
+    "correlation_id": "corr-2927b48255b446028ea2117a7fa9b47d",
+    "received": 6,
+    "loaded": 5,
+    "rejected": 1,
+    "load_date": "2026-11-28"
+  },
+  {
+    "batch_id": "3336f1-correction",
+    "correlation_id": "corr-98d7cdca652b4960a4f13bda9c9950ec",
+    "received": 4,
+    "loaded": 4,
+    "rejected": 0,
+    "load_date": "2026-11-28"
+  },
+  {
+    "batch_id": "3336f1-correction",
+    "correlation_id": "corr-98d7cdca652b4960a4f13bda9c9950ec",
+    "received": 4,
+    "loaded": 4,
+    "rejected": 0,
+    "load_date": "2026-11-28"
+  }
+]

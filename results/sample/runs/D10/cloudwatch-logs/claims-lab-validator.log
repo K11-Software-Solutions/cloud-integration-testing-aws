@@ -1,0 +1,115 @@
+17:11:50  START RequestId: f29b1278-4ff6-4c03-abb0-ea75d153daf9 Version: $LATEST
+17:11:50  END RequestId: f29b1278-4ff6-4c03-abb0-ea75d153daf9
+17:11:50  REPORT RequestId: f29b1278-4ff6-4c03-abb0-ea75d153daf9	Duration: 1.75 ms	Billed Duration: 2 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+17:12:05  START RequestId: bff89323-11cb-42b2-83a6-22d0193a08f8 Version: $LATEST
+17:12:05  {"ts": "2026-11-28T17:12:04.966+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "3942ae-poison-not-utf8", "attempt": 1, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/3942ae-poison-not-utf8.csv", "size_bytes": 33}
+17:12:05  {"ts": "2026-11-28T17:12:04.995+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "3942ae-poison-not-utf8", "attempt": 1, "error_type": "PoisonFile", "error": "file is not UTF-8 text (invalid start byte at byte 0)"}
+17:12:05  END RequestId: bff89323-11cb-42b2-83a6-22d0193a08f8
+17:12:05  REPORT RequestId: bff89323-11cb-42b2-83a6-22d0193a08f8	Duration: 196.94 ms	Billed Duration: 197 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+17:12:06  START RequestId: 0ecd4d77-9e37-4ecd-9577-f45588ab277f Version: $LATEST
+17:12:06  {"ts": "2026-11-28T17:12:06.020+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "3942ae-poison-missing-columns", "attempt": 1, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/3942ae-poison-missing-columns.csv", "size_bytes": 37}
+17:12:06  {"ts": "2026-11-28T17:12:06.032+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "3942ae-poison-missing-columns", "attempt": 1, "error_type": "PoisonFile", "error": "required column(s) missing: claim_id, member_name, member_dob, provider_id, service_date, place_of_service, procedure_code"}
+17:12:06  END RequestId: 0ecd4d77-9e37-4ecd-9577-f45588ab277f
+17:12:06  REPORT RequestId: 0ecd4d77-9e37-4ecd-9577-f45588ab277f	Duration: 17.87 ms	Billed Duration: 18 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+17:12:07  START RequestId: 79e303db-622f-4f82-87e0-476a8ea78830 Version: $LATEST
+17:12:07  {"ts": "2026-11-28T17:12:07.055+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "3942ae-transient-failure", "attempt": 1, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/3942ae-transient-failure.csv", "size_bytes": 445}
+17:12:07  {"ts": "2026-11-28T17:12:07.085+00:00", "level": "WARNING", "function": "validator", "message": "chaos: failing the first attempt on purpose", "batch_id": "3942ae-transient-failure", "attempt": 1}
+17:12:07  {"ts": "2026-11-28T17:12:07.086+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "3942ae-transient-failure", "attempt": 1, "error_type": "RuntimeError", "error": "chaos: simulated downstream failure on attempt 1"}
+17:12:07  END RequestId: 79e303db-622f-4f82-87e0-476a8ea78830
+17:12:07  REPORT RequestId: 79e303db-622f-4f82-87e0-476a8ea78830	Duration: 36.80 ms	Billed Duration: 37 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+17:12:13  START RequestId: ab8f4bc6-eed5-49d1-a7a7-265787e4db5d Version: $LATEST
+17:12:13  {"ts": "2026-11-28T17:12:08.108+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "3942ae-timeout-first-attempt", "attempt": 1, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/3942ae-timeout-first-attempt.csv", "size_bytes": 447}
+17:12:13  {"ts": "2026-11-28T17:12:08.119+00:00", "level": "WARNING", "function": "validator", "message": "chaos: sleeping past the function timeout on purpose", "batch_id": "3942ae-timeout-first-attempt", "attempt": 1}
+17:12:13  END RequestId: ab8f4bc6-eed5-49d1-a7a7-265787e4db5d
+17:12:13  REPORT RequestId: ab8f4bc6-eed5-49d1-a7a7-265787e4db5d	Duration: 5000.00 ms	Billed Duration: 5000 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+17:12:14  START RequestId: a5c6209f-01ea-42eb-9d65-b52bf07a8ef7 Version: $LATEST
+17:12:14  {"ts": "2026-11-28T17:12:14.434+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "3942ae-e2e", "attempt": 1, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/3942ae-e2e.csv", "size_bytes": 2275}
+17:12:14  {"ts": "2026-11-28T17:12:14.635+00:00", "level": "INFO", "function": "validator", "message": "claims written", "batch_id": "3942ae-e2e", "attempt": 1, "loaded": 20}
+17:12:14  {"ts": "2026-11-28T17:12:14.642+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "batch_id": "3942ae-e2e", "attempt": 1, "row_number": 2, "claim_id": "CLM-65631870", "reasons": ["INVALID_MEMBER_ID"]}
+17:12:14  {"ts": "2026-11-28T17:12:14.648+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "batch_id": "3942ae-e2e", "attempt": 1, "row_number": 3, "claim_id": "CLM-42726534", "reasons": ["INVALID_PROVIDER_ID"]}
+17:12:14  {"ts": "2026-11-28T17:12:14.653+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "batch_id": "3942ae-e2e", "attempt": 1, "row_number": 8, "claim_id": "CLM-80871325", "reasons": ["PAID_AMOUNT_MORE_THAN_2_DECIMALS"]}
+17:12:14  {"ts": "2026-11-28T17:12:14.659+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "batch_id": "3942ae-e2e", "attempt": 1, "row_number": 14, "claim_id": "CLM-44058922", "reasons": ["SERVICE_DATE_IN_FUTURE"]}
+17:12:14  {"ts": "2026-11-28T17:12:14.666+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "batch_id": "3942ae-e2e", "attempt": 1, "row_number": 19, "claim_id": "CLM-57164522", "reasons": ["PAID_AMOUNT_OUT_OF_RANGE"]}
+17:12:14  {"ts": "2026-11-28T17:12:14.672+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "batch_id": "3942ae-e2e", "attempt": 1, "row_number": 20, "claim_id": "CLM-10615222", "reasons": ["UNKNOWN_PLACE_OF_SERVICE"]}
+17:12:14  {"ts": "2026-11-28T17:12:14.701+00:00", "level": "INFO", "function": "validator", "message": "load complete", "batch_id": "3942ae-e2e", "attempt": 1, "received": 26, "loaded": 20, "rejected": 6}
+17:12:14  END RequestId: a5c6209f-01ea-42eb-9d65-b52bf07a8ef7
+17:12:14  REPORT RequestId: a5c6209f-01ea-42eb-9d65-b52bf07a8ef7	Duration: 568.06 ms	Billed Duration: 569 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+17:12:35  START RequestId: 4b8a4158-23e9-4111-87db-2f16b85143dd Version: $LATEST
+17:12:35  {"ts": "2026-11-28T17:12:35.296+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "3942ae-poison-not-utf8", "attempt": 2, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/3942ae-poison-not-utf8.csv", "size_bytes": 33}
+17:12:35  {"ts": "2026-11-28T17:12:35.310+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "3942ae-poison-not-utf8", "attempt": 2, "error_type": "PoisonFile", "error": "file is not UTF-8 text (invalid start byte at byte 0)"}
+17:12:35  END RequestId: 4b8a4158-23e9-4111-87db-2f16b85143dd
+17:12:35  REPORT RequestId: 4b8a4158-23e9-4111-87db-2f16b85143dd	Duration: 20.38 ms	Billed Duration: 21 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+17:12:36  START RequestId: 85318a23-b306-4dcb-aeb0-038ce5211f8d Version: $LATEST
+17:12:36  {"ts": "2026-11-28T17:12:36.332+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "3942ae-poison-missing-columns", "attempt": 2, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/3942ae-poison-missing-columns.csv", "size_bytes": 37}
+17:12:36  {"ts": "2026-11-28T17:12:36.365+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "3942ae-poison-missing-columns", "attempt": 2, "error_type": "PoisonFile", "error": "required column(s) missing: claim_id, member_name, member_dob, provider_id, service_date, place_of_service, procedure_code"}
+17:12:36  END RequestId: 85318a23-b306-4dcb-aeb0-038ce5211f8d
+17:12:36  REPORT RequestId: 85318a23-b306-4dcb-aeb0-038ce5211f8d	Duration: 38.12 ms	Billed Duration: 39 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+17:12:38  START RequestId: 4190b524-5005-4b80-aac0-4563deb892f8 Version: $LATEST
+17:12:38  {"ts": "2026-11-28T17:12:38.035+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "3942ae-transient-failure", "attempt": 2, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/3942ae-transient-failure.csv", "size_bytes": 445}
+17:12:38  {"ts": "2026-11-28T17:12:38.101+00:00", "level": "INFO", "function": "validator", "message": "claims written", "batch_id": "3942ae-transient-failure", "attempt": 2, "loaded": 4}
+17:12:38  {"ts": "2026-11-28T17:12:38.130+00:00", "level": "INFO", "function": "validator", "message": "load complete", "batch_id": "3942ae-transient-failure", "attempt": 2, "received": 4, "loaded": 4, "rejected": 0}
+17:12:38  END RequestId: 4190b524-5005-4b80-aac0-4563deb892f8
+17:12:38  REPORT RequestId: 4190b524-5005-4b80-aac0-4563deb892f8	Duration: 99.12 ms	Billed Duration: 100 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+17:12:39  START RequestId: 0540d5fc-3c43-451e-b0c1-0a857a50689d Version: $LATEST
+17:12:39  {"ts": "2026-11-28T17:12:39.156+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "3942ae-timeout-first-attempt", "attempt": 2, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/3942ae-timeout-first-attempt.csv", "size_bytes": 447}
+17:12:39  {"ts": "2026-11-28T17:12:39.241+00:00", "level": "INFO", "function": "validator", "message": "claims written", "batch_id": "3942ae-timeout-first-attempt", "attempt": 2, "loaded": 4}
+17:12:39  {"ts": "2026-11-28T17:12:39.263+00:00", "level": "INFO", "function": "validator", "message": "load complete", "batch_id": "3942ae-timeout-first-attempt", "attempt": 2, "received": 4, "loaded": 4, "rejected": 0}
+17:12:39  END RequestId: 0540d5fc-3c43-451e-b0c1-0a857a50689d
+17:12:39  REPORT RequestId: 0540d5fc-3c43-451e-b0c1-0a857a50689d	Duration: 112.85 ms	Billed Duration: 113 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+17:13:15  START RequestId: dcb1d612-c215-4ea5-a288-286b2f5eb461 Version: $LATEST
+17:13:15  {"ts": "2026-11-28T17:13:15.492+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "3942ae-poison-not-utf8", "attempt": 3, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/3942ae-poison-not-utf8.csv", "size_bytes": 33}
+17:13:15  {"ts": "2026-11-28T17:13:15.513+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "3942ae-poison-not-utf8", "attempt": 3, "error_type": "PoisonFile", "error": "file is not UTF-8 text (invalid start byte at byte 0)"}
+17:13:15  END RequestId: dcb1d612-c215-4ea5-a288-286b2f5eb461
+17:13:15  REPORT RequestId: dcb1d612-c215-4ea5-a288-286b2f5eb461	Duration: 27.75 ms	Billed Duration: 28 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+17:13:16  START RequestId: 59ab599d-5820-478c-8fc7-9e0115a44981 Version: $LATEST
+17:13:16  {"ts": "2026-11-28T17:13:16.535+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "3942ae-poison-missing-columns", "attempt": 3, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/3942ae-poison-missing-columns.csv", "size_bytes": 37}
+17:13:16  {"ts": "2026-11-28T17:13:16.567+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "3942ae-poison-missing-columns", "attempt": 3, "error_type": "PoisonFile", "error": "required column(s) missing: claim_id, member_name, member_dob, provider_id, service_date, place_of_service, procedure_code"}
+17:13:16  END RequestId: 59ab599d-5820-478c-8fc7-9e0115a44981
+17:13:16  REPORT RequestId: 59ab599d-5820-478c-8fc7-9e0115a44981	Duration: 37.53 ms	Billed Duration: 38 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+17:14:03  START RequestId: c706c9b9-9b55-4959-ad64-0ffe0169dadc Version: $LATEST
+17:14:03  {"ts": "2026-11-28T17:14:03.634+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "3942ae-duplicate-event", "attempt": 1, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/3942ae-duplicate-event.csv", "size_bytes": 783}
+17:14:03  {"ts": "2026-11-28T17:14:03.708+00:00", "level": "INFO", "function": "validator", "message": "claims written", "batch_id": "3942ae-duplicate-event", "attempt": 1, "loaded": 6}
+17:14:03  {"ts": "2026-11-28T17:14:03.712+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "batch_id": "3942ae-duplicate-event", "attempt": 1, "row_number": 3, "claim_id": "CLM-85373969", "reasons": ["INVALID_MEMBER_ID"]}
+17:14:03  {"ts": "2026-11-28T17:14:03.715+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "batch_id": "3942ae-duplicate-event", "attempt": 1, "row_number": 8, "claim_id": "CLM-11153836", "reasons": ["UNKNOWN_PLACE_OF_SERVICE"]}
+17:14:03  {"ts": "2026-11-28T17:14:03.734+00:00", "level": "INFO", "function": "validator", "message": "load complete", "batch_id": "3942ae-duplicate-event", "attempt": 1, "received": 8, "loaded": 6, "rejected": 2}
+17:14:03  END RequestId: c706c9b9-9b55-4959-ad64-0ffe0169dadc
+17:14:03  REPORT RequestId: c706c9b9-9b55-4959-ad64-0ffe0169dadc	Duration: 105.82 ms	Billed Duration: 106 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+17:14:06  START RequestId: 2896a5b7-effc-4c0c-b6a5-c7546a2adfea Version: $LATEST
+17:14:06  {"ts": "2026-11-28T17:14:06.115+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "3942ae-duplicate-event", "attempt": 1, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/3942ae-duplicate-event.csv", "size_bytes": 783}
+17:14:06  {"ts": "2026-11-28T17:14:06.127+00:00", "level": "INFO", "function": "validator", "message": "duplicate event: batch already loaded or in progress, skipping", "batch_id": "3942ae-duplicate-event", "attempt": 1}
+17:14:06  END RequestId: 2896a5b7-effc-4c0c-b6a5-c7546a2adfea
+17:14:06  REPORT RequestId: 2896a5b7-effc-4c0c-b6a5-c7546a2adfea	Duration: 17.18 ms	Billed Duration: 18 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+17:14:07  START RequestId: 1caabf76-d8da-45d3-8e3a-fc0af8b61175 Version: $LATEST
+17:14:07  {"ts": "2026-11-28T17:14:07.155+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "3942ae-duplicate-event", "attempt": 1, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/3942ae-duplicate-event.csv", "size_bytes": 783}
+17:14:07  {"ts": "2026-11-28T17:14:07.162+00:00", "level": "INFO", "function": "validator", "message": "duplicate event: batch already loaded or in progress, skipping", "batch_id": "3942ae-duplicate-event", "attempt": 1}
+17:14:07  END RequestId: 1caabf76-d8da-45d3-8e3a-fc0af8b61175
+17:14:07  REPORT RequestId: 1caabf76-d8da-45d3-8e3a-fc0af8b61175	Duration: 13.35 ms	Billed Duration: 14 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+17:15:14  START RequestId: 62fa9157-86fd-4db9-8adb-30854b2f1dd5 Version: $LATEST
+17:15:14  {"ts": "2026-11-28T17:15:13.924+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "3942ae-same-file-twice", "attempt": 1, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/3942ae-same-file-twice.csv", "size_bytes": 612}
+17:15:14  {"ts": "2026-11-28T17:15:13.996+00:00", "level": "INFO", "function": "validator", "message": "claims written", "batch_id": "3942ae-same-file-twice", "attempt": 1, "loaded": 5}
+17:15:14  {"ts": "2026-11-28T17:15:14.001+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "batch_id": "3942ae-same-file-twice", "attempt": 1, "row_number": 6, "claim_id": "CLM-21166713", "reasons": ["INVALID_MEMBER_ID"]}
+17:15:14  {"ts": "2026-11-28T17:15:14.024+00:00", "level": "INFO", "function": "validator", "message": "load complete", "batch_id": "3942ae-same-file-twice", "attempt": 1, "received": 6, "loaded": 5, "rejected": 1}
+17:15:14  END RequestId: 62fa9157-86fd-4db9-8adb-30854b2f1dd5
+17:15:14  REPORT RequestId: 62fa9157-86fd-4db9-8adb-30854b2f1dd5	Duration: 105.89 ms	Billed Duration: 106 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+17:15:16  START RequestId: 91cb1f09-3a0c-4448-b709-12d7fadfc18b Version: $LATEST
+17:15:16  {"ts": "2026-11-28T17:15:16.508+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "3942ae-same-file-twice", "attempt": 1, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/3942ae-same-file-twice.csv", "size_bytes": 612}
+17:15:16  {"ts": "2026-11-28T17:15:16.516+00:00", "level": "INFO", "function": "validator", "message": "duplicate event: batch already loaded or in progress, skipping", "batch_id": "3942ae-same-file-twice", "attempt": 1}
+17:15:16  END RequestId: 91cb1f09-3a0c-4448-b709-12d7fadfc18b
+17:15:16  REPORT RequestId: 91cb1f09-3a0c-4448-b709-12d7fadfc18b	Duration: 15.00 ms	Billed Duration: 16 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+17:15:17  START RequestId: 105c2bb3-8fbd-4e80-b0a8-7d1ae3a6d5ba Version: $LATEST
+17:15:17  {"ts": "2026-11-28T17:15:17.544+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "3942ae-same-file-twice", "attempt": 1, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/3942ae-same-file-twice.csv", "size_bytes": 612}
+17:15:17  {"ts": "2026-11-28T17:15:17.551+00:00", "level": "INFO", "function": "validator", "message": "duplicate event: batch already loaded or in progress, skipping", "batch_id": "3942ae-same-file-twice", "attempt": 1}
+17:15:17  END RequestId: 105c2bb3-8fbd-4e80-b0a8-7d1ae3a6d5ba
+17:15:17  REPORT RequestId: 105c2bb3-8fbd-4e80-b0a8-7d1ae3a6d5ba	Duration: 12.59 ms	Billed Duration: 13 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+17:16:18  START RequestId: 68a7f950-6484-4ef4-b448-8278296c9da2 Version: $LATEST
+17:16:18  {"ts": "2026-11-28T17:16:18.757+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "3942ae-correction", "attempt": 1, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/3942ae-correction.csv", "size_bytes": 448}
+17:16:18  {"ts": "2026-11-28T17:16:18.862+00:00", "level": "INFO", "function": "validator", "message": "claims written", "batch_id": "3942ae-correction", "attempt": 1, "loaded": 4}
+17:16:18  {"ts": "2026-11-28T17:16:18.921+00:00", "level": "INFO", "function": "validator", "message": "load complete", "batch_id": "3942ae-correction", "attempt": 1, "received": 4, "loaded": 4, "rejected": 0}
+17:16:18  END RequestId: 68a7f950-6484-4ef4-b448-8278296c9da2
+17:16:18  REPORT RequestId: 68a7f950-6484-4ef4-b448-8278296c9da2	Duration: 170.80 ms	Billed Duration: 171 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+17:16:20  START RequestId: 90081d58-6c67-4784-bd85-b6ddf1a55333 Version: $LATEST
+17:16:20  {"ts": "2026-11-28T17:16:20.788+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "3942ae-correction", "attempt": 1, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/3942ae-correction.csv", "size_bytes": 437}
+17:16:20  {"ts": "2026-11-28T17:16:20.845+00:00", "level": "INFO", "function": "validator", "message": "claims written", "batch_id": "3942ae-correction", "attempt": 1, "loaded": 4}
+17:16:20  {"ts": "2026-11-28T17:16:20.866+00:00", "level": "INFO", "function": "validator", "message": "load complete", "batch_id": "3942ae-correction", "attempt": 1, "received": 4, "loaded": 4, "rejected": 0}
+17:16:20  END RequestId: 90081d58-6c67-4784-bd85-b6ddf1a55333
+17:16:20  REPORT RequestId: 90081d58-6c67-4784-bd85-b6ddf1a55333	Duration: 83.60 ms	Billed Duration: 84 ms	Memory Size: 256 MB	Max Memory Used: 256 MB

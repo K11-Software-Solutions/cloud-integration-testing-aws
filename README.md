@@ -1,1 +1,142 @@
-# cloud-integration-testing-aws
+<p align="center">
+  <img src="docs/images/k11_logo.png" alt="K11 Software Solutions" width="120">
+</p>
+
+<h1 align="center">Cloud Integration Testing on AWS: Beginner to Advanced</h1>
+
+<p align="center">
+  A hands-on learning path from K11 Tech Lab for end-to-end testing of an application built from AWS managed services: a healthcare <b>claims intake</b> (S3 → SQS → Lambda → DynamoDB, rejects queue, SNS, dead-letter queue, EventBridge schedule, API Gateway, Secrets Manager), ten planted defects, 88 pytest tests and a mapping to Azure and Google Cloud.
+  <br>Runs on a laptop with <b>LocalStack in Docker: no AWS account, no bill</b>. An optional real-AWS path is described and clearly marked <b>NOT RUN</b>.
+</p>
+
+<p align="center">
+  <a href="docs/Cloud_Integration_Testing_AWS_Guide.pdf"><b>📘 Download the PDF guide</b></a> ·
+  <a href="#learning-path">Learning path</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="results/sample/defect_matrix.md">Defect matrix</a> ·
+  <a href="docs/tutorials/14-interview-qa.md">Interview Q&amp;A</a>
+</p>
+
+---
+
+![Claims intake on AWS managed services](docs/images/architecture.png)
+
+## What's inside
+
+| Folder | Contents |
+|---|---|
+| [`docs/tutorials/`](docs/tutorials/) | 15 Markdown tutorials (00–14) with hands-on steps, self-checks and answers |
+| [`infra/`](infra/) | One CloudFormation template for the whole stack, the deploy script (LocalStack or AWS), the defect catalogue |
+| [`app/claims_app/`](app/claims_app/) | The three Python 3.12 Lambda functions (validator, nightly summary, claims API) and their shared code |
+| [`cloudtest/`](cloudtest/) | The test layer: small interfaces (storage, queue, table, logs, notifications), AWS adapters, `wait_until`; Azure and GCP sketches |
+| [`tests/`](tests/) | 88 pytest tests in 14 files, one per test type |
+| [`data/`](data/) | Synthetic claims generator (seeded; no real patient data) |
+| [`perf/`](perf/) | k6 functional smoke script for the API |
+| [`scripts/`](scripts/) | Run clean + defects modes and the per-defect matrix, k6 smoke, draw the images |
+| [`results/sample/`](results/sample/) | Real outputs: clean vs defects summary, defect matrix, k6 smoke log |
+| [`.github/workflows/`](.github/workflows/) | CI: offline tests, clean mode on a LocalStack service container, and a job where defects mode must fail |
+| [`docs/Cloud_Integration_Testing_AWS_Guide.pdf`](docs/Cloud_Integration_Testing_AWS_Guide.pdf) | The whole path as a designed PDF guide |
+
+## Quick start
+
+You need **Docker** and **Python 3.10+** (checked with Docker 28.1 and Python 3.11). See [Tutorial 01](docs/tutorials/01-localstack-setup.md).
+
+```powershell
+docker compose up -d                     # LocalStack 4.14.0 on http://localhost:4566
+pip install -r requirements.txt          # boto3, pytest, requests, PyYAML
+
+python -m pytest -m offline              # unit, throttling and static IAM tests: no LocalStack needed
+python -m pytest                         # deploys the stack; clean mode: every test passes
+python -m pytest --mode defects          # all 10 defects on: many tests fail, on purpose
+python -m pytest --defects D03           # one defect: which tests catch it?
+python infra/deploy.py                   # just deploy, then explore with boto3 or the AWS CLI
+```
+
+> **About the LocalStack version.** Since 23 March 2026 the `latest` LocalStack image needs an auth token, and LocalStack's free plan is for non-commercial use. This lab pins `localstack/localstack:4.14.0`, the last community image that runs without a token. It gets no security updates, so run it only locally or on throwaway CI runners. It does not enforce IAM and has no X-Ray, which is why those topics are covered as static checks and a real-AWS outline. Details in [Tutorial 01](docs/tutorials/01-localstack-setup.md).
+
+## The scenario
+
+A client sends a daily **claims file**. It lands in an S3 bucket; an S3 event goes to an SQS queue; a Python Lambda validates each row. Valid claims go to **DynamoDB**, invalid rows to an SQS **rejects queue** with reason codes, and an **SNS** topic announces "load complete" with the counts. Files that fail three times go to a **dead-letter queue**. An **EventBridge** schedule runs a nightly summary Lambda, and an **API Gateway** REST API serves claims and batches, with its API key in **Secrets Manager**. Every function logs JSON lines with a correlation id to **CloudWatch Logs**.
+
+All data is **synthetic** (generated with a seed; made-up names such as "Avery Testwell"). There is no real patient data (PHI) in this repository.
+
+## What the tests cover
+
+| Area | Tests |
+|---|---|
+| End to end | Upload → batch record, every claim field by field (exact decimals), API responses |
+| Messages | Rejects queue reasons; one SNS message with the right counts (via a test SQS subscription) |
+| Logs | One CloudWatch Logs search by correlation id shows the whole journey; every line carries the id |
+| Idempotency | The same S3 event replayed twice, the same file uploaded twice, a genuine correction reloaded |
+| Poison and DLQ | Corrupt files reach the DLQ after exactly 3 attempts and leave no partial data |
+| Retries and timeouts | A transient failure and a timed-out attempt are retried and load once; visibility ≥ 6 × timeout |
+| Throttling | `UnprocessedItems` and throttling errors handled, tested offline with botocore's Stubber |
+| Secrets | Not in the template, code, environment variables or logs |
+| PHI | No member name or date of birth in any log line, message or API response |
+| IAM | Least privilege as **static policy checks** (template and deployed policies), clearly labelled: not enforcement |
+| Schedule | Nightly rule wiring; the summary reconciled against the table and the batch records |
+
+## The planted defects
+
+| Id | Defect | Tests failed (of 88) | Caught in |
+|---|---|---|---|
+| D01 | Non-idempotent handler | 3 | `06_idempotency`, `13_nightly_summary` |
+| D02 | Missing dead-letter queue | 5 | `07_poison_and_dlq`, `08_retry_and_timeout` |
+| D03 | PHI written to logs | 2 | `11_phi_in_logs` |
+| D04 | Over-broad IAM policy | 4 | `12_iam_least_privilege` |
+| D05 | Wrong retry and timeout settings | 5 | `07_poison_and_dlq`, `08_retry_and_timeout` |
+| D06 | Hard-coded secret | 3 | `10_secrets` |
+| D07 | Unhandled throttling | 5 | `09_throttling` |
+| D08 | Wrong load-complete counts | 5 | `02_e2e_load`, `03_api`, `04_rejects_and_sns`, `13_nightly_summary` |
+| D09 | API returns PHI | 1 | `03_api` |
+| D10 | Correlation id missing from logs | 10 | `05_logs_and_tracing`, `06_idempotency`, `07_poison_and_dlq`, `08_retry_and_timeout`, `11_phi_in_logs` |
+
+Each defect was switched on **alone** on a freshly deployed stack ([`results/sample/defect_matrix.md`](results/sample/defect_matrix.md)). Every defect is caught by at least one test.
+
+## Learning path
+
+| # | Tutorial | Code | You will learn |
+|---|---|---|---|
+| **Part 1 · Fundamentals and setup** ||||
+| 00 | [Fundamentals of cloud-native testing](docs/tutorials/00-fundamentals.md) | – | What changes: async, eventual consistency, at-least-once, config as code; the test pyramid |
+| 01 | [Set up LocalStack and run the lab](docs/tutorials/01-localstack-setup.md) | `docker-compose.yml`, `infra/deploy.py` | Start LocalStack, deploy, push a file by hand, run both modes |
+| 02 | [Architecture and test design](docs/tutorials/02-architecture-and-test-design.md) | `infra/template.yaml`, `cloudtest/ports.py` | Risks per hop, rejects vs DLQ, the oracle, tests on small interfaces |
+| **Part 2 · End-to-end testing** ||||
+| 03 | [Event-driven end-to-end tests and waits](docs/tutorials/03-event-driven-e2e-and-waits.md) | `cloudtest/wait.py`, `conftest.py` | Poll-until with backoff, never sleep; testing that nothing happens; collectors |
+| 04 | [Data checks: DynamoDB and the API](docs/tutorials/04-data-checks-dynamodb-and-api.md) | `test_02`, `test_03` | Field-by-field checks, exact decimals, pagination, API contract, reconciliation |
+| 05 | [Logs, metrics and traces](docs/tutorials/05-logs-metrics-traces.md) | `test_05` | Correlation ids, structured logs, a troubleshooting walk-through, what metrics and X-Ray add |
+| **Part 3 · Failure, security and privacy** ||||
+| 06 | [Retries, DLQ and idempotency](docs/tutorials/06-retries-dlq-idempotency.md) | `test_06`, `test_07` | Poison files, `maxReceiveCount`, transient failures, duplicate events, conditional writes |
+| 07 | [Timeouts and throttling](docs/tutorials/07-timeouts-and-throttling.md) | `test_08`, `test_09` | Timed-out attempts, visibility vs timeout, `UnprocessedItems`, Stubber |
+| 08 | [IAM and secrets](docs/tutorials/08-iam-and-secrets.md) | `test_10`, `test_12` | Least-privilege static checks (not enforcement), secrets in env vars and logs |
+| 09 | [PHI and PII in logs](docs/tutorials/09-phi-pii-in-logs.md) | `test_11` | Exact-value search for leaks, risky paths in test data, data protection on AWS |
+| 10 | [The defect hunt](docs/tutorials/10-defect-hunt.md) | `--mode defects` | Find ten planted cloud bugs from test failures |
+| **Part 4 · Real AWS, CI and other clouds** ||||
+| 11 | [Non-functional testing on real AWS](docs/tutorials/11-non-functional-on-real-aws.md) | `perf/k6_smoke.js` | What LocalStack cannot tell you; performance, scaling, throttling, IAM enforcement, X-Ray, alarms (**outline, NOT RUN**) |
+| 12 | [CI with GitHub Actions](docs/tutorials/12-ci-github-actions.md) | `.github/workflows/` | LocalStack service container; a job where defects mode must fail; OIDC for real AWS |
+| 13 | [Mapping to Azure and Google Cloud](docs/tutorials/13-azure-gcp-mapping.md) | `cloudtest/azure`, `cloudtest/gcp` | Every service and test mapped; emulators; what changes in the adapters |
+| **Part 5 · Interview** ||||
+| 14 | [Interview Q&A](docs/tutorials/14-interview-qa.md) | – | "Describe your cloud testing experience" with an honest lab framing; 15 questions with answers |
+
+## How it was checked
+
+Real runs on Windows 11, Docker 28.1, Python 3.11, boto3 1.44.13, LocalStack 4.14.0 community image ([`results/sample/summary.md`](results/sample/summary.md)):
+
+| Mode | Tests | Passed | Failed | Wall time (incl. deploy) |
+|---|---|---|---|---|
+| clean | 88 | 88 | 0 | 176 s |
+| defects (all ten on) | 88 | 56 | 32 | 664 s |
+| each defect alone | 10 runs | | 1 to 10 failed per defect | see the [matrix](results/sample/defect_matrix.md) |
+
+- **Evidence for every run** is in [`results/sample/runs/`](results/sample/runs/): full pytest output, JUnit XML, every CloudWatch log line the functions wrote, the SNS, rejects and DLQ messages, the batches table, queue and function settings, the deployed template and the LocalStack container log ([what each file is](results/sample/README.md)).
+- k6 2.4.0 functional smoke against the local API: [`results/sample/k6_smoke.txt`](results/sample/k6_smoke.txt). Functional checks only; LocalStack timings are not AWS performance numbers.
+- Wall times are laptop timings, dominated by deliberate waits (the 30-second SQS visibility timeout between retries).
+- **Not run:** anything on a real AWS account ([tutorial 11](docs/tutorials/11-non-functional-on-real-aws.md) is an outline): performance, autoscaling, real throttling, IAM enforcement, X-Ray, CloudWatch alarms. IAM is covered by static policy checks only, because the free LocalStack image does not enforce IAM. Nothing was run on Azure or Google Cloud ([tutorial 13](docs/tutorials/13-azure-gcp-mapping.md) is a mapping; the adapters there are sketches).
+
+## About
+
+Created by **Kavita Jadhav**, Founder & CEO of [K11 Software Solutions](https://github.com/K11-Software-Solutions) (K11 Tech Lab). Companion repos: [etl-elt-data-pipeline-testing](https://github.com/K11-Software-Solutions/etl-elt-data-pipeline-testing), [responsible-ai-bedrock-testing](https://github.com/K11-Software-Solutions/responsible-ai-bedrock-testing), [jmeter-performance-and-load-testing](https://github.com/K11-Software-Solutions/jmeter-performance-and-load-testing) and [k6-performance-and-load-testing](https://github.com/K11-Software-Solutions/k6-performance-and-load-testing).
+
+## License
+
+[MIT](LICENSE) © 2026 K11 Software Solutions. The code, tutorials and PDF guide may be used, copied and changed freely, including commercially, as long as the copyright notice is kept. The licence does not cover the K11 name or logo. LocalStack, k6 and the AWS, Azure and Google Cloud names belong to their owners; this repository is not affiliated with them.

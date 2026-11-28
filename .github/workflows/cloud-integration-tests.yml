@@ -1,0 +1,146 @@
+name: Cloud integration tests
+
+# 1. Offline tests (unit, throttling, static IAM) run first: they need no LocalStack and take seconds.
+# 2. Clean mode on LocalStack must pass every test.
+# 3. Defects mode on LocalStack must FAIL: that job proves the tests can actually catch the planted defects.
+#
+# LocalStack runs as a service container, pinned to 4.14.0, the last community image that starts without an
+# auth token (see tutorial 01). It needs the Docker socket to start a container per Lambda function.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  AWS_ACCESS_KEY_ID: test
+  AWS_SECRET_ACCESS_KEY: test
+  AWS_DEFAULT_REGION: us-east-1
+  AWS_ENDPOINT_URL: http://localhost:4566
+
+jobs:
+  offline:
+    name: Offline tests (no LocalStack)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -m offline -q -p no:cacheprovider
+
+  clean:
+    name: Clean mode on LocalStack
+    needs: offline
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      localstack:
+        image: localstack/localstack:4.14.0
+        ports:
+          - 4566:4566
+        env:
+          SERVICES: s3,sqs,sns,dynamodb,lambda,logs,apigateway,events,scheduler,secretsmanager,iam,sts,cloudformation
+          LAMBDA_RUNTIME_ENVIRONMENT_TIMEOUT: "60"
+        volumes:
+          - /var/run/docker.sock:/var/run/docker.sock
+        options: >-
+          --health-cmd "curl -sf http://localhost:4566/_localstack/health"
+          --health-interval 5s --health-timeout 5s --health-retries 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Pre-pull the Lambda runtime image (keeps the first test from timing out)
+        run: docker pull public.ecr.aws/lambda/python:3.12
+      - name: Run every test (clean mode)
+        env:
+          LAB_EVIDENCE_DIR: results/evidence-clean
+        run: |
+          mkdir -p results
+          python -m pytest --mode clean -p no:cacheprovider --junitxml results/junit-clean.xml
+      - name: Add a summary to the job page
+        if: always()
+        run: |
+          python - <<'EOF' >> "$GITHUB_STEP_SUMMARY"
+          import os, xml.etree.ElementTree as ET
+          f = "results/junit-clean.xml"
+          if os.path.exists(f):
+              s = ET.parse(f).getroot().find("testsuite")
+              print(f"## Clean mode on LocalStack\n\n{s.get('tests')} tests, {s.get('failures')} failures, {s.get('errors')} errors, {float(s.get('time')):.0f} s\n")
+          EOF
+      - name: LocalStack logs (on failure)
+        if: failure()
+        run: docker logs "${{ job.services.localstack.id }}" 2>&1 | tail -200
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results-clean
+          path: results/
+          retention-days: 14
+
+  defects-are-caught:
+    name: Defects mode must fail
+    needs: offline
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      localstack:
+        image: localstack/localstack:4.14.0
+        ports:
+          - 4566:4566
+        env:
+          SERVICES: s3,sqs,sns,dynamodb,lambda,logs,apigateway,events,scheduler,secretsmanager,iam,sts,cloudformation
+          LAMBDA_RUNTIME_ENVIRONMENT_TIMEOUT: "60"
+        volumes:
+          - /var/run/docker.sock:/var/run/docker.sock
+        options: >-
+          --health-cmd "curl -sf http://localhost:4566/_localstack/health"
+          --health-interval 5s --health-timeout 5s --health-retries 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: docker pull public.ecr.aws/lambda/python:3.12
+      - name: Run the tests with every defect switched on (failures expected)
+        env:
+          LAB_EVIDENCE_DIR: results/evidence-defects
+        run: |
+          set +e
+          mkdir -p results
+          python -m pytest --mode defects -q -rfE -p no:cacheprovider | tee defects.txt
+          code=${PIPESTATUS[0]}
+          echo "## Defects mode on LocalStack" >> "$GITHUB_STEP_SUMMARY"
+          tail -1 defects.txt >> "$GITHUB_STEP_SUMMARY"
+          if [ "$code" -eq 0 ]; then
+            echo "Defects mode passed, so the tests did NOT catch the planted defects."; exit 1
+          fi
+          if [ "$code" -ne 1 ]; then
+            echo "pytest exit code $code means an error, not test failures."; exit 1
+          fi
+          failed=$(grep -oE '[0-9]+ failed' defects.txt | tail -1 | cut -d' ' -f1)
+          if [ "${failed:-0}" -lt 10 ]; then
+            echo "Only ${failed:-0} tests failed; expected many more with ten defects on."; exit 1
+          fi
+          echo "The tests failed as expected (pytest exit code $code, $failed failed)."
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results-defects
+          path: |
+            results/
+            defects.txt
+          retention-days: 14
