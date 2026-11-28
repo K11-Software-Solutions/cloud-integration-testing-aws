@@ -90,6 +90,8 @@ Allure can also show **history and trends** across runs, if each new report is g
 
 The `clean` job writes JUnit XML, an HTML report and Allure results, builds the Allure report, and adds the per-file table to the job summary. The `defects-are-caught` job writes JUnit XML and an HTML report and adds its own table, so you can see *which* tests failed with the defects on. Everything is uploaded as build artifacts (`test-results-clean`, `test-results-defects`), kept for 14 days. Download an artifact, unzip it, and open `report-clean.html` or `allure-report/index.html` (the Allure report needs to be served: `npx allure-commandline@2.36.0 open allure-report`).
 
+Artifacts expire after 14 days. To keep a run's reports as permanent evidence, `python scripts/fetch_ci_reports.py` downloads them (latest completed run on `main` by default, or `--run <id>`) into `results/ci/latest/`, with a README that names the run, commit and job results and adds the per-file tables. The repository holds the reports of the latest `main` run this way; on that run GitHub's runner reproduced the laptop numbers exactly (clean 88/88; all defects 56 passed, 32 failed).
+
 ### Evidence from every CI run
 
 Both LocalStack jobs set `LAB_EVIDENCE_DIR`, so the test session saves the CloudWatch logs, the SNS, rejects and DLQ messages, the batches table, queue settings, function configuration and the deployed template. The jobs upload them (with the JUnit XML) as build artifacts kept for 14 days. When a CI run fails, download the artifact and read the logs for the failing batch's correlation id, instead of re-running and hoping.

@@ -88,7 +88,9 @@ jobs:
         if: always()
         with:
           name: test-results-clean
-          path: results/
+          path: |
+            results/
+            !results/sample/
           retention-days: 14
 
   defects-are-caught:
@@ -145,5 +147,6 @@ jobs:
           name: test-results-defects
           path: |
             results/
+            !results/sample/
             defects.txt
           retention-days: 14
