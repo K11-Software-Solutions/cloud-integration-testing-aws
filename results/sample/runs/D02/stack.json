@@ -6,10 +6,10 @@
     "D02"
   ],
   "allow_chaos": "true",
-  "deploy_seconds": 16.8,
+  "deploy_seconds": 17.1,
   "outputs": {
-    "ApiId": "w7pn50wjlo",
-    "ApiKeySecretArn": "arn:aws:secretsmanager:us-east-1:000000000000:secret:claims-lab/api-key-oWrYBb",
+    "ApiId": "841fzosynx",
+    "ApiKeySecretArn": "arn:aws:secretsmanager:us-east-1:000000000000:secret:claims-lab/api-key-ziSuJH",
     "ApiStage": "lab",
     "BatchesTableName": "claims-lab-batches",
     "ClaimsTableName": "claims-lab-claims",

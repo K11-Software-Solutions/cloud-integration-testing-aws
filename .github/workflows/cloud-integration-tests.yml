@@ -68,17 +68,19 @@ jobs:
           LAB_EVIDENCE_DIR: results/evidence-clean
         run: |
           mkdir -p results
-          python -m pytest --mode clean -p no:cacheprovider --junitxml results/junit-clean.xml
-      - name: Add a summary to the job page
+          python -m pytest --mode clean -p no:cacheprovider -rfE --junitxml results/junit-clean.xml --html results/report-clean.html --self-contained-html --alluredir results/allure-results
+      - name: Add a per-file summary to the job page
         if: always()
         run: |
-          python - <<'EOF' >> "$GITHUB_STEP_SUMMARY"
-          import os, xml.etree.ElementTree as ET
-          f = "results/junit-clean.xml"
-          if os.path.exists(f):
-              s = ET.parse(f).getroot().find("testsuite")
-              print(f"## Clean mode on LocalStack\n\n{s.get('tests')} tests, {s.get('failures')} failures, {s.get('errors')} errors, {float(s.get('time')):.0f} s\n")
-          EOF
+          if [ -f results/junit-clean.xml ]; then
+            python -m cloudtest.reporting results/junit-clean.xml "Clean mode on LocalStack" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Build the Allure report
+        if: always()
+        run: |
+          if [ -d results/allure-results ]; then
+            npx -y allure-commandline@2.36.0 generate results/allure-results -o results/allure-report --clean
+          fi
       - name: LocalStack logs (on failure)
         if: failure()
         run: docker logs "${{ job.services.localstack.id }}" 2>&1 | tail -200
@@ -121,10 +123,11 @@ jobs:
         run: |
           set +e
           mkdir -p results
-          python -m pytest --mode defects -q -rfE -p no:cacheprovider | tee defects.txt
+          python -m pytest --mode defects -q -rfE -p no:cacheprovider --junitxml results/junit-defects.xml --html results/report-defects.html --self-contained-html | tee defects.txt
           code=${PIPESTATUS[0]}
-          echo "## Defects mode on LocalStack" >> "$GITHUB_STEP_SUMMARY"
-          tail -1 defects.txt >> "$GITHUB_STEP_SUMMARY"
+          if [ -f results/junit-defects.xml ]; then
+            python -m cloudtest.reporting results/junit-defects.xml "Defects mode on LocalStack (failures expected)" >> "$GITHUB_STEP_SUMMARY"
+          fi
           if [ "$code" -eq 0 ]; then
             echo "Defects mode passed, so the tests did NOT catch the planted defects."; exit 1
           fi

@@ -1,9 +1,9 @@
-$ python -m pytest -p no:cacheprovider -rfE --tb=short -v --mode defects --junitxml C:\Users\kavit\OneDrive\Documents\automation\k11-tech\cloud-integration-testing-aws\results\sample\runs\D02\junit.xml --defects D02
-# started 2026-11-28T16:41:47Z, exit code 1, 533 s
+$ python -m pytest -p no:cacheprovider -rfE --tb=short -v --mode defects --junitxml C:\Users\kavit\OneDrive\Documents\automation\k11-tech\cloud-integration-testing-aws\results\sample\runs\D02\junit.xml --html C:\Users\kavit\OneDrive\Documents\automation\k11-tech\cloud-integration-testing-aws\results\sample\runs\D02\report.html --self-contained-html --defects D02
+# started 2026-11-28T18:33:38Z, exit code 1, 538 s
 
 ============================= test session starts =============================
 platform win32 -- Python 3.11.0, pytest-8.4.2, pluggy-1.6.0 -- C:\Users\kavit\AppData\Local\Programs\Python\Python311\python.exe
-metadata: {'Python': '3.11.0', 'Platform': 'Windows-10-10.0.26300-SP0', 'Packages': {'pytest': '8.4.2', 'pluggy': '1.6.0'}, 'Plugins': {'allure-pytest': '2.15.3', 'anyio': '4.11.0', 'deepeval': '3.7.8', 'langsmith': '0.8.9', 'asyncio': '1.3.0', 'base-url': '2.1.0', 'html': '4.1.1', 'json-report': '1.5.0', 'metadata': '3.1.1', 'repeat': '0.9.4', 'rerunfailures': '12.0', 'timeout': '2.4.0', 'respx': '0.23.1'}, 'JAVA_HOME': 'C:\\Program Files\\Java\\jdk-21', 'Base URL': ''}
+metadata: {'Python': '3.11.0', 'Platform': 'Windows-10-10.0.26300-SP0', 'Packages': {'pytest': '8.4.2', 'pluggy': '1.6.0'}, 'Plugins': {'allure-pytest': '2.15.3', 'anyio': '4.11.0', 'deepeval': '3.7.8', 'langsmith': '0.8.9', 'asyncio': '1.3.0', 'base-url': '2.1.0', 'html': '4.1.1', 'json-report': '1.5.0', 'metadata': '3.1.1', 'repeat': '0.9.4', 'rerunfailures': '12.0', 'timeout': '2.4.0', 'respx': '0.23.1'}, 'JAVA_HOME': 'C:\\Program Files\\Java\\jdk-21', 'Target': 'localstack', 'Mode': 'defects', 'Defects': 'D02', 'LocalStack image': 'localstack/localstack:4.14.0', 'Base URL': ''}
 cloud lab: target=localstack mode=defects defects=D02
 rootdir: C:\Users\kavit\OneDrive\Documents\automation\k11-tech\cloud-integration-testing-aws
 configfile: pytest.ini
@@ -129,17 +129,18 @@ ___________________ test_intake_queue_has_a_redrive_policy ____________________
 tests\test_07_poison_and_dlq.py:44: in test_intake_queue_has_a_redrive_policy
     assert "RedrivePolicy" in attrs, "intake queue has no dead-letter queue"
 E   AssertionError: intake queue has no dead-letter queue
-E   assert 'RedrivePolicy' in {'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesDelayed': '0', 'ApproximateNumberOfMessagesNotVisible': '2', 'CreatedTimestamp': '1795884136', ...}
+E   assert 'RedrivePolicy' in {'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesDelayed': '0', 'ApproximateNumberOfMessagesNotVisible': '2', 'CreatedTimestamp': '1795890846', ...}
 ___________ test_max_receive_count_matches_the_agreed_retry_policy ____________
 tests\test_08_retry_and_timeout.py:36: in test_max_receive_count_matches_the_agreed_retry_policy
     assert redrive, "no redrive policy"
 E   AssertionError: no redrive policy
 E   assert None
 - generated xml file: C:\Users\kavit\OneDrive\Documents\automation\k11-tech\cloud-integration-testing-aws\results\sample\runs\D02\junit.xml -
+- Generated html report: file:///C:/Users/kavit/OneDrive/Documents/automation/k11-tech/cloud-integration-testing-aws/results/sample/runs/D02/report.html -
 =========================== short test summary info ===========================
 FAILED tests/test_07_poison_and_dlq.py::test_poison_file_lands_in_the_dlq - A...
 FAILED tests/test_07_poison_and_dlq.py::test_poison_file_was_tried_exactly_the_agreed_number_of_times
 FAILED tests/test_07_poison_and_dlq.py::test_file_missing_required_columns_lands_in_the_dlq
 FAILED tests/test_07_poison_and_dlq.py::test_intake_queue_has_a_redrive_policy
 FAILED tests/test_08_retry_and_timeout.py::test_max_receive_count_matches_the_agreed_retry_policy
-================== 5 failed, 83 passed in 519.20s (0:08:39) ===================
+================== 5 failed, 83 passed in 524.07s (0:08:44) ===================

@@ -33,7 +33,7 @@
 | [`data/`](data/) | Synthetic claims generator (seeded; no real patient data) |
 | [`perf/`](perf/) | k6 functional smoke script for the API |
 | [`scripts/`](scripts/) | Run clean + defects modes and the per-defect matrix, k6 smoke, draw the images |
-| [`results/sample/`](results/sample/) | Real outputs: clean vs defects summary, defect matrix, k6 smoke log |
+| [`results/sample/`](results/sample/) | Real outputs: clean vs defects summary, defect matrix, k6 smoke log, and per run an HTML report and the evidence |
 | [`.github/workflows/`](.github/workflows/) | CI: offline tests, clean mode on a LocalStack service container, and a job where defects mode must fail |
 | [`docs/Cloud_Integration_Testing_AWS_Guide.pdf`](docs/Cloud_Integration_Testing_AWS_Guide.pdf) | The whole path as a designed PDF guide |
 
@@ -53,6 +53,19 @@ python infra/deploy.py                   # just deploy, then explore with boto3 
 ```
 
 > **About the LocalStack version.** Since 23 March 2026 the `latest` LocalStack image needs an auth token, and LocalStack's free plan is for non-commercial use. This lab pins `localstack/localstack:4.14.0`, the last community image that runs without a token. It gets no security updates, so run it only locally or on throwaway CI runners. It does not enforce IAM and has no X-Ray, which is why those topics are covered as static checks and a real-AWS outline. Details in [Tutorial 01](docs/tutorials/01-localstack-setup.md).
+
+## Reports
+
+Every run can produce four reports (details in [Tutorial 12](docs/tutorials/12-ci-github-actions.md#reports-who-reads-what)):
+
+| Report | How | What it is for |
+|---|---|---|
+| **HTML** (pytest-html) | `python -m pytest --html=results/report.html --self-contained-html` | One file to open in a browser. Every failed test has a **Cloud context** attachment: each file it uploaded or checked, with its batch record and every CloudWatch log line about it |
+| **Allure** | `--alluredir=results/allure-results`, then `npx -y allure-commandline@2.36.0 generate …` | Features per test file, failure categories (timed out waiting for the cloud, PHI or secret exposure, least-privilege violation, data mismatch), environment, the same Cloud context |
+| **Per-file summary** | `python -m cloudtest.reporting results/junit.xml` | A markdown table by test file plus the first line of each failure; CI puts it on the job page |
+| **Evidence folder** | `LAB_EVIDENCE_DIR=results/my-run` | CloudWatch logs, SNS, rejects and DLQ messages, tables, settings and the deployed template ([what's in it](results/sample/README.md)) |
+
+CI uploads the HTML report, the Allure report and the evidence as build artifacts. The published runs in [`results/sample/runs/`](results/sample/runs/) each include `report.html` and `summary-by-file.md`.
 
 ## The scenario
 
@@ -113,10 +126,10 @@ Each defect was switched on **alone** on a freshly deployed stack ([`results/sam
 | 10 | [The defect hunt](docs/tutorials/10-defect-hunt.md) | `--mode defects` | Find ten planted cloud bugs from test failures |
 | **Part 4 · Real AWS, CI and other clouds** ||||
 | 11 | [Non-functional testing on real AWS](docs/tutorials/11-non-functional-on-real-aws.md) | `perf/k6_smoke.js` | What LocalStack cannot tell you; performance, scaling, throttling, IAM enforcement, X-Ray, alarms (**outline, NOT RUN**) |
-| 12 | [CI with GitHub Actions](docs/tutorials/12-ci-github-actions.md) | `.github/workflows/` | LocalStack service container; a job where defects mode must fail; OIDC for real AWS |
+| 12 | [CI with GitHub Actions](docs/tutorials/12-ci-github-actions.md) | `.github/workflows/` | LocalStack service container; HTML, Allure and per-file reports with cloud context; a job where defects mode must fail; OIDC for real AWS |
 | 13 | [Mapping to Azure and Google Cloud](docs/tutorials/13-azure-gcp-mapping.md) | `cloudtest/azure`, `cloudtest/gcp` | Every service and test mapped; emulators; what changes in the adapters |
 | **Part 5 · Interview** ||||
-| 14 | [Interview Q&A](docs/tutorials/14-interview-qa.md) | – | "Describe your cloud testing experience" with an honest lab framing; 15 questions with answers |
+| 14 | [Interview Q&A](docs/tutorials/14-interview-qa.md) | – | "Describe your cloud testing experience" with an honest lab framing; 16 questions with answers |
 
 ## How it was checked
 
@@ -124,8 +137,8 @@ Real runs on Windows 11, Docker 28.1, Python 3.11, boto3 1.44.13, LocalStack 4.1
 
 | Mode | Tests | Passed | Failed | Wall time (incl. deploy) |
 |---|---|---|---|---|
-| clean | 88 | 88 | 0 | 176 s |
-| defects (all ten on) | 88 | 56 | 32 | 664 s |
+| clean | 88 | 88 | 0 | 196 s |
+| defects (all ten on) | 88 | 56 | 32 | 670 s |
 | each defect alone | 10 runs | | 1 to 10 failed per defect | see the [matrix](results/sample/defect_matrix.md) |
 
 - **Evidence for every run** is in [`results/sample/runs/`](results/sample/runs/): full pytest output, JUnit XML, every CloudWatch log line the functions wrote, the SNS, rejects and DLQ messages, the batches table, queue and function settings, the deployed template and the LocalStack container log ([what each file is](results/sample/README.md)).

@@ -26,6 +26,7 @@ sys.path.insert(0, os.path.join(ROOT, "app"))
 
 from cloudtest.aws import (AwsSession, CloudWatchLogSearch, DynamoTable, MessageCollector, S3Store,  # noqa: E402
                            SnsTestSubscription, SqsQueue, now_ms)
+from cloudtest.reporting import allure_environment, cloud_context  # noqa: E402
 from cloudtest.wait import wait_until  # noqa: E402
 from data.generate_claims import make_batch, to_csv  # noqa: E402
 from infra import defects as catalogue  # noqa: E402
@@ -109,6 +110,12 @@ class Lab:
         else:
             self.api_base = "https://%s.execute-api.%s.amazonaws.com/%s" % (self.out["ApiId"], info["region"], self.out["ApiStage"])
         self.uploaded = []
+        self.touched = []  # files the current test uploaded or looked at (for the report's cloud context)
+
+    def touch(self, batch):
+        if batch not in self.touched:
+            self.touched.append(batch)
+        return batch
 
     # ---- actions
     def upload(self, name, rows=None, body=None, metadata=None, expected=None):
@@ -119,13 +126,14 @@ class Lab:
         etag = self.inbound.put(key, body, {"correlation-id": correlation_id, **(metadata or {})})
         b = Batch(batch_id, key, correlation_id, etag, rows or [], expected or {})
         self.uploaded.append(b)
-        return b
+        return self.touch(b)
 
     def upload_generated(self, name, n_valid=10, n_invalid=3, metadata=None):
         rows, expected = make_batch(n_valid, n_invalid, seed="%s-%s" % (self.run_id, name))
         return self.upload(name, rows=rows, metadata=metadata, expected=expected)
 
     def wait_complete(self, batch, timeout=90):
+        self.touch(batch)
         return wait_until(lambda: (lambda b: b if b and b.get("status") == "COMPLETE" else None)(
             self.batches.get({"batch_id": batch.batch_id})), timeout=timeout, what="batch %s COMPLETE" % batch.batch_id)
 
@@ -141,17 +149,21 @@ class Lab:
         return self.logs.search(text, groups, since_ms=self.started_ms)
 
     def sns_for(self, batch):
+        self.touch(batch)
         return [m for m in self.sns.messages() if m["body"]["message"].get("batch_id") == batch.batch_id]
 
     def rejects_for(self, batch):
+        self.touch(batch)
         return self.rejects.matching(lambda m: m["body"].get("batch_id") == batch.batch_id)
 
     def dlq_for(self, batch):
+        self.touch(batch)
         return self.dlq.matching(lambda m: batch.key in s3_keys(m["body"]))
 
     def settle(self, batch, timeout=200):
         """Wait (once per batch, shared by every test that asks) until the file is COMPLETE or in the DLQ.
         Returns "complete", "dlq" or "timeout". Sharing the wait keeps a broken run from waiting N times."""
+        self.touch(batch)
         cache = self.__dict__.setdefault("_settled", {})
         if batch.batch_id not in cache:
             def probe():
@@ -212,7 +224,9 @@ def export_evidence(lab, template, folder):
 @pytest.fixture(scope="session")
 def lab(stack, template):
     lab = Lab(stack)
+    _ACTIVE["lab"] = lab
     yield lab
+    _ACTIVE["lab"] = None
     folder = os.environ.get("LAB_EVIDENCE_DIR")
     if folder:
         try:
@@ -249,3 +263,91 @@ def rows_from_csv(body):
 @pytest.fixture
 def unique():
     return "%d-%s" % (int(time.time()), uuid.uuid4().hex[:4])
+
+
+# ------------------------------------------------------------------------------------------- reporting
+# HTML:   pytest --html=results/report.html --self-contained-html
+# Allure: pytest --alluredir=results/allure-results   then   allure generate results/allure-results -o results/allure-report
+# Both get the run's target, mode and defects, and every failed test gets a "cloud context" attachment.
+
+FEATURES = {
+    "test_00_unit_rules": "Business rules (unit)", "test_01_deployment": "Deployment and wiring",
+    "test_02_e2e_load": "End-to-end data", "test_03_api": "Claims API", "test_04_rejects_and_sns": "Rejects and SNS",
+    "test_05_logs_and_tracing": "Logs and tracing", "test_06_idempotency": "Idempotency",
+    "test_07_poison_and_dlq": "Poison messages and DLQ", "test_08_retry_and_timeout": "Retries and timeouts",
+    "test_09_throttling": "Throttling (offline)", "test_10_secrets": "Secrets", "test_11_phi_in_logs": "PHI in logs",
+    "test_12_iam_least_privilege": "IAM least privilege (static)", "test_13_nightly_summary": "Nightly summary",
+}
+_ACTIVE = {"lab": None}
+
+try:
+    import allure  # allure-pytest; optional
+except ImportError:  # pragma: no cover
+    allure = None
+
+
+def _run_info(config):
+    o = config.option
+    active = catalogue.parse(o.mode, o.defects)
+    return {"Target": o.target, "Mode": "defects" if active else "clean", "Defects": ",".join(active) or "none",
+            "LocalStack image": "localstack/localstack:4.14.0" if o.target == "localstack" else "n/a (real AWS)",
+            "Python": sys.version.split()[0]}
+
+
+def pytest_configure(config):
+    try:  # pytest-html shows this table under "Environment"
+        from pytest_metadata.plugin import metadata_key
+        md = config.stash[metadata_key]
+        for noise in ("JAVA_HOME", "Base URL"):  # added by other plugins; not useful here
+            md.pop(noise, None)
+        md.update(_run_info(config))
+    except Exception:
+        pass
+
+
+def pytest_html_report_title(report):
+    report.title = "Cloud integration tests: claims lab"
+
+
+@pytest.fixture(autouse=True)
+def _report_labels(request):
+    lab = _ACTIVE["lab"]
+    request.node.lab_started_ms = now_ms() - 2000
+    if lab:
+        lab.touched = []
+    if allure is not None:
+        module = request.node.module.__name__.split(".")[-1]
+        allure.dynamic.epic("Cloud integration testing")
+        allure.dynamic.feature(FEATURES.get(module, module))
+        info = _run_info(request.config)
+        allure.dynamic.tag("mode:" + info["Mode"])
+        if info["Defects"] != "none":
+            allure.dynamic.tag("defects:" + info["Defects"])
+    yield
+
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    outcome = yield
+    report = outcome.get_result()
+    lab = _ACTIVE["lab"]
+    if report.when != "call" or not report.failed or lab is None:
+        return
+    try:
+        batches = list(lab.touched)
+        if isinstance(item.funcargs.get("loaded"), Batch) and item.funcargs["loaded"] not in batches:
+            batches.insert(0, item.funcargs["loaded"])
+        text = cloud_context(lab, LOG_GROUPS, getattr(item, "lab_started_ms", 0), batches)
+    except Exception as e:  # context is a bonus; never change the test result
+        text = "cloud context unavailable: %r" % e
+    html = item.config.pluginmanager.getplugin("html")
+    if html is not None:
+        report.extras = getattr(report, "extras", []) + [html.extras.text(text, name="Cloud context")]
+    if allure is not None:
+        allure.attach(text, name="Cloud context", attachment_type=allure.attachment_type.TEXT)
+
+
+def pytest_sessionfinish(session):
+    folder = getattr(session.config.option, "allure_report_dir", None)
+    if folder and os.path.isdir(folder):
+        allure_environment(folder, _run_info(session.config))

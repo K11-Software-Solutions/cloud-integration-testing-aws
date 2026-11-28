@@ -46,9 +46,9 @@ PARTS = [
      ["03", "04", "05"]),
     ("Part 3", "Failure, security and privacy", "Retries, dead-letter queues and idempotency; timeouts and throttling; IAM and secrets; PHI in logs; and the defect hunt.",
      ["06", "07", "08", "09", "10"]),
-    ("Part 4", "Real AWS, CI and other clouds", "What only real AWS can tell you (outline, not run), CI on GitHub Actions, and the mapping to Azure and Google Cloud.",
+    ("Part 4", "Real AWS, CI and other clouds", "What only real AWS can tell you (outline, not run), CI and test reports on GitHub Actions, and the mapping to Azure and Google Cloud.",
      ["11", "12", "13"]),
-    ("Part 5", "Interview Q&A", "Describing your cloud testing experience honestly, and fifteen questions with answers.", ["14"]),
+    ("Part 5", "Interview Q&A", "Describing your cloud testing experience honestly, and sixteen questions with answers.", ["14"]),
 ]
 
 

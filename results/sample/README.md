@@ -16,6 +16,8 @@ Everything in this folder was produced by real runs of this repository on LocalS
 
 | File | Source |
 |---|---|
+| `report.html` | The pytest-html report for the run (open it in a browser). Each failed test has a **Cloud context** attachment: each file it uploaded or checked, with its batch record and every CloudWatch log line about it |
+| `summary-by-file.md` | Passed and failed per test file, and the first line of each failure message |
 | `pytest-output.txt` | The full pytest output (`-v -rfE --tb=short`): every test's result and, for failures, the assertion message |
 | `junit.xml` | The same results as JUnit XML (what CI tools read) |
 | `cloudwatch-logs/claims-lab-*.log` | Every CloudWatch Logs event the three Lambda functions wrote during the session, including the runtime's START/END/REPORT lines |

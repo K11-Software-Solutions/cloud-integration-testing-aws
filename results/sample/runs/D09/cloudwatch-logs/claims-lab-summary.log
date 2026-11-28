@@ -1,4 +1,4 @@
-17:11:12  START RequestId: 064d1bb0-ac3f-4c48-8e71-1128e9269fee Version: $LATEST
-17:11:12  {"ts": "2026-11-28T17:11:12.676+00:00", "level": "INFO", "function": "summary", "message": "summary written", "correlation_id": "test-schedule-event", "load_date": "2026-11-28", "key": "summaries/2026-11-28.json", "claims_loaded": 43, "batches": 6}
-17:11:12  END RequestId: 064d1bb0-ac3f-4c48-8e71-1128e9269fee
-17:11:12  REPORT RequestId: 064d1bb0-ac3f-4c48-8e71-1128e9269fee	Duration: 272.89 ms	Billed Duration: 273 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+19:04:09  START RequestId: f62956ba-8f97-47b0-bceb-223ac9792b17 Version: $LATEST
+19:04:09  {"ts": "2026-11-28T19:04:09.071+00:00", "level": "INFO", "function": "summary", "message": "summary written", "correlation_id": "test-schedule-event", "load_date": "2026-11-28", "key": "summaries/2026-11-28.json", "claims_loaded": 43, "batches": 6}
+19:04:09  END RequestId: f62956ba-8f97-47b0-bceb-223ac9792b17
+19:04:09  REPORT RequestId: f62956ba-8f97-47b0-bceb-223ac9792b17	Duration: 324.41 ms	Billed Duration: 325 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
