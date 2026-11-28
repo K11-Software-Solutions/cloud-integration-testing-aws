@@ -1,0 +1,84 @@
+[
+  {
+    "id": "c704a670-98e5-4d90-96c1-10a8f19e05a4",
+    "body": {
+      "Records": [
+        {
+          "eventVersion": "2.1",
+          "eventSource": "aws:s3",
+          "awsRegion": "us-east-1",
+          "eventTime": "2026-11-28T17:06:01.549Z",
+          "eventName": "ObjectCreated:Put",
+          "userIdentity": {
+            "principalId": "AIDAJDPLRKLG7UEXAMPLE"
+          },
+          "requestParameters": {
+            "sourceIPAddress": "127.0.0.1"
+          },
+          "responseElements": {
+            "x-amz-request-id": "4812525f",
+            "x-amz-id-2": "eftixk72aD6Ap51TnqcoF8eFidJG9Z/2"
+          },
+          "s3": {
+            "s3SchemaVersion": "1.0",
+            "configurationId": "eb8dc469",
+            "bucket": {
+              "name": "claims-lab-inbound-000000000000-us-east-1",
+              "ownerIdentity": {
+                "principalId": "A3NL1KOZZKExample"
+              },
+              "arn": "arn:aws:s3:::claims-lab-inbound-000000000000-us-east-1"
+            },
+            "object": {
+              "key": "inbound/5b9d5b-poison-not-utf8.csv",
+              "sequencer": "0055AED6DCD90281E5",
+              "eTag": "5aa72bb6c4afd2843c09181b9ad47f06",
+              "size": 33
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "a7ce2540-61e1-4f83-9d75-e99b0b7123cf",
+    "body": {
+      "Records": [
+        {
+          "eventVersion": "2.1",
+          "eventSource": "aws:s3",
+          "awsRegion": "us-east-1",
+          "eventTime": "2026-11-28T17:06:01.556Z",
+          "eventName": "ObjectCreated:Put",
+          "userIdentity": {
+            "principalId": "AIDAJDPLRKLG7UEXAMPLE"
+          },
+          "requestParameters": {
+            "sourceIPAddress": "127.0.0.1"
+          },
+          "responseElements": {
+            "x-amz-request-id": "810bea77",
+            "x-amz-id-2": "eftixk72aD6Ap51TnqcoF8eFidJG9Z/2"
+          },
+          "s3": {
+            "s3SchemaVersion": "1.0",
+            "configurationId": "eb8dc469",
+            "bucket": {
+              "name": "claims-lab-inbound-000000000000-us-east-1",
+              "ownerIdentity": {
+                "principalId": "A3NL1KOZZKExample"
+              },
+              "arn": "arn:aws:s3:::claims-lab-inbound-000000000000-us-east-1"
+            },
+            "object": {
+              "key": "inbound/5b9d5b-poison-missing-columns.csv",
+              "sequencer": "0055AED6DCD90281E5",
+              "eTag": "f6b4ab822cb3295d1f5d89db6c8380f7",
+              "size": 37
+            }
+          }
+        }
+      ]
+    }
+  }
+]

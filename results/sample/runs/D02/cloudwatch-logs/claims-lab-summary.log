@@ -1,0 +1,4 @@
+16:50:31  START RequestId: 3a4db10c-2bbc-456c-ab1a-40111255df0a Version: $LATEST
+16:50:31  {"ts": "2026-11-28T16:50:31.503+00:00", "level": "INFO", "function": "summary", "message": "summary written", "correlation_id": "test-schedule-event", "load_date": "2026-11-28", "key": "summaries/2026-11-28.json", "claims_loaded": 43, "batches": 6}
+16:50:31  END RequestId: 3a4db10c-2bbc-456c-ab1a-40111255df0a
+16:50:31  REPORT RequestId: 3a4db10c-2bbc-456c-ab1a-40111255df0a	Duration: 437.71 ms	Billed Duration: 438 ms	Memory Size: 256 MB	Max Memory Used: 256 MB

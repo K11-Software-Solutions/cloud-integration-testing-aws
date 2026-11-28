@@ -1,0 +1,42 @@
+[
+  {
+    "batch_id": "06bd09-e2e",
+    "correlation_id": "corr-0f055875683541febd16e229629afbbd",
+    "received": 26,
+    "loaded": 20,
+    "rejected": 6,
+    "load_date": "2026-11-28"
+  },
+  {
+    "batch_id": "06bd09-duplicate-event",
+    "correlation_id": "corr-76c671e1fb674b2ca0feedc63064d988",
+    "received": 8,
+    "loaded": 6,
+    "rejected": 2,
+    "load_date": "2026-11-28"
+  },
+  {
+    "batch_id": "06bd09-same-file-twice",
+    "correlation_id": "corr-b8e5ee3ac6f84f0287d697d7fa91f699",
+    "received": 6,
+    "loaded": 5,
+    "rejected": 1,
+    "load_date": "2026-11-28"
+  },
+  {
+    "batch_id": "06bd09-correction",
+    "correlation_id": "corr-b62ad9ac5a0244c985d6c593c1a680f9",
+    "received": 4,
+    "loaded": 4,
+    "rejected": 0,
+    "load_date": "2026-11-28"
+  },
+  {
+    "batch_id": "06bd09-correction",
+    "correlation_id": "corr-b62ad9ac5a0244c985d6c593c1a680f9",
+    "received": 4,
+    "loaded": 4,
+    "rejected": 0,
+    "load_date": "2026-11-28"
+  }
+]

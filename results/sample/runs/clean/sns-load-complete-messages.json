@@ -1,0 +1,58 @@
+[
+  {
+    "batch_id": "594bf8-e2e",
+    "correlation_id": "corr-100cf124dc6a4e79a849190326d25d51",
+    "received": 26,
+    "loaded": 20,
+    "rejected": 6,
+    "load_date": "2026-11-28"
+  },
+  {
+    "batch_id": "594bf8-transient-failure",
+    "correlation_id": "corr-7e9eb3b69e254b7c90425eb289d943a8",
+    "received": 4,
+    "loaded": 4,
+    "rejected": 0,
+    "load_date": "2026-11-28"
+  },
+  {
+    "batch_id": "594bf8-timeout-first-attempt",
+    "correlation_id": "corr-4093b93d15ea4e1c9b207dc6da59322e",
+    "received": 4,
+    "loaded": 4,
+    "rejected": 0,
+    "load_date": "2026-11-28"
+  },
+  {
+    "batch_id": "594bf8-duplicate-event",
+    "correlation_id": "corr-5379f87b96d242a7b60da6d5559cf32f",
+    "received": 8,
+    "loaded": 6,
+    "rejected": 2,
+    "load_date": "2026-11-28"
+  },
+  {
+    "batch_id": "594bf8-same-file-twice",
+    "correlation_id": "corr-a9a90977b2444255aa886d6e7dcb2bb2",
+    "received": 6,
+    "loaded": 5,
+    "rejected": 1,
+    "load_date": "2026-11-28"
+  },
+  {
+    "batch_id": "594bf8-correction",
+    "correlation_id": "corr-1c7c3e496cec45529b4c762328e13954",
+    "received": 4,
+    "loaded": 4,
+    "rejected": 0,
+    "load_date": "2026-11-28"
+  },
+  {
+    "batch_id": "594bf8-correction",
+    "correlation_id": "corr-1c7c3e496cec45529b4c762328e13954",
+    "received": 4,
+    "loaded": 4,
+    "rejected": 0,
+    "load_date": "2026-11-28"
+  }
+]

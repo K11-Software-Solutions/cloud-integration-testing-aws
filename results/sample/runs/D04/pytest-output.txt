@@ -1,0 +1,135 @@
+$ python -m pytest -p no:cacheprovider -rfE --tb=short -v --mode defects --junitxml C:\Users\kavit\OneDrive\Documents\automation\k11-tech\cloud-integration-testing-aws\results\sample\runs\D04\junit.xml --defects D04
+# started 2026-11-28T16:53:44Z, exit code 1, 176 s
+
+============================= test session starts =============================
+platform win32 -- Python 3.11.0, pytest-8.4.2, pluggy-1.6.0 -- C:\Users\kavit\AppData\Local\Programs\Python\Python311\python.exe
+metadata: {'Python': '3.11.0', 'Platform': 'Windows-10-10.0.26300-SP0', 'Packages': {'pytest': '8.4.2', 'pluggy': '1.6.0'}, 'Plugins': {'allure-pytest': '2.15.3', 'anyio': '4.11.0', 'deepeval': '3.7.8', 'langsmith': '0.8.9', 'asyncio': '1.3.0', 'base-url': '2.1.0', 'html': '4.1.1', 'json-report': '1.5.0', 'metadata': '3.1.1', 'repeat': '0.9.4', 'rerunfailures': '12.0', 'timeout': '2.4.0', 'respx': '0.23.1'}, 'JAVA_HOME': 'C:\\Program Files\\Java\\jdk-21', 'Base URL': ''}
+cloud lab: target=localstack mode=defects defects=D04
+rootdir: C:\Users\kavit\OneDrive\Documents\automation\k11-tech\cloud-integration-testing-aws
+configfile: pytest.ini
+testpaths: tests
+plugins: allure-pytest-2.15.3, anyio-4.11.0, deepeval-3.7.8, langsmith-0.8.9, asyncio-1.3.0, base-url-2.1.0, html-4.1.1, json-report-1.5.0, metadata-3.1.1, repeat-0.9.4, rerunfailures-12.0, timeout-2.4.0, respx-0.23.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 88 items
+
+tests/test_00_unit_rules.py::test_generated_valid_rows_pass_every_rule PASSED [  1%]
+tests/test_00_unit_rules.py::test_each_invalid_kind_gives_its_reason[INVALID_MEMBER_ID] PASSED [  2%]
+tests/test_00_unit_rules.py::test_each_invalid_kind_gives_its_reason[UNKNOWN_PLACE_OF_SERVICE] PASSED [  3%]
+tests/test_00_unit_rules.py::test_each_invalid_kind_gives_its_reason[PAID_AMOUNT_OUT_OF_RANGE] PASSED [  4%]
+tests/test_00_unit_rules.py::test_each_invalid_kind_gives_its_reason[SERVICE_DATE_IN_FUTURE] PASSED [  5%]
+tests/test_00_unit_rules.py::test_each_invalid_kind_gives_its_reason[INVALID_PROVIDER_ID] PASSED [  6%]
+tests/test_00_unit_rules.py::test_each_invalid_kind_gives_its_reason[PAID_AMOUNT_MORE_THAN_2_DECIMALS] PASSED [  7%]
+tests/test_00_unit_rules.py::test_duplicate_claim_in_one_file_is_rejected PASSED [  9%]
+tests/test_00_unit_rules.py::test_unreadable_files_are_poison[\xff\xfe\x00\x81 not text] PASSED [ 10%]
+tests/test_00_unit_rules.py::test_unreadable_files_are_poison[member_id,paid_amount\nM0000001,1.00\n] PASSED [ 11%]
+tests/test_00_unit_rules.py::test_csv_round_trip_keeps_every_field PASSED [ 12%]
+tests/test_01_deployment.py::test_stack_has_every_output PASSED          [ 13%]
+tests/test_01_deployment.py::test_functions_are_active_on_python_312 PASSED [ 14%]
+tests/test_01_deployment.py::test_inbound_bucket_sends_csv_events_to_intake_queue PASSED [ 15%]
+tests/test_01_deployment.py::test_validator_reads_the_intake_queue_one_message_at_a_time PASSED [ 17%]
+tests/test_01_deployment.py::test_tables_have_the_indexes_the_code_queries PASSED [ 18%]
+tests/test_01_deployment.py::test_api_key_secret_exists_and_is_json_with_api_key PASSED [ 19%]
+tests/test_02_e2e_load.py::test_batch_record_counts_match_the_file PASSED [ 20%]
+tests/test_02_e2e_load.py::test_every_valid_claim_is_in_dynamodb_with_exact_values PASSED [ 21%]
+tests/test_02_e2e_load.py::test_no_invalid_claim_is_in_dynamodb PASSED   [ 22%]
+tests/test_02_e2e_load.py::test_claims_in_table_for_the_batch_equal_loaded_count PASSED [ 23%]
+tests/test_02_e2e_load.py::test_load_date_is_today_utc PASSED            [ 25%]
+tests/test_03_api.py::test_get_claim_returns_what_is_in_the_table PASSED [ 26%]
+tests/test_03_api.py::test_get_claim_returns_only_public_fields_no_phi PASSED [ 27%]
+tests/test_03_api.py::test_missing_api_key_is_401 PASSED                 [ 28%]
+tests/test_03_api.py::test_wrong_api_key_is_401 PASSED                   [ 29%]
+tests/test_03_api.py::test_unknown_claim_is_404 PASSED                   [ 30%]
+tests/test_03_api.py::test_rejected_claim_is_not_served PASSED           [ 31%]
+tests/test_03_api.py::test_get_batch_counts_agree_with_the_table PASSED  [ 32%]
+tests/test_04_rejects_and_sns.py::test_each_invalid_row_is_on_the_rejects_queue_with_its_reason PASSED [ 34%]
+tests/test_04_rejects_and_sns.py::test_reject_messages_carry_no_phi PASSED [ 35%]
+tests/test_04_rejects_and_sns.py::test_exactly_one_load_complete_message_per_batch PASSED [ 36%]
+tests/test_04_rejects_and_sns.py::test_load_complete_counts_are_right PASSED [ 37%]
+tests/test_04_rejects_and_sns.py::test_load_complete_has_batch_id_attribute_for_subscriber_filters PASSED [ 38%]
+tests/test_05_logs_and_tracing.py::test_one_search_by_correlation_id_shows_the_whole_journey PASSED [ 39%]
+tests/test_05_logs_and_tracing.py::test_every_validator_log_line_for_a_batch_has_the_correlation_id PASSED [ 40%]
+tests/test_05_logs_and_tracing.py::test_api_logs_the_callers_correlation_id PASSED [ 42%]
+tests/test_05_logs_and_tracing.py::test_log_lines_are_json_with_level_and_function PASSED [ 43%]
+tests/test_05_logs_and_tracing.py::test_log_groups_keep_logs_30_days_in_the_template PASSED [ 44%]
+tests/test_06_idempotency.py::test_duplicate_s3_event_does_not_change_the_data PASSED [ 45%]
+tests/test_06_idempotency.py::test_same_file_uploaded_twice_is_loaded_once PASSED [ 46%]
+tests/test_06_idempotency.py::test_corrected_file_with_new_content_is_reloaded PASSED [ 47%]
+tests/test_07_poison_and_dlq.py::test_poison_file_lands_in_the_dlq PASSED [ 48%]
+tests/test_07_poison_and_dlq.py::test_poison_file_was_tried_exactly_the_agreed_number_of_times PASSED [ 50%]
+tests/test_07_poison_and_dlq.py::test_file_missing_required_columns_lands_in_the_dlq PASSED [ 51%]
+tests/test_07_poison_and_dlq.py::test_poison_file_leaves_no_partial_data PASSED [ 52%]
+tests/test_07_poison_and_dlq.py::test_intake_queue_has_a_redrive_policy PASSED [ 53%]
+tests/test_08_retry_and_timeout.py::test_transient_failure_is_retried_and_the_file_loads PASSED [ 54%]
+tests/test_08_retry_and_timeout.py::test_timed_out_attempt_is_retried_and_the_file_loads PASSED [ 55%]
+tests/test_08_retry_and_timeout.py::test_visibility_timeout_is_at_least_six_times_the_function_timeout PASSED [ 56%]
+tests/test_08_retry_and_timeout.py::test_max_receive_count_matches_the_agreed_retry_policy PASSED [ 57%]
+tests/test_08_retry_and_timeout.py::test_dlq_keeps_messages_longer_than_the_source_queue PASSED [ 59%]
+tests/test_09_throttling.py::test_unprocessed_items_are_sent_again PASSED [ 60%]
+tests/test_09_throttling.py::test_throttling_error_is_retried PASSED     [ 61%]
+tests/test_09_throttling.py::test_writer_fails_loudly_when_throttling_never_stops PASSED [ 62%]
+tests/test_09_throttling.py::test_backoff_grows_between_retries PASSED   [ 63%]
+tests/test_09_throttling.py::test_sdk_retries_are_switched_on PASSED     [ 64%]
+tests/test_09_throttling.py::test_more_than_25_items_are_split_into_batches PASSED [ 65%]
+tests/test_10_secrets.py::test_secret_value_is_generated_not_written_in_the_template PASSED [ 67%]
+tests/test_10_secrets.py::test_no_function_environment_contains_the_secret_value PASSED [ 68%]
+tests/test_10_secrets.py::test_no_environment_variable_looks_like_a_secret PASSED [ 69%]
+tests/test_10_secrets.py::test_source_code_and_template_have_no_secret_literals PASSED [ 70%]
+tests/test_10_secrets.py::test_the_secret_value_never_appears_in_logs PASSED [ 71%]
+tests/test_10_secrets.py::test_api_function_reads_the_secret_by_id PASSED [ 72%]
+tests/test_11_phi_in_logs.py::test_no_member_name_or_date_of_birth_in_any_log PASSED [ 73%]
+tests/test_11_phi_in_logs.py::test_rejected_rows_are_logged_without_phi PASSED [ 75%]
+tests/test_11_phi_in_logs.py::test_no_ssn_like_pattern_in_logs PASSED    [ 76%]
+tests/test_11_phi_in_logs.py::test_load_complete_message_has_no_phi PASSED [ 77%]
+tests/test_12_iam_least_privilege.py::test_no_wildcard_actions[ApiRole] PASSED [ 78%]
+tests/test_12_iam_least_privilege.py::test_no_wildcard_actions[SummaryRole] PASSED [ 79%]
+tests/test_12_iam_least_privilege.py::test_no_wildcard_actions[ValidatorRole] FAILED [ 80%]
+tests/test_12_iam_least_privilege.py::test_no_wildcard_resources[ApiRole] PASSED [ 81%]
+tests/test_12_iam_least_privilege.py::test_no_wildcard_resources[SummaryRole] PASSED [ 82%]
+tests/test_12_iam_least_privilege.py::test_no_wildcard_resources[ValidatorRole] FAILED [ 84%]
+tests/test_12_iam_least_privilege.py::test_only_the_actions_the_function_needs[ApiRole] PASSED [ 85%]
+tests/test_12_iam_least_privilege.py::test_only_the_actions_the_function_needs[SummaryRole] PASSED [ 86%]
+tests/test_12_iam_least_privilege.py::test_only_the_actions_the_function_needs[ValidatorRole] FAILED [ 87%]
+tests/test_12_iam_least_privilege.py::test_no_managed_policies_and_only_lambda_can_assume[ApiRole] PASSED [ 88%]
+tests/test_12_iam_least_privilege.py::test_no_managed_policies_and_only_lambda_can_assume[SummaryRole] PASSED [ 89%]
+tests/test_12_iam_least_privilege.py::test_no_managed_policies_and_only_lambda_can_assume[ValidatorRole] PASSED [ 90%]
+tests/test_12_iam_least_privilege.py::test_no_notaction_or_notresource PASSED [ 92%]
+tests/test_12_iam_least_privilege.py::test_intake_queue_accepts_messages_only_from_the_inbound_bucket PASSED [ 93%]
+tests/test_12_iam_least_privilege.py::test_buckets_block_public_access_and_encrypt PASSED [ 94%]
+tests/test_12_iam_least_privilege.py::test_deployed_policy_has_no_wildcards_either[ApiRole] PASSED [ 95%]
+tests/test_12_iam_least_privilege.py::test_deployed_policy_has_no_wildcards_either[SummaryRole] PASSED [ 96%]
+tests/test_12_iam_least_privilege.py::test_deployed_policy_has_no_wildcards_either[ValidatorRole] FAILED [ 97%]
+tests/test_13_nightly_summary.py::test_schedule_runs_nightly_and_targets_the_summary_function PASSED [ 98%]
+tests/test_13_nightly_summary.py::test_summary_reconciles_with_the_table_and_the_batch_records PASSED [100%]Running teardown with pytest sessionfinish...
+
+
+================================== FAILURES ===================================
+___________________ test_no_wildcard_actions[ValidatorRole] ___________________
+tests\test_12_iam_least_privilege.py:41: in test_no_wildcard_actions
+    assert not bad, "%s allows wildcard actions %s" % (role, bad)
+E   AssertionError: ValidatorRole allows wildcard actions ['dynamodb:*', 's3:*']
+E   assert not ['dynamodb:*', 's3:*']
+__________________ test_no_wildcard_resources[ValidatorRole] __________________
+tests\test_12_iam_least_privilege.py:49: in test_no_wildcard_resources
+    assert not bad, "%s has Resource \"*\" in statement(s) %s" % (role, bad)
+E   AssertionError: ValidatorRole has Resource "*" in statement(s) ['QuickFixForAccessDenied']
+E   assert not ['QuickFixForAccessDenied']
+___________ test_only_the_actions_the_function_needs[ValidatorRole] ___________
+tests\test_12_iam_least_privilege.py:57: in test_only_the_actions_the_function_needs
+    assert actions <= ALLOWED[role], "%s: unexpected actions %s" % (role, sorted(actions - ALLOWED[role]))
+E   AssertionError: ValidatorRole: unexpected actions ['dynamodb:*', 's3:*']
+E   assert {'dynamodb:*'...gStream', ...} <= {'dynamodb:Ba...gEvents', ...}
+E     
+E     Extra items in the left set:
+E     'dynamodb:*'
+E     's3:*'
+_________ test_deployed_policy_has_no_wildcards_either[ValidatorRole] _________
+tests\test_12_iam_least_privilege.py:102: in test_deployed_policy_has_no_wildcards_either
+    assert not [a for s in statements for a in _listify(s["Action"]) if "*" in a]
+E   AssertionError: assert not ['dynamodb:*', 's3:*']
+- generated xml file: C:\Users\kavit\OneDrive\Documents\automation\k11-tech\cloud-integration-testing-aws\results\sample\runs\D04\junit.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_12_iam_least_privilege.py::test_no_wildcard_actions[ValidatorRole]
+FAILED tests/test_12_iam_least_privilege.py::test_no_wildcard_resources[ValidatorRole]
+FAILED tests/test_12_iam_least_privilege.py::test_only_the_actions_the_function_needs[ValidatorRole]
+FAILED tests/test_12_iam_least_privilege.py::test_deployed_policy_has_no_wildcards_either[ValidatorRole]
+================== 4 failed, 84 passed in 167.50s (0:02:47) ===================

@@ -1,0 +1,338 @@
+$ python -m pytest -p no:cacheprovider -rfE --tb=short -v --mode defects --junitxml C:\Users\kavit\OneDrive\Documents\automation\k11-tech\cloud-integration-testing-aws\results\sample\runs\defects\junit.xml
+# started 2026-11-28T16:27:31Z, exit code 1, 664 s
+
+============================= test session starts =============================
+platform win32 -- Python 3.11.0, pytest-8.4.2, pluggy-1.6.0 -- C:\Users\kavit\AppData\Local\Programs\Python\Python311\python.exe
+metadata: {'Python': '3.11.0', 'Platform': 'Windows-10-10.0.26300-SP0', 'Packages': {'pytest': '8.4.2', 'pluggy': '1.6.0'}, 'Plugins': {'allure-pytest': '2.15.3', 'anyio': '4.11.0', 'deepeval': '3.7.8', 'langsmith': '0.8.9', 'asyncio': '1.3.0', 'base-url': '2.1.0', 'html': '4.1.1', 'json-report': '1.5.0', 'metadata': '3.1.1', 'repeat': '0.9.4', 'rerunfailures': '12.0', 'timeout': '2.4.0', 'respx': '0.23.1'}, 'JAVA_HOME': 'C:\\Program Files\\Java\\jdk-21', 'Base URL': ''}
+cloud lab: target=localstack mode=defects defects=D01,D02,D03,D04,D05,D06,D07,D08,D09,D10
+rootdir: C:\Users\kavit\OneDrive\Documents\automation\k11-tech\cloud-integration-testing-aws
+configfile: pytest.ini
+testpaths: tests
+plugins: allure-pytest-2.15.3, anyio-4.11.0, deepeval-3.7.8, langsmith-0.8.9, asyncio-1.3.0, base-url-2.1.0, html-4.1.1, json-report-1.5.0, metadata-3.1.1, repeat-0.9.4, rerunfailures-12.0, timeout-2.4.0, respx-0.23.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 88 items
+
+tests/test_00_unit_rules.py::test_generated_valid_rows_pass_every_rule PASSED [  1%]
+tests/test_00_unit_rules.py::test_each_invalid_kind_gives_its_reason[INVALID_MEMBER_ID] PASSED [  2%]
+tests/test_00_unit_rules.py::test_each_invalid_kind_gives_its_reason[UNKNOWN_PLACE_OF_SERVICE] PASSED [  3%]
+tests/test_00_unit_rules.py::test_each_invalid_kind_gives_its_reason[PAID_AMOUNT_OUT_OF_RANGE] PASSED [  4%]
+tests/test_00_unit_rules.py::test_each_invalid_kind_gives_its_reason[SERVICE_DATE_IN_FUTURE] PASSED [  5%]
+tests/test_00_unit_rules.py::test_each_invalid_kind_gives_its_reason[INVALID_PROVIDER_ID] PASSED [  6%]
+tests/test_00_unit_rules.py::test_each_invalid_kind_gives_its_reason[PAID_AMOUNT_MORE_THAN_2_DECIMALS] PASSED [  7%]
+tests/test_00_unit_rules.py::test_duplicate_claim_in_one_file_is_rejected PASSED [  9%]
+tests/test_00_unit_rules.py::test_unreadable_files_are_poison[\xff\xfe\x00\x81 not text] PASSED [ 10%]
+tests/test_00_unit_rules.py::test_unreadable_files_are_poison[member_id,paid_amount\nM0000001,1.00\n] PASSED [ 11%]
+tests/test_00_unit_rules.py::test_csv_round_trip_keeps_every_field PASSED [ 12%]
+tests/test_01_deployment.py::test_stack_has_every_output PASSED          [ 13%]
+tests/test_01_deployment.py::test_functions_are_active_on_python_312 PASSED [ 14%]
+tests/test_01_deployment.py::test_inbound_bucket_sends_csv_events_to_intake_queue PASSED [ 15%]
+tests/test_01_deployment.py::test_validator_reads_the_intake_queue_one_message_at_a_time PASSED [ 17%]
+tests/test_01_deployment.py::test_tables_have_the_indexes_the_code_queries PASSED [ 18%]
+tests/test_01_deployment.py::test_api_key_secret_exists_and_is_json_with_api_key PASSED [ 19%]
+tests/test_02_e2e_load.py::test_batch_record_counts_match_the_file FAILED [ 20%]
+tests/test_02_e2e_load.py::test_every_valid_claim_is_in_dynamodb_with_exact_values PASSED [ 21%]
+tests/test_02_e2e_load.py::test_no_invalid_claim_is_in_dynamodb PASSED   [ 22%]
+tests/test_02_e2e_load.py::test_claims_in_table_for_the_batch_equal_loaded_count FAILED [ 23%]
+tests/test_02_e2e_load.py::test_load_date_is_today_utc PASSED            [ 25%]
+tests/test_03_api.py::test_get_claim_returns_what_is_in_the_table PASSED [ 26%]
+tests/test_03_api.py::test_get_claim_returns_only_public_fields_no_phi FAILED [ 27%]
+tests/test_03_api.py::test_missing_api_key_is_401 PASSED                 [ 28%]
+tests/test_03_api.py::test_wrong_api_key_is_401 PASSED                   [ 29%]
+tests/test_03_api.py::test_unknown_claim_is_404 PASSED                   [ 30%]
+tests/test_03_api.py::test_rejected_claim_is_not_served PASSED           [ 31%]
+tests/test_03_api.py::test_get_batch_counts_agree_with_the_table FAILED  [ 32%]
+tests/test_04_rejects_and_sns.py::test_each_invalid_row_is_on_the_rejects_queue_with_its_reason PASSED [ 34%]
+tests/test_04_rejects_and_sns.py::test_reject_messages_carry_no_phi PASSED [ 35%]
+tests/test_04_rejects_and_sns.py::test_exactly_one_load_complete_message_per_batch PASSED [ 36%]
+tests/test_04_rejects_and_sns.py::test_load_complete_counts_are_right FAILED [ 37%]
+tests/test_04_rejects_and_sns.py::test_load_complete_has_batch_id_attribute_for_subscriber_filters PASSED [ 38%]
+tests/test_05_logs_and_tracing.py::test_one_search_by_correlation_id_shows_the_whole_journey FAILED [ 39%]
+tests/test_05_logs_and_tracing.py::test_every_validator_log_line_for_a_batch_has_the_correlation_id FAILED [ 40%]
+tests/test_05_logs_and_tracing.py::test_api_logs_the_callers_correlation_id FAILED [ 42%]
+tests/test_05_logs_and_tracing.py::test_log_lines_are_json_with_level_and_function PASSED [ 43%]
+tests/test_05_logs_and_tracing.py::test_log_groups_keep_logs_30_days_in_the_template PASSED [ 44%]
+tests/test_06_idempotency.py::test_duplicate_s3_event_does_not_change_the_data FAILED [ 45%]
+tests/test_06_idempotency.py::test_same_file_uploaded_twice_is_loaded_once FAILED [ 46%]
+tests/test_06_idempotency.py::test_corrected_file_with_new_content_is_reloaded PASSED [ 47%]
+tests/test_07_poison_and_dlq.py::test_poison_file_lands_in_the_dlq FAILED [ 48%]
+tests/test_07_poison_and_dlq.py::test_poison_file_was_tried_exactly_the_agreed_number_of_times FAILED [ 50%]
+tests/test_07_poison_and_dlq.py::test_file_missing_required_columns_lands_in_the_dlq FAILED [ 51%]
+tests/test_07_poison_and_dlq.py::test_poison_file_leaves_no_partial_data PASSED [ 52%]
+tests/test_07_poison_and_dlq.py::test_intake_queue_has_a_redrive_policy FAILED [ 53%]
+tests/test_08_retry_and_timeout.py::test_transient_failure_is_retried_and_the_file_loads FAILED [ 54%]
+tests/test_08_retry_and_timeout.py::test_timed_out_attempt_is_retried_and_the_file_loads PASSED [ 55%]
+tests/test_08_retry_and_timeout.py::test_visibility_timeout_is_at_least_six_times_the_function_timeout FAILED [ 56%]
+tests/test_08_retry_and_timeout.py::test_max_receive_count_matches_the_agreed_retry_policy FAILED [ 57%]
+tests/test_08_retry_and_timeout.py::test_dlq_keeps_messages_longer_than_the_source_queue PASSED [ 59%]
+tests/test_09_throttling.py::test_unprocessed_items_are_sent_again FAILED [ 60%]
+tests/test_09_throttling.py::test_throttling_error_is_retried FAILED     [ 61%]
+tests/test_09_throttling.py::test_writer_fails_loudly_when_throttling_never_stops FAILED [ 62%]
+tests/test_09_throttling.py::test_backoff_grows_between_retries FAILED   [ 63%]
+tests/test_09_throttling.py::test_sdk_retries_are_switched_on FAILED     [ 64%]
+tests/test_09_throttling.py::test_more_than_25_items_are_split_into_batches PASSED [ 65%]
+tests/test_10_secrets.py::test_secret_value_is_generated_not_written_in_the_template FAILED [ 67%]
+tests/test_10_secrets.py::test_no_function_environment_contains_the_secret_value FAILED [ 68%]
+tests/test_10_secrets.py::test_no_environment_variable_looks_like_a_secret FAILED [ 69%]
+tests/test_10_secrets.py::test_source_code_and_template_have_no_secret_literals PASSED [ 70%]
+tests/test_10_secrets.py::test_the_secret_value_never_appears_in_logs PASSED [ 71%]
+tests/test_10_secrets.py::test_api_function_reads_the_secret_by_id PASSED [ 72%]
+tests/test_11_phi_in_logs.py::test_no_member_name_or_date_of_birth_in_any_log FAILED [ 73%]
+tests/test_11_phi_in_logs.py::test_rejected_rows_are_logged_without_phi FAILED [ 75%]
+tests/test_11_phi_in_logs.py::test_no_ssn_like_pattern_in_logs PASSED    [ 76%]
+tests/test_11_phi_in_logs.py::test_load_complete_message_has_no_phi PASSED [ 77%]
+tests/test_12_iam_least_privilege.py::test_no_wildcard_actions[ApiRole] PASSED [ 78%]
+tests/test_12_iam_least_privilege.py::test_no_wildcard_actions[SummaryRole] PASSED [ 79%]
+tests/test_12_iam_least_privilege.py::test_no_wildcard_actions[ValidatorRole] FAILED [ 80%]
+tests/test_12_iam_least_privilege.py::test_no_wildcard_resources[ApiRole] PASSED [ 81%]
+tests/test_12_iam_least_privilege.py::test_no_wildcard_resources[SummaryRole] PASSED [ 82%]
+tests/test_12_iam_least_privilege.py::test_no_wildcard_resources[ValidatorRole] FAILED [ 84%]
+tests/test_12_iam_least_privilege.py::test_only_the_actions_the_function_needs[ApiRole] PASSED [ 85%]
+tests/test_12_iam_least_privilege.py::test_only_the_actions_the_function_needs[SummaryRole] PASSED [ 86%]
+tests/test_12_iam_least_privilege.py::test_only_the_actions_the_function_needs[ValidatorRole] FAILED [ 87%]
+tests/test_12_iam_least_privilege.py::test_no_managed_policies_and_only_lambda_can_assume[ApiRole] PASSED [ 88%]
+tests/test_12_iam_least_privilege.py::test_no_managed_policies_and_only_lambda_can_assume[SummaryRole] PASSED [ 89%]
+tests/test_12_iam_least_privilege.py::test_no_managed_policies_and_only_lambda_can_assume[ValidatorRole] PASSED [ 90%]
+tests/test_12_iam_least_privilege.py::test_no_notaction_or_notresource PASSED [ 92%]
+tests/test_12_iam_least_privilege.py::test_intake_queue_accepts_messages_only_from_the_inbound_bucket PASSED [ 93%]
+tests/test_12_iam_least_privilege.py::test_buckets_block_public_access_and_encrypt PASSED [ 94%]
+tests/test_12_iam_least_privilege.py::test_deployed_policy_has_no_wildcards_either[ApiRole] PASSED [ 95%]
+tests/test_12_iam_least_privilege.py::test_deployed_policy_has_no_wildcards_either[SummaryRole] PASSED [ 96%]
+tests/test_12_iam_least_privilege.py::test_deployed_policy_has_no_wildcards_either[ValidatorRole] FAILED [ 97%]
+tests/test_13_nightly_summary.py::test_schedule_runs_nightly_and_targets_the_summary_function PASSED [ 98%]
+tests/test_13_nightly_summary.py::test_summary_reconciles_with_the_table_and_the_batch_records FAILED [100%]Running teardown with pytest sessionfinish...
+
+
+================================== FAILURES ===================================
+___________________ test_batch_record_counts_match_the_file ___________________
+tests\test_02_e2e_load.py:12: in test_batch_record_counts_match_the_file
+    assert rec["loaded"] == len(exp["valid"])
+E   AssertionError: assert Decimal('26') == 20
+E    +  where 20 = len([{'claim_id': 'CLM-22307869', 'member_dob': '1977-01-04', 'member_id': 'M7176479', 'member_name': 'Taylor Demoford', ...}, {'claim_id': 'CLM-33087859', 'member_dob': '1995-05-16', 'member_id': 'M8365639', 'member_name': 'Morgan Labfield', ...}, {'claim_id': 'CLM-71207763', 'member_dob': '1996-09-20', 'member_id': 'M7882805', 'member_name': 'Taylor Mockridge', ...}, {'claim_id': 'CLM-07225618', 'member_dob': '2004-03-29', 'member_id': 'M0058859', 'member_name': 'Sage Samplesson', ...}, {'claim_id': 'CLM-11508427', 'member_dob': '1988-05-29', 'member_id': 'M9707894', 'member_name': 'Finley Mockridge', ...}, {'claim_id': 'CLM-89125897', 'member_dob': '1962-04-26', 'member_id': 'M9869522', 'member_name': 'Taylor Stubbins', ...}, ...])
+____________ test_claims_in_table_for_the_batch_equal_loaded_count ____________
+tests\test_02_e2e_load.py:34: in test_claims_in_table_for_the_batch_equal_loaded_count
+    assert len(items) == loaded.record["loaded"] == len(loaded.expected["valid"])
+E   AssertionError: assert 20 == Decimal('26')
+E    +  where 20 = len([{'batch_id': 'dbcf63-e2e', 'claim_id': 'CLM-71207763', 'correlation_id': 'corr-559cdca88f79478aa96b9d7b24523a7b', 'load_date': '2026-11-28', ...}, {'batch_id': 'dbcf63-e2e', 'claim_id': 'CLM-50035847', 'correlation_id': 'corr-559cdca88f79478aa96b9d7b24523a7b', 'load_date': '2026-11-28', ...}, {'batch_id': 'dbcf63-e2e', 'claim_id': 'CLM-82895111', 'correlation_id': 'corr-559cdca88f79478aa96b9d7b24523a7b', 'load_date': '2026-11-28', ...}, {'batch_id': 'dbcf63-e2e', 'claim_id': 'CLM-83381255', 'correlation_id': 'corr-559cdca88f79478aa96b9d7b24523a7b', 'load_date': '2026-11-28', ...}, {'batch_id': 'dbcf63-e2e', 'claim_id': 'CLM-22307869', 'correlation_id': 'corr-559cdca88f79478aa96b9d7b24523a7b', 'load_date': '2026-11-28', ...}, {'batch_id': 'dbcf63-e2e', 'claim_id': 'CLM-19096684', 'correlation_id': 'corr-559cdca88f79478aa96b9d7b24523a7b', 'load_date': '2026-11-28', ...}, ...])
+______________ test_get_claim_returns_only_public_fields_no_phi _______________
+tests\test_03_api.py:23: in test_get_claim_returns_only_public_fields_no_phi
+    assert not (PHI_COLUMNS & set(body)), "PHI fields returned: %s" % sorted(PHI_COLUMNS & set(body))
+E   AssertionError: PHI fields returned: ['member_dob', 'member_name']
+E   assert not ({'member_dob', 'member_name'} & {'batch_id', 'claim_id', 'correlation_id', 'load_date', 'member_dob', 'member_id', ...})
+E    +  where {'batch_id', 'claim_id', 'correlation_id', 'load_date', 'member_dob', 'member_id', ...} = set({'batch_id': 'dbcf63-e2e', 'claim_id': 'CLM-33087859', 'correlation_id': 'corr-559cdca88f79478aa96b9d7b24523a7b', 'load_date': '2026-11-28', ...})
+_________________ test_get_batch_counts_agree_with_the_table __________________
+tests\test_03_api.py:48: in test_get_batch_counts_agree_with_the_table
+    assert int(body["loaded"]) == body["claims_in_table"] == len(loaded.expected["valid"])
+E   AssertionError: assert 26 == 20
+E    +  where 26 = int('26')
+_____________________ test_load_complete_counts_are_right _____________________
+tests\test_04_rejects_and_sns.py:32: in test_load_complete_counts_are_right
+    assert body["loaded"] == len(loaded.expected["valid"])
+E   AssertionError: assert 26 == 20
+E    +  where 20 = len([{'claim_id': 'CLM-22307869', 'member_dob': '1977-01-04', 'member_id': 'M7176479', 'member_name': 'Taylor Demoford', ...}, {'claim_id': 'CLM-33087859', 'member_dob': '1995-05-16', 'member_id': 'M8365639', 'member_name': 'Morgan Labfield', ...}, {'claim_id': 'CLM-71207763', 'member_dob': '1996-09-20', 'member_id': 'M7882805', 'member_name': 'Taylor Mockridge', ...}, {'claim_id': 'CLM-07225618', 'member_dob': '2004-03-29', 'member_id': 'M0058859', 'member_name': 'Sage Samplesson', ...}, {'claim_id': 'CLM-11508427', 'member_dob': '1988-05-29', 'member_id': 'M9707894', 'member_name': 'Finley Mockridge', ...}, {'claim_id': 'CLM-89125897', 'member_dob': '1962-04-26', 'member_id': 'M9869522', 'member_name': 'Taylor Stubbins', ...}, ...])
+__________ test_one_search_by_correlation_id_shows_the_whole_journey __________
+tests\test_05_logs_and_tracing.py:14: in test_one_search_by_correlation_id_shows_the_whole_journey
+    steps = wait_until(lambda: (lambda s: s if "load complete" in s else None)(_journey(lab, loaded)),
+cloudtest\wait.py:29: in wait_until
+    raise WaitTimeout("Timed out after %.0f s waiting for %s (%s)" % (timeout, what, detail))
+E   cloudtest.wait.WaitTimeout: Timed out after 45 s waiting for log lines for corr-559cdca88f79478aa96b9d7b24523a7b (last value: None)
+______ test_every_validator_log_line_for_a_batch_has_the_correlation_id _______
+tests\test_05_logs_and_tracing.py:25: in test_every_validator_log_line_for_a_batch_has_the_correlation_id
+    assert not missing, "%d line(s) without the correlation id, e.g. %r" % (len(missing), missing[:3])
+E   AssertionError: 9 line(s) without the correlation id, e.g. ['file received', 'claims written', 'claim rejected']
+E   assert not ['file received', 'claims written', 'claim rejected', 'claim rejected', 'claim rejected', 'claim rejected', ...]
+__________________ test_api_logs_the_callers_correlation_id ___________________
+tests\test_05_logs_and_tracing.py:32: in test_api_logs_the_callers_correlation_id
+    lines = wait_until(lambda: json_lines(lab.log_lines(cid, ["/aws/lambda/claims-lab-api"])), timeout=30,
+cloudtest\wait.py:29: in wait_until
+    raise WaitTimeout("Timed out after %.0f s waiting for %s (%s)" % (timeout, what, detail))
+E   cloudtest.wait.WaitTimeout: Timed out after 30 s waiting for API log line with api-3598ae4262e2471f98ece56948031a6d (last value: [])
+______________ test_duplicate_s3_event_does_not_change_the_data _______________
+tests\test_06_idempotency.py:35: in test_duplicate_s3_event_does_not_change_the_data
+    assert (after["received"], after["loaded"], after["rejected"]) == (first["received"], first["loaded"], first["rejected"])
+E   AssertionError: assert (Decimal('16'... Decimal('4')) == (Decimal('8')... Decimal('2'))
+E     
+E     At index 0 diff: Decimal('16') != Decimal('8')
+E     
+E     Full diff:
+E       (
+E     +     Decimal('16'),
+E     +     Decimal('16'),...
+E     
+E     ...Full output truncated (7 lines hidden), use '-vv' to show
+________________ test_same_file_uploaded_twice_is_loaded_once _________________
+tests\test_06_idempotency.py:47: in test_same_file_uploaded_twice_is_loaded_once
+    assert len(lab.sns_for(batch)) == 1
+E   assert 3 == 1
+E    +  where 3 = len([{'attributes': {'AWSTraceHeader': 'Root=1-6b0b01b8-bf6b0b9dfcdfbee6ceabef94;Parent=3639e7a0ffad760b;Sampled=1', 'ApproximateFirstReceiveTimestamp': '1795883448749', 'ApproximateReceiveCount': '1', 'SenderId': '000000000000', ...}, 'body': {'message': {'batch_id': 'dbcf63-same-file-twice', 'correlation_id': 'corr-73ab535647e34683a947424fd2aed342', 'load_date': '2026-11-28', 'loaded': 6, ...}, 'message_attributes': {'batch_id': 'dbcf63-same-file-twice'}, 'raw': '{"Type": "Notification", "MessageId": "e49de408-8d1b-4a60-a613-ff21986f0282", "TopicArn": "arn:aws:sns:us-east-1:000000000000:claims-lab-load-complete", "Message": "{\\"batch_id\\": \\"dbcf63-same-file-twice\\", \\"correlation_id\\": \\"corr-73ab535647e34683a947424fd2aed342\\", \\"received\\": 6, \\"loaded\\": 6, \\"rejected\\": 1, \\"load_date\\": \\"2026-11-28\\"}", "Timestamp": "2026-11-28T16:30:48.628Z", "UnsubscribeURL": "http://localhost.localstack.cloud:4566/?Action=Unsubscribe&SubscriptionArn=arn:aws:sns:us-east-1:000000000000:claims-lab-load-complete:6bde0c61-fa6a-45b0-9d38-4b08bb547b86", "Subject": "claims load complete", "MessageAttributes": {"batch_id": {"Type": "String", "Value": "dbcf63-same-file-twice"}}, "S...lab-load-complete", "Message": "{\\"batch_id\\": \\"dbcf63-same-file-twice\\", \\"correlation_id\\": \\"corr-73ab535647e34683a947424fd2aed342\\", \\"received\\": 6, \\"loaded\\": 6, \\"rejected\\": 1, \\"load_date\\": \\"2026-11-28\\"}", "Timestamp": "2026-11-28T16:30:50.892Z", "UnsubscribeURL": "http://localhost.localstack.cloud:4566/?Action=Unsubscribe&SubscriptionArn=arn:aws:sns:us-east-1:000000000000:claims-lab-load-complete:6bde0c61-fa6a-45b0-9d38-4b08bb547b86", "Subject": "claims load complete", "MessageAttributes": {"batch_id": {"Type": "String", "Value": "dbcf63-same-file-twice"}}, "SignatureVersion": "1", "Signature": "FwMjLdBXfwZOFynhRdRXDj3ecGyiB1m5+mkLkCNGIbMHva9yz+DvTBoMNB/k+929YDA2P42+1340c94K/4ys0EfPFsXmrIzNU9AAJYv0UBLhK25JyPLFTnV4QV13jTe0O+VL941Pz4KsKScUEiaUGll8DpL52l5AZTA791BQrEIGOvP0YskIt2ku5AaKrrUAL5KZUsIKtyKfMsgoiS4nqtkHL/M9SLeeR2SMcGt0/8ZsOJg1vRaIjQCD+KFh78SxMOHXFKb0U0EyjbGevtqDFQqheiaVM2gWJPMzsRIgly3yeSAwsgtObhnRIxNSdQiOs/zVitFeCS8kJ6NHrwXiJw==", "SigningCertURL": "http://localhost.localstack.cloud:4566/_aws/sns/SimpleNotificationService-6c6f63616c737461636b69736e696365.pem"}', 'subject': 'claims load complete'}, 'id': 'c72c4d03-ce66-4819-af7b-49d75b366289'}])
+E    +    where [{'attributes': {'AWSTraceHeader': 'Root=1-6b0b01b8-bf6b0b9dfcdfbee6ceabef94;Parent=3639e7a0ffad760b;Sampled=1', 'ApproximateFirstReceiveTimestamp': '1795883448749', 'ApproximateReceiveCount': '1', 'SenderId': '000000000000', ...}, 'body': {'message': {'batch_id': 'dbcf63-same-file-twice', 'correlation_id': 'corr-73ab535647e34683a947424fd2aed342', 'load_date': '2026-11-28', 'loaded': 6, ...}, 'message_attributes': {'batch_id': 'dbcf63-same-file-twice'}, 'raw': '{"Type": "Notification", "MessageId": "e49de408-8d1b-4a60-a613-ff21986f0282", "TopicArn": "arn:aws:sns:us-east-1:000000000000:claims-lab-load-complete", "Message": "{\\"batch_id\\": \\"dbcf63-same-file-twice\\", \\"correlation_id\\": \\"corr-73ab535647e34683a947424fd2aed342\\", \\"received\\": 6, \\"loaded\\": 6, \\"rejected\\": 1, \\"load_date\\": \\"2026-11-28\\"}", "Timestamp": "2026-11-28T16:30:48.628Z", "UnsubscribeURL": "http://localhost.localstack.cloud:4566/?Action=Unsubscribe&SubscriptionArn=arn:aws:sns:us-east-1:000000000000:claims-lab-load-complete:6bde0c61-fa6a-45b0-9d38-4b08bb547b86", "Subject": "claims load complete", "MessageAttributes": {"batch_id": {"Type": "String", "Value": "dbcf63-same-file-twice"}}, "S...lab-load-complete", "Message": "{\\"batch_id\\": \\"dbcf63-same-file-twice\\", \\"correlation_id\\": \\"corr-73ab535647e34683a947424fd2aed342\\", \\"received\\": 6, \\"loaded\\": 6, \\"rejected\\": 1, \\"load_date\\": \\"2026-11-28\\"}", "Timestamp": "2026-11-28T16:30:50.892Z", "UnsubscribeURL": "http://localhost.localstack.cloud:4566/?Action=Unsubscribe&SubscriptionArn=arn:aws:sns:us-east-1:000000000000:claims-lab-load-complete:6bde0c61-fa6a-45b0-9d38-4b08bb547b86", "Subject": "claims load complete", "MessageAttributes": {"batch_id": {"Type": "String", "Value": "dbcf63-same-file-twice"}}, "SignatureVersion": "1", "Signature": "FwMjLdBXfwZOFynhRdRXDj3ecGyiB1m5+mkLkCNGIbMHva9yz+DvTBoMNB/k+929YDA2P42+1340c94K/4ys0EfPFsXmrIzNU9AAJYv0UBLhK25JyPLFTnV4QV13jTe0O+VL941Pz4KsKScUEiaUGll8DpL52l5AZTA791BQrEIGOvP0YskIt2ku5AaKrrUAL5KZUsIKtyKfMsgoiS4nqtkHL/M9SLeeR2SMcGt0/8ZsOJg1vRaIjQCD+KFh78SxMOHXFKb0U0EyjbGevtqDFQqheiaVM2gWJPMzsRIgly3yeSAwsgtObhnRIxNSdQiOs/zVitFeCS8kJ6NHrwXiJw==", "SigningCertURL": "http://localhost.localstack.cloud:4566/_aws/sns/SimpleNotificationService-6c6f63616c737461636b69736e696365.pem"}', 'subject': 'claims load complete'}, 'id': 'c72c4d03-ce66-4819-af7b-49d75b366289'}] = sns_for(Batch(batch_id='dbcf63-same-file-twice', key='inbound/dbcf63-same-file-twice.csv', correlation_id='corr-73ab535647e34683a947424fd2aed342', etag='efdb9ddeb027aacbae24ddc86c495133', rows=[{'claim_id': 'CLM-37585215', 'member_id': 'M8645842', 'member_name': 'Dakota Stubbins', 'member_dob': '1974-11-16', 'provider_id': 'P48094', 'service_date': '2026-09-11', 'place_of_service': '11', 'procedure_code': '24671', 'paid_amount': '2704.93'}, {'claim_id': 'CLM-48649299', 'member_id': 'M2219980', 'member_name': 'Skyler Samplesson', 'member_dob': '2010-07-26', 'provider_id': 'P84387', 'service_date': '2026-09-27', 'place_of_service': '11', 'procedure_code': '62146', 'paid_amount': '775.10'}, {'claim_id': 'CLM-17979601', 'member_id': 'M0657434', 'member_name': 'Hayden Testwell', 'member_dob': '1979-08-22', 'provider_id': 'P47843', 'service_date': '2026-09-04', 'place_of_service': '11', 'procedure_code': '33229', 'paid_amount': '2774.24'}, {'claim_id': 'CLM-65155404', 'member_id': 'M8326723', 'member_name': 'Morgan Stubbins', 'member_dob': '1967-10-13', 'provider_id': 'P28034', 'service_date': '2026-10-28', 'place_of_service': '23', 'procedure_code': '58278', 'paid_amount': '553.47'}, {'claim_...e_date': '2026-10-28', 'place_of_service': '23', 'procedure_code': '58278', 'paid_amount': '553.47'}, {'claim_id': 'CLM-37585215', 'member_id': 'M8645842', 'member_name': 'Dakota Stubbins', 'member_dob': '1974-11-16', 'provider_id': 'P48094', 'service_date': '2026-09-11', 'place_of_service': '11', 'procedure_code': '24671', 'paid_amount': '2704.93'}, {'claim_id': 'CLM-48649299', 'member_id': 'M2219980', 'member_name': 'Skyler Samplesson', 'member_dob': '2010-07-26', 'provider_id': 'P84387', 'service_date': '2026-09-27', 'place_of_service': '11', 'procedure_code': '62146', 'paid_amount': '775.10'}, {'claim_id': 'CLM-17979601', 'member_id': 'M0657434', 'member_name': 'Hayden Testwell', 'member_dob': '1979-08-22', 'provider_id': 'P47843', 'service_date': '2026-09-04', 'place_of_service': '11', 'procedure_code': '33229', 'paid_amount': '2774.24'}, {'claim_id': 'CLM-82249934', 'member_id': 'M6987323', 'member_name': 'Avery Fakeworth', 'member_dob': '2007-01-21', 'provider_id': 'P23880', 'service_date': '2026-10-07', 'place_of_service': '22', 'procedure_code': '34664', 'paid_amount': '2309.01'}], 'invalid': [{'claim_id': 'CLM-91287780', 'reason': 'INVALID_MEMBER_ID', 'row_number': 7}]}))
+E    +      where sns_for = <conftest.Lab object at 0x0000013744490350>.sns_for
+______________________ test_poison_file_lands_in_the_dlq ______________________
+tests\test_07_poison_and_dlq.py:16: in test_poison_file_lands_in_the_dlq
+    assert lab.settle(batch, DLQ_WAIT) == "dlq", "poison file did not reach the DLQ within %d s" % DLQ_WAIT
+E   AssertionError: poison file did not reach the DLQ within 200 s
+E   assert 'timeout' == 'dlq'
+E     
+E     - dlq
+E     + timeout
+________ test_poison_file_was_tried_exactly_the_agreed_number_of_times ________
+tests\test_07_poison_and_dlq.py:22: in test_poison_file_was_tried_exactly_the_agreed_number_of_times
+    assert lab.settle(batch, DLQ_WAIT) == "dlq"
+E   AssertionError: assert 'timeout' == 'dlq'
+E     
+E     - dlq
+E     + timeout
+_____________ test_file_missing_required_columns_lands_in_the_dlq _____________
+tests\test_07_poison_and_dlq.py:28: in test_file_missing_required_columns_lands_in_the_dlq
+    assert lab.settle(batch, DLQ_WAIT) == "dlq"
+E   AssertionError: assert 'timeout' == 'dlq'
+E     
+E     - dlq
+E     + timeout
+___________________ test_intake_queue_has_a_redrive_policy ____________________
+tests\test_07_poison_and_dlq.py:44: in test_intake_queue_has_a_redrive_policy
+    assert "RedrivePolicy" in attrs, "intake queue has no dead-letter queue"
+E   AssertionError: intake queue has no dead-letter queue
+E   assert 'RedrivePolicy' in {'ApproximateNumberOfMessages': '2', 'ApproximateNumberOfMessagesDelayed': '0', 'ApproximateNumberOfMessagesNotVisible': '0', 'CreatedTimestamp': '1795883275', ...}
+____________ test_transient_failure_is_retried_and_the_file_loads _____________
+tests\test_08_retry_and_timeout.py:15: in test_transient_failure_is_retried_and_the_file_loads
+    assert any(l["message"].startswith("file failed") and l["attempt"] == 1 for l in lines)
+E   assert False
+E    +  where False = any(<generator object test_transient_failure_is_retried_and_the_file_loads.<locals>.<genexpr> at 0x0000013743F05700>)
+_____ test_visibility_timeout_is_at_least_six_times_the_function_timeout ______
+tests\test_08_retry_and_timeout.py:31: in test_visibility_timeout_is_at_least_six_times_the_function_timeout
+    assert visibility >= 6 * timeout, "visibility %d s < 6 x function timeout %d s" % (visibility, timeout)
+E   AssertionError: visibility 30 s < 6 x function timeout 25 s
+E   assert 30 >= (6 * 25)
+___________ test_max_receive_count_matches_the_agreed_retry_policy ____________
+tests\test_08_retry_and_timeout.py:36: in test_max_receive_count_matches_the_agreed_retry_policy
+    assert redrive, "no redrive policy"
+E   AssertionError: no redrive policy
+E   assert None
+____________________ test_unprocessed_items_are_sent_again ____________________
+tests\test_09_throttling.py:41: in test_unprocessed_items_are_sent_again
+    stub.assert_no_pending_responses()  # both calls were made: nothing was dropped
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\kavit\AppData\Local\Programs\Python\Python311\Lib\site-packages\botocore\stub.py:359: in assert_no_pending_responses
+    raise AssertionError(f"{remaining} responses remaining in queue.")
+E   AssertionError: 1 responses remaining in queue.
+______________________ test_throttling_error_is_retried _______________________
+tests\test_09_throttling.py:50: in test_throttling_error_is_retried
+    w.write_items(c, TABLE, batch, sleep=lambda s: None)
+app\claims_app\writer.py:38: in write_items
+    response = ddb.batch_write_item(RequestItems=request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\kavit\AppData\Local\Programs\Python\Python311\Lib\site-packages\botocore\client.py:606: in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\kavit\AppData\Local\Programs\Python\Python311\Lib\site-packages\botocore\context.py:123: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+C:\Users\kavit\AppData\Local\Programs\Python\Python311\Lib\site-packages\botocore\client.py:1094: in _make_api_call
+    raise error_class(parsed_response, operation_name)
+E   botocore.errorfactory.ProvisionedThroughputExceededException: An error occurred (ProvisionedThroughputExceededException) when calling the BatchWriteItem operation:
+____________ test_writer_fails_loudly_when_throttling_never_stops _____________
+tests\test_09_throttling.py:60: in test_writer_fails_loudly_when_throttling_never_stops
+    with pytest.raises(w.ThrottledError):
+E   Failed: DID NOT RAISE <class 'claims_app.writer.ThrottledError'>
+_____________________ test_backoff_grows_between_retries ______________________
+tests\test_09_throttling.py:73: in test_backoff_grows_between_retries
+    assert len(sleeps) == 3 and sleeps == sorted(sleeps) and sleeps[0] < sleeps[-1]
+E   assert (0 == 3)
+E    +  where 0 = len([])
+______________________ test_sdk_retries_are_switched_on _______________________
+tests\test_09_throttling.py:80: in test_sdk_retries_are_switched_on
+    assert retries.get("total_max_attempts", 0) >= 3
+E   AssertionError: assert 1 >= 3
+E    +  where 1 = <built-in method get of dict object at 0x00000137459DD380>('total_max_attempts', 0)
+E    +    where <built-in method get of dict object at 0x00000137459DD380> = {'mode': 'standard', 'total_max_attempts': 1}.get
+_________ test_secret_value_is_generated_not_written_in_the_template __________
+tests\test_10_secrets.py:24: in test_secret_value_is_generated_not_written_in_the_template
+    assert "SecretString" not in props, "the template contains a literal secret value"
+E   AssertionError: the template contains a literal secret value
+E   assert 'SecretString' not in {'Description': 'API key the claims API expects in the x-api-key header. Generated, never in code.', 'Name': 'claims-lab/api-key', 'SecretString': '{"client": "claims-lab", "api_key": "k11-lab-hardcoded-api-key-0000000001"}'}
+___________ test_no_function_environment_contains_the_secret_value ____________
+tests\test_10_secrets.py:31: in test_no_function_environment_contains_the_secret_value
+    assert not leaked, "%s has the API key in env var(s) %s" % (name, leaked)
+E   AssertionError: claims-lab-api has the API key in env var(s) ['API_KEY']
+E   assert not ['API_KEY']
+______________ test_no_environment_variable_looks_like_a_secret _______________
+tests\test_10_secrets.py:37: in test_no_environment_variable_looks_like_a_secret
+    assert not suspicious, "%s: env vars that look like secrets: %s (store an id/ARN, not the value)" % (name, suspicious)
+E   AssertionError: claims-lab-api: env vars that look like secrets: ['API_KEY'] (store an id/ARN, not the value)
+E   assert not ['API_KEY']
+_______________ test_no_member_name_or_date_of_birth_in_any_log _______________
+tests\test_11_phi_in_logs.py:22: in test_no_member_name_or_date_of_birth_in_any_log
+    wait_until(lambda: lab.log_lines(loaded.correlation_id), timeout=30, what="logs for the e2e batch")
+cloudtest\wait.py:29: in wait_until
+    raise WaitTimeout("Timed out after %.0f s waiting for %s (%s)" % (timeout, what, detail))
+E   cloudtest.wait.WaitTimeout: Timed out after 30 s waiting for logs for the e2e batch (last value: [])
+__________________ test_rejected_rows_are_logged_without_phi __________________
+tests\test_11_phi_in_logs.py:32: in test_rejected_rows_are_logged_without_phi
+    assert len(lines) == len(loaded.expected["invalid"])
+E   AssertionError: assert 0 == 6
+E    +  where 0 = len([])
+E    +  and   6 = len([{'claim_id': 'CLM-61423996', 'reason': 'INVALID_MEMBER_ID', 'row_number': 19}, {'claim_id': 'CLM-62769766', 'reason': 'UNKNOWN_PLACE_OF_SERVICE', 'row_number': 4}, {'claim_id': 'CLM-26695363', 'reason': 'PAID_AMOUNT_OUT_OF_RANGE', 'row_number': 26}, {'claim_id': 'CLM-21409041', 'reason': 'SERVICE_DATE_IN_FUTURE', 'row_number': 17}, {'claim_id': 'CLM-79519179', 'reason': 'INVALID_PROVIDER_ID', 'row_number': 10}, {'claim_id': 'CLM-04431010', 'reason': 'PAID_AMOUNT_MORE_THAN_2_DECIMALS', 'row_number': 27}])
+___________________ test_no_wildcard_actions[ValidatorRole] ___________________
+tests\test_12_iam_least_privilege.py:41: in test_no_wildcard_actions
+    assert not bad, "%s allows wildcard actions %s" % (role, bad)
+E   AssertionError: ValidatorRole allows wildcard actions ['dynamodb:*', 's3:*']
+E   assert not ['dynamodb:*', 's3:*']
+__________________ test_no_wildcard_resources[ValidatorRole] __________________
+tests\test_12_iam_least_privilege.py:49: in test_no_wildcard_resources
+    assert not bad, "%s has Resource \"*\" in statement(s) %s" % (role, bad)
+E   AssertionError: ValidatorRole has Resource "*" in statement(s) ['QuickFixForAccessDenied']
+E   assert not ['QuickFixForAccessDenied']
+___________ test_only_the_actions_the_function_needs[ValidatorRole] ___________
+tests\test_12_iam_least_privilege.py:57: in test_only_the_actions_the_function_needs
+    assert actions <= ALLOWED[role], "%s: unexpected actions %s" % (role, sorted(actions - ALLOWED[role]))
+E   AssertionError: ValidatorRole: unexpected actions ['dynamodb:*', 's3:*']
+E   assert {'dynamodb:*'...gStream', ...} <= {'dynamodb:Ba...gEvents', ...}
+E     
+E     Extra items in the left set:
+E     'dynamodb:*'
+E     's3:*'
+_________ test_deployed_policy_has_no_wildcards_either[ValidatorRole] _________
+tests\test_12_iam_least_privilege.py:102: in test_deployed_policy_has_no_wildcards_either
+    assert not [a for s in statements for a in _listify(s["Action"]) if "*" in a]
+E   AssertionError: assert not ['dynamodb:*', 's3:*']
+________ test_summary_reconciles_with_the_table_and_the_batch_records _________
+tests\test_13_nightly_summary.py:54: in test_summary_reconciles_with_the_table_and_the_batch_records
+    assert stored["claims_loaded"] == sum(int(b["loaded"]) for b in batches), \
+E   AssertionError: summary and batch records disagree on claims loaded
+E   assert 43 == 84
+E    +  where 84 = sum(<generator object test_summary_reconciles_with_the_table_and_the_batch_records.<locals>.<genexpr> at 0x00000137459F9540>)
+- generated xml file: C:\Users\kavit\OneDrive\Documents\automation\k11-tech\cloud-integration-testing-aws\results\sample\runs\defects\junit.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_02_e2e_load.py::test_batch_record_counts_match_the_file - A...
+FAILED tests/test_02_e2e_load.py::test_claims_in_table_for_the_batch_equal_loaded_count
+FAILED tests/test_03_api.py::test_get_claim_returns_only_public_fields_no_phi
+FAILED tests/test_03_api.py::test_get_batch_counts_agree_with_the_table - Ass...
+FAILED tests/test_04_rejects_and_sns.py::test_load_complete_counts_are_right
+FAILED tests/test_05_logs_and_tracing.py::test_one_search_by_correlation_id_shows_the_whole_journey
+FAILED tests/test_05_logs_and_tracing.py::test_every_validator_log_line_for_a_batch_has_the_correlation_id
+FAILED tests/test_05_logs_and_tracing.py::test_api_logs_the_callers_correlation_id
+FAILED tests/test_06_idempotency.py::test_duplicate_s3_event_does_not_change_the_data
+FAILED tests/test_06_idempotency.py::test_same_file_uploaded_twice_is_loaded_once
+FAILED tests/test_07_poison_and_dlq.py::test_poison_file_lands_in_the_dlq - A...
+FAILED tests/test_07_poison_and_dlq.py::test_poison_file_was_tried_exactly_the_agreed_number_of_times
+FAILED tests/test_07_poison_and_dlq.py::test_file_missing_required_columns_lands_in_the_dlq
+FAILED tests/test_07_poison_and_dlq.py::test_intake_queue_has_a_redrive_policy
+FAILED tests/test_08_retry_and_timeout.py::test_transient_failure_is_retried_and_the_file_loads
+FAILED tests/test_08_retry_and_timeout.py::test_visibility_timeout_is_at_least_six_times_the_function_timeout
+FAILED tests/test_08_retry_and_timeout.py::test_max_receive_count_matches_the_agreed_retry_policy
+FAILED tests/test_09_throttling.py::test_unprocessed_items_are_sent_again - A...
+FAILED tests/test_09_throttling.py::test_throttling_error_is_retried - botoco...
+FAILED tests/test_09_throttling.py::test_writer_fails_loudly_when_throttling_never_stops
+FAILED tests/test_09_throttling.py::test_backoff_grows_between_retries - asse...
+FAILED tests/test_09_throttling.py::test_sdk_retries_are_switched_on - Assert...
+FAILED tests/test_10_secrets.py::test_secret_value_is_generated_not_written_in_the_template
+FAILED tests/test_10_secrets.py::test_no_function_environment_contains_the_secret_value
+FAILED tests/test_10_secrets.py::test_no_environment_variable_looks_like_a_secret
+FAILED tests/test_11_phi_in_logs.py::test_no_member_name_or_date_of_birth_in_any_log
+FAILED tests/test_11_phi_in_logs.py::test_rejected_rows_are_logged_without_phi
+FAILED tests/test_12_iam_least_privilege.py::test_no_wildcard_actions[ValidatorRole]
+FAILED tests/test_12_iam_least_privilege.py::test_no_wildcard_resources[ValidatorRole]
+FAILED tests/test_12_iam_least_privilege.py::test_only_the_actions_the_function_needs[ValidatorRole]
+FAILED tests/test_12_iam_least_privilege.py::test_deployed_policy_has_no_wildcards_either[ValidatorRole]
+FAILED tests/test_13_nightly_summary.py::test_summary_reconciles_with_the_table_and_the_batch_records
+================== 32 failed, 56 passed in 653.76s (0:10:53) ==================

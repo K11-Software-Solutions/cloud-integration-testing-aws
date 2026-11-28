@@ -1,0 +1,74 @@
+[
+  {
+    "loaded": "4",
+    "batch_id": "cde9b1-correction",
+    "rejected": "0",
+    "correlation_id": "corr-dd3f78bb183644789b1388eaa2a41112",
+    "lease_until": "1795884748",
+    "etag": "0732301dc538ff5d683daaca1daea459",
+    "received": "4",
+    "status": "COMPLETE"
+  },
+  {
+    "loaded": "6",
+    "batch_id": "cde9b1-duplicate-event",
+    "rejected": "2",
+    "correlation_id": "corr-f93334e7530e44d98d4eda4273e88c01",
+    "lease_until": "1795884738",
+    "etag": "84b8c73e0e91fa194d9ab9ff0fbfed80",
+    "received": "8",
+    "status": "COMPLETE"
+  },
+  {
+    "loaded": "20",
+    "batch_id": "cde9b1-e2e",
+    "rejected": "6",
+    "correlation_id": "corr-d6810702fc574dd4a3e94a6b740991aa",
+    "lease_until": "1795884708",
+    "etag": "cd047411f5ef56891b8b46d65fcf3779",
+    "received": "26",
+    "status": "COMPLETE"
+  },
+  {
+    "lease_until": "1795884770",
+    "etag": "f6b4ab822cb3295d1f5d89db6c8380f7",
+    "batch_id": "cde9b1-poison-missing-columns",
+    "status": "IN_PROGRESS"
+  },
+  {
+    "lease_until": "1795884769",
+    "etag": "5aa72bb6c4afd2843c09181b9ad47f06",
+    "batch_id": "cde9b1-poison-not-utf8",
+    "status": "IN_PROGRESS"
+  },
+  {
+    "loaded": "5",
+    "batch_id": "cde9b1-same-file-twice",
+    "rejected": "1",
+    "correlation_id": "corr-7d94bebe649e4fc0b62eb42e8b550654",
+    "lease_until": "1795884743",
+    "etag": "9f5b2c2a2d301feae9f0c0484ae64a48",
+    "received": "6",
+    "status": "COMPLETE"
+  },
+  {
+    "loaded": "4",
+    "batch_id": "cde9b1-timeout-first-attempt",
+    "rejected": "0",
+    "correlation_id": "corr-1ce08738c4324970988d97320f18a4d9",
+    "lease_until": "1795884737",
+    "etag": "70c079b8469abfef40039cb7a91bda7c",
+    "received": "4",
+    "status": "COMPLETE"
+  },
+  {
+    "loaded": "4",
+    "batch_id": "cde9b1-transient-failure",
+    "rejected": "0",
+    "correlation_id": "corr-255aee7ba52a495592baf81a62050aa1",
+    "lease_until": "1795884735",
+    "etag": "1c61b81b7cdd65bc63da80dc7e7e220b",
+    "received": "4",
+    "status": "COMPLETE"
+  }
+]

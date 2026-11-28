@@ -1,0 +1,45 @@
+{
+  "intake": {
+    "CreatedTimestamp": "1795883275",
+    "DelaySeconds": "0",
+    "LastModifiedTimestamp": "1795883275",
+    "MaximumMessageSize": "1048576",
+    "MessageRetentionPeriod": "345600",
+    "QueueArn": "arn:aws:sqs:us-east-1:000000000000:claims-lab-intake",
+    "ReceiveMessageWaitTimeSeconds": "0",
+    "VisibilityTimeout": "30",
+    "SqsManagedSseEnabled": "true",
+    "Policy": "{\"Statement\": [{\"Action\": \"sqs:SendMessage\", \"Condition\": {\"ArnLike\": {\"aws:SourceArn\": \"arn:aws:s3:::claims-lab-inbound-000000000000-us-east-1\"}}, \"Effect\": \"Allow\", \"Principal\": {\"Service\": \"s3.amazonaws.com\"}, \"Resource\": \"arn:aws:sqs:us-east-1:000000000000:claims-lab-intake\", \"Sid\": \"AllowInboundBucketOnly\"}], \"Version\": \"2012-10-17\"}",
+    "ApproximateNumberOfMessages": "0",
+    "ApproximateNumberOfMessagesDelayed": "0",
+    "ApproximateNumberOfMessagesNotVisible": "2"
+  },
+  "dlq": {
+    "CreatedTimestamp": "1795883275",
+    "DelaySeconds": "0",
+    "LastModifiedTimestamp": "1795883275",
+    "MaximumMessageSize": "1048576",
+    "MessageRetentionPeriod": "1209600",
+    "QueueArn": "arn:aws:sqs:us-east-1:000000000000:claims-lab-intake-dlq",
+    "ReceiveMessageWaitTimeSeconds": "0",
+    "VisibilityTimeout": "30",
+    "SqsManagedSseEnabled": "true",
+    "ApproximateNumberOfMessages": "0",
+    "ApproximateNumberOfMessagesDelayed": "0",
+    "ApproximateNumberOfMessagesNotVisible": "0"
+  },
+  "rejects": {
+    "CreatedTimestamp": "1795883278",
+    "DelaySeconds": "0",
+    "LastModifiedTimestamp": "1795883278",
+    "MaximumMessageSize": "1048576",
+    "MessageRetentionPeriod": "1209600",
+    "QueueArn": "arn:aws:sqs:us-east-1:000000000000:claims-lab-rejects",
+    "ReceiveMessageWaitTimeSeconds": "0",
+    "VisibilityTimeout": "30",
+    "SqsManagedSseEnabled": "true",
+    "ApproximateNumberOfMessages": "0",
+    "ApproximateNumberOfMessagesDelayed": "0",
+    "ApproximateNumberOfMessagesNotVisible": "0"
+  }
+}

@@ -1,0 +1,141 @@
+[
+  {
+    "FunctionName": "claims-lab-validator",
+    "FunctionArn": "arn:aws:lambda:us-east-1:000000000000:function:claims-lab-validator",
+    "Runtime": "python3.12",
+    "Role": "arn:aws:iam::000000000000:role/claims-lab-validator-role",
+    "Handler": "claims_app.handlers.validator.handler",
+    "CodeSize": 10578,
+    "Description": "",
+    "Timeout": 5,
+    "MemorySize": 256,
+    "LastModified": "2026-11-28T17:02:56.163936+0000",
+    "CodeSha256": "V5aCz/xDzZ9QdoNy5NC3c875kHH96dKE86tlc7MaJLA=",
+    "Version": "$LATEST",
+    "Environment": {
+      "Variables": {
+        "ALLOW_CHAOS": "true",
+        "BATCHES_TABLE": "claims-lab-batches",
+        "CLAIMS_TABLE": "claims-lab-claims",
+        "DEFECTS": "D07",
+        "LOAD_COMPLETE_TOPIC_ARN": "arn:aws:sns:us-east-1:000000000000:claims-lab-load-complete",
+        "REJECTS_QUEUE_URL": "http://sqs.us-east-1.localhost.localstack.cloud:4566/000000000000/claims-lab-rejects"
+      }
+    },
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "36eba6f9-de4a-4d9b-a99b-bc1dd9c8105a",
+    "State": "Active",
+    "LastUpdateStatus": "Successful",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "RuntimeVersionConfig": {
+      "RuntimeVersionArn": "arn:aws:lambda:us-east-1::runtime:8eeff65f6809a3ce81507fe733fe09b835899b99481ba22fd75b5a7338290ec1"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/claims-lab-validator"
+    }
+  },
+  {
+    "FunctionName": "claims-lab-summary",
+    "FunctionArn": "arn:aws:lambda:us-east-1:000000000000:function:claims-lab-summary",
+    "Runtime": "python3.12",
+    "Role": "arn:aws:iam::000000000000:role/claims-lab-summary-role",
+    "Handler": "claims_app.handlers.summary.handler",
+    "CodeSize": 10578,
+    "Description": "",
+    "Timeout": 30,
+    "MemorySize": 256,
+    "LastModified": "2026-11-28T17:02:55.013503+0000",
+    "CodeSha256": "V5aCz/xDzZ9QdoNy5NC3c875kHH96dKE86tlc7MaJLA=",
+    "Version": "$LATEST",
+    "Environment": {
+      "Variables": {
+        "CLAIMS_TABLE": "claims-lab-claims",
+        "DEFECTS": "D07",
+        "REPORTS_BUCKET": "claims-lab-reports-000000000000-us-east-1"
+      }
+    },
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "f6544427-0b9b-4baf-be33-5ef1095e0a3e",
+    "State": "Active",
+    "LastUpdateStatus": "Successful",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "RuntimeVersionConfig": {
+      "RuntimeVersionArn": "arn:aws:lambda:us-east-1::runtime:8eeff65f6809a3ce81507fe733fe09b835899b99481ba22fd75b5a7338290ec1"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/claims-lab-summary"
+    }
+  },
+  {
+    "FunctionName": "claims-lab-api",
+    "FunctionArn": "arn:aws:lambda:us-east-1:000000000000:function:claims-lab-api",
+    "Runtime": "python3.12",
+    "Role": "arn:aws:iam::000000000000:role/claims-lab-api-role",
+    "Handler": "claims_app.handlers.api.handler",
+    "CodeSize": 10578,
+    "Description": "",
+    "Timeout": 10,
+    "MemorySize": 256,
+    "LastModified": "2026-11-28T17:02:54.810476+0000",
+    "CodeSha256": "V5aCz/xDzZ9QdoNy5NC3c875kHH96dKE86tlc7MaJLA=",
+    "Version": "$LATEST",
+    "Environment": {
+      "Variables": {
+        "API_KEY_SECRET_ID": "arn:aws:secretsmanager:us-east-1:000000000000:secret:claims-lab/api-key-gUqsTn",
+        "BATCHES_TABLE": "claims-lab-batches",
+        "CLAIMS_TABLE": "claims-lab-claims",
+        "DEFECTS": "D07"
+      }
+    },
+    "TracingConfig": {
+      "Mode": "PassThrough"
+    },
+    "RevisionId": "bccc469a-79b7-4d31-b485-d82a081d8051",
+    "State": "Active",
+    "LastUpdateStatus": "Successful",
+    "PackageType": "Zip",
+    "Architectures": [
+      "x86_64"
+    ],
+    "EphemeralStorage": {
+      "Size": 512
+    },
+    "SnapStart": {
+      "ApplyOn": "None",
+      "OptimizationStatus": "Off"
+    },
+    "RuntimeVersionConfig": {
+      "RuntimeVersionArn": "arn:aws:lambda:us-east-1::runtime:8eeff65f6809a3ce81507fe733fe09b835899b99481ba22fd75b5a7338290ec1"
+    },
+    "LoggingConfig": {
+      "LogFormat": "Text",
+      "LogGroup": "/aws/lambda/claims-lab-api"
+    }
+  }
+]

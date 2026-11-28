@@ -1,0 +1,25 @@
+# LocalStack in Docker: local copies of the AWS APIs this lab uses. No AWS account, no bill.
+#
+#   docker compose up -d          # start (first run pulls about 1 GB)
+#   docker compose logs -f        # watch it
+#   docker compose down           # stop
+#
+# Why the tag is pinned to 4.14.0:
+#   From March 2026 the `latest` LocalStack image needs a LOCALSTACK_AUTH_TOKEN, and LocalStack's
+#   free plan is for non-commercial use only. 4.14.0 is the last community image that starts
+#   without a token (it is Apache-2.0 licensed). It gets no more updates or security patches,
+#   so only run it on your own machine or a throwaway CI runner. Tutorial 01 explains the
+#   alternative (a newer image plus your own auth token).
+services:
+  localstack:
+    image: localstack/localstack:4.14.0
+    container_name: claims-lab-localstack
+    ports:
+      - "127.0.0.1:4566:4566"           # one port for every AWS API (the "edge" port)
+    environment:
+      - SERVICES=s3,sqs,sns,dynamodb,lambda,logs,apigateway,events,scheduler,secretsmanager,iam,sts,cloudformation
+      - LAMBDA_RUNTIME_ENVIRONMENT_TIMEOUT=60
+      - DEBUG=0
+    volumes:
+      # LocalStack runs each Lambda function in its own container, so it needs the Docker socket.
+      - "/var/run/docker.sock:/var/run/docker.sock"

@@ -1,0 +1,275 @@
+16:28:01  START RequestId: 49883053-cebe-4910-bebe-55975aadaffc Version: $LATEST
+16:28:01  END RequestId: 49883053-cebe-4910-bebe-55975aadaffc
+16:28:01  REPORT RequestId: 49883053-cebe-4910-bebe-55975aadaffc	Duration: 1.65 ms	Billed Duration: 2 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:28:20  START RequestId: 00951380-ac40-415c-9290-e79eb4776cae Version: $LATEST
+16:28:20  {"ts": "2026-11-28T16:28:20.050+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-poison-not-utf8", "attempt": 1, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-poison-not-utf8.csv", "size_bytes": 33}
+16:28:20  {"ts": "2026-11-28T16:28:20.051+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "dbcf63-poison-not-utf8", "attempt": 1, "error_type": "PoisonFile", "error": "file is not UTF-8 text (invalid start byte at byte 0)"}
+16:28:20  END RequestId: 00951380-ac40-415c-9290-e79eb4776cae
+16:28:20  REPORT RequestId: 00951380-ac40-415c-9290-e79eb4776cae	Duration: 159.18 ms	Billed Duration: 160 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:28:21  START RequestId: d2c0f386-f7d0-448b-8daf-7cbdbad79107 Version: $LATEST
+16:28:21  {"ts": "2026-11-28T16:28:21.075+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-poison-missing-columns", "attempt": 1, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-poison-missing-columns.csv", "size_bytes": 37}
+16:28:21  {"ts": "2026-11-28T16:28:21.075+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "dbcf63-poison-missing-columns", "attempt": 1, "error_type": "PoisonFile", "error": "required column(s) missing: claim_id, member_name, member_dob, provider_id, service_date, place_of_service, procedure_code"}
+16:28:21  END RequestId: d2c0f386-f7d0-448b-8daf-7cbdbad79107
+16:28:21  REPORT RequestId: d2c0f386-f7d0-448b-8daf-7cbdbad79107	Duration: 6.29 ms	Billed Duration: 7 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:28:22  START RequestId: 929f96d2-3f53-4fdd-975c-bda9420246a3 Version: $LATEST
+16:28:22  {"ts": "2026-11-28T16:28:22.099+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-transient-failure", "attempt": 1, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-transient-failure.csv", "size_bytes": 448}
+16:28:22  {"ts": "2026-11-28T16:28:22.100+00:00", "level": "WARNING", "function": "validator", "message": "chaos: failing the first attempt on purpose", "batch_id": "dbcf63-transient-failure", "attempt": 1}
+16:28:22  {"ts": "2026-11-28T16:28:22.100+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "dbcf63-transient-failure", "attempt": 1, "error_type": "RuntimeError", "error": "chaos: simulated downstream failure on attempt 1"}
+16:28:22  END RequestId: 929f96d2-3f53-4fdd-975c-bda9420246a3
+16:28:22  REPORT RequestId: 929f96d2-3f53-4fdd-975c-bda9420246a3	Duration: 6.38 ms	Billed Duration: 7 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:28:48  START RequestId: a60f331f-422d-43a9-ba94-1281abee0c45 Version: $LATEST
+16:28:48  {"ts": "2026-11-28T16:28:23.124+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-timeout-first-attempt", "attempt": 1, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-timeout-first-attempt.csv", "size_bytes": 444}
+16:28:48  {"ts": "2026-11-28T16:28:23.124+00:00", "level": "WARNING", "function": "validator", "message": "chaos: sleeping past the function timeout on purpose", "batch_id": "dbcf63-timeout-first-attempt", "attempt": 1}
+16:28:48  END RequestId: a60f331f-422d-43a9-ba94-1281abee0c45
+16:28:48  REPORT RequestId: a60f331f-422d-43a9-ba94-1281abee0c45	Duration: 25000.00 ms	Billed Duration: 25000 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:28:49  START RequestId: afe7f0d4-5c2c-4db6-9872-a257ed1c8fb9 Version: $LATEST
+16:28:49  {"ts": "2026-11-28T16:28:49.445+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-e2e", "attempt": 1, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-e2e.csv", "size_bytes": 2287}
+16:28:49  {"ts": "2026-11-28T16:28:49.567+00:00", "level": "INFO", "function": "validator", "message": "claims written", "batch_id": "dbcf63-e2e", "attempt": 1, "loaded": 20}
+16:28:49  {"ts": "2026-11-28T16:28:49.571+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "batch_id": "dbcf63-e2e", "attempt": 1, "record": {"claim_id": "CLM-62769766", "member_id": "M5293404", "member_name": "Reese Mockridge", "member_dob": "1960-01-19", "provider_id": "P84764", "service_date": "2026-09-21", "place_of_service": "99", "procedure_code": "89633", "paid_amount": "377.79"}, "reasons": ["UNKNOWN_PLACE_OF_SERVICE"]}
+16:28:49  {"ts": "2026-11-28T16:28:49.575+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "batch_id": "dbcf63-e2e", "attempt": 1, "record": {"claim_id": "CLM-79519179", "member_id": "M0231338", "member_name": "Quinn Mockridge", "member_dob": "1966-01-05", "provider_id": "", "service_date": "2026-10-14", "place_of_service": "23", "procedure_code": "33213", "paid_amount": "1194.38"}, "reasons": ["INVALID_PROVIDER_ID"]}
+16:28:49  {"ts": "2026-11-28T16:28:49.578+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "batch_id": "dbcf63-e2e", "attempt": 1, "record": {"claim_id": "CLM-21409041", "member_id": "M9185578", "member_name": "Emerson Synthby", "member_dob": "2011-07-06", "provider_id": "P28767", "service_date": "2026-12-28", "place_of_service": "22", "procedure_code": "70599", "paid_amount": "2659.86"}, "reasons": ["SERVICE_DATE_IN_FUTURE"]}
+16:28:49  {"ts": "2026-11-28T16:28:49.582+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "batch_id": "dbcf63-e2e", "attempt": 1, "record": {"claim_id": "CLM-61423996", "member_id": "X1422604", "member_name": "Emerson Fakeworth", "member_dob": "1978-08-18", "provider_id": "P70649", "service_date": "2026-10-27", "place_of_service": "11", "procedure_code": "37675", "paid_amount": "2332.36"}, "reasons": ["INVALID_MEMBER_ID"]}
+16:28:49  {"ts": "2026-11-28T16:28:49.585+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "batch_id": "dbcf63-e2e", "attempt": 1, "record": {"claim_id": "CLM-26695363", "member_id": "M0837842", "member_name": "Parker Labfield", "member_dob": "1978-05-08", "provider_id": "P94676", "service_date": "2026-11-18", "place_of_service": "21", "procedure_code": "52794", "paid_amount": "-12.50"}, "reasons": ["PAID_AMOUNT_OUT_OF_RANGE"]}
+16:28:49  {"ts": "2026-11-28T16:28:49.588+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "batch_id": "dbcf63-e2e", "attempt": 1, "record": {"claim_id": "CLM-04431010", "member_id": "M4876181", "member_name": "Skyler Samplesson", "member_dob": "1980-01-19", "provider_id": "P21889", "service_date": "2026-08-30", "place_of_service": "22", "procedure_code": "83181", "paid_amount": "10.005"}, "reasons": ["PAID_AMOUNT_MORE_THAN_2_DECIMALS"]}
+16:28:49  {"ts": "2026-11-28T16:28:49.610+00:00", "level": "INFO", "function": "validator", "message": "load complete", "batch_id": "dbcf63-e2e", "attempt": 1, "received": 26, "loaded": 26, "rejected": 6}
+16:28:49  END RequestId: afe7f0d4-5c2c-4db6-9872-a257ed1c8fb9
+16:28:49  REPORT RequestId: afe7f0d4-5c2c-4db6-9872-a257ed1c8fb9	Duration: 464.72 ms	Billed Duration: 465 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:28:50  START RequestId: 2dc0c246-7020-4ab2-9509-bb5c00c77fdd Version: $LATEST
+16:28:50  {"ts": "2026-11-28T16:28:50.637+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-poison-not-utf8", "attempt": 2, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-poison-not-utf8.csv", "size_bytes": 33}
+16:28:50  {"ts": "2026-11-28T16:28:50.637+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "dbcf63-poison-not-utf8", "attempt": 2, "error_type": "PoisonFile", "error": "file is not UTF-8 text (invalid start byte at byte 0)"}
+16:28:50  END RequestId: 2dc0c246-7020-4ab2-9509-bb5c00c77fdd
+16:28:50  REPORT RequestId: 2dc0c246-7020-4ab2-9509-bb5c00c77fdd	Duration: 5.75 ms	Billed Duration: 6 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:28:52  START RequestId: a86bde48-47e2-4cd8-b2fc-fae48c13a4a1 Version: $LATEST
+16:28:52  {"ts": "2026-11-28T16:28:52.495+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-poison-missing-columns", "attempt": 2, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-poison-missing-columns.csv", "size_bytes": 37}
+16:28:52  {"ts": "2026-11-28T16:28:52.495+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "dbcf63-poison-missing-columns", "attempt": 2, "error_type": "PoisonFile", "error": "required column(s) missing: claim_id, member_name, member_dob, provider_id, service_date, place_of_service, procedure_code"}
+16:28:52  END RequestId: a86bde48-47e2-4cd8-b2fc-fae48c13a4a1
+16:28:52  REPORT RequestId: a86bde48-47e2-4cd8-b2fc-fae48c13a4a1	Duration: 6.73 ms	Billed Duration: 7 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:28:53  START RequestId: fe9736ab-a85a-4768-980e-c360cee96fe4 Version: $LATEST
+16:28:53  {"ts": "2026-11-28T16:28:53.519+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-transient-failure", "attempt": 2, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-transient-failure.csv", "size_bytes": 448}
+16:28:53  {"ts": "2026-11-28T16:28:53.549+00:00", "level": "INFO", "function": "validator", "message": "claims written", "batch_id": "dbcf63-transient-failure", "attempt": 2, "loaded": 4}
+16:28:53  {"ts": "2026-11-28T16:28:53.569+00:00", "level": "INFO", "function": "validator", "message": "load complete", "batch_id": "dbcf63-transient-failure", "attempt": 2, "received": 4, "loaded": 4, "rejected": 0}
+16:28:53  END RequestId: fe9736ab-a85a-4768-980e-c360cee96fe4
+16:28:53  REPORT RequestId: fe9736ab-a85a-4768-980e-c360cee96fe4	Duration: 56.61 ms	Billed Duration: 57 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:28:54  START RequestId: c5cf81c5-40a4-48d7-8377-c258c889f74c Version: $LATEST
+16:28:54  {"ts": "2026-11-28T16:28:54.595+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-timeout-first-attempt", "attempt": 2, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-timeout-first-attempt.csv", "size_bytes": 444}
+16:28:54  {"ts": "2026-11-28T16:28:54.627+00:00", "level": "INFO", "function": "validator", "message": "claims written", "batch_id": "dbcf63-timeout-first-attempt", "attempt": 2, "loaded": 4}
+16:28:54  {"ts": "2026-11-28T16:28:54.648+00:00", "level": "INFO", "function": "validator", "message": "load complete", "batch_id": "dbcf63-timeout-first-attempt", "attempt": 2, "received": 4, "loaded": 4, "rejected": 0}
+16:28:54  END RequestId: c5cf81c5-40a4-48d7-8377-c258c889f74c
+16:28:54  REPORT RequestId: c5cf81c5-40a4-48d7-8377-c258c889f74c	Duration: 57.91 ms	Billed Duration: 58 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:29:30  START RequestId: 140b2484-5ed1-43ca-9708-880d4a429c9d Version: $LATEST
+16:29:30  {"ts": "2026-11-28T16:29:30.520+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-poison-not-utf8", "attempt": 3, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-poison-not-utf8.csv", "size_bytes": 33}
+16:29:30  {"ts": "2026-11-28T16:29:30.520+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "dbcf63-poison-not-utf8", "attempt": 3, "error_type": "PoisonFile", "error": "file is not UTF-8 text (invalid start byte at byte 0)"}
+16:29:30  END RequestId: 140b2484-5ed1-43ca-9708-880d4a429c9d
+16:29:30  REPORT RequestId: 140b2484-5ed1-43ca-9708-880d4a429c9d	Duration: 6.23 ms	Billed Duration: 7 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:29:31  START RequestId: 52141728-6391-4304-99f9-f49bf0abd905 Version: $LATEST
+16:29:31  {"ts": "2026-11-28T16:29:31.542+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-poison-missing-columns", "attempt": 3, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-poison-missing-columns.csv", "size_bytes": 37}
+16:29:31  {"ts": "2026-11-28T16:29:31.542+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "dbcf63-poison-missing-columns", "attempt": 3, "error_type": "PoisonFile", "error": "required column(s) missing: claim_id, member_name, member_dob, provider_id, service_date, place_of_service, procedure_code"}
+16:29:31  END RequestId: 52141728-6391-4304-99f9-f49bf0abd905
+16:29:31  REPORT RequestId: 52141728-6391-4304-99f9-f49bf0abd905	Duration: 5.46 ms	Billed Duration: 6 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:30:01  START RequestId: 9e32cbc6-a8c0-4ffb-aced-336249656517 Version: $LATEST
+16:30:01  {"ts": "2026-11-28T16:30:01.211+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-poison-not-utf8", "attempt": 4, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-poison-not-utf8.csv", "size_bytes": 33}
+16:30:01  {"ts": "2026-11-28T16:30:01.211+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "dbcf63-poison-not-utf8", "attempt": 4, "error_type": "PoisonFile", "error": "file is not UTF-8 text (invalid start byte at byte 0)"}
+16:30:01  END RequestId: 9e32cbc6-a8c0-4ffb-aced-336249656517
+16:30:01  REPORT RequestId: 9e32cbc6-a8c0-4ffb-aced-336249656517	Duration: 5.59 ms	Billed Duration: 6 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:30:02  START RequestId: c6cdb35e-3eb6-4181-afd2-2e6b508ce389 Version: $LATEST
+16:30:02  {"ts": "2026-11-28T16:30:02.233+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-poison-missing-columns", "attempt": 4, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-poison-missing-columns.csv", "size_bytes": 37}
+16:30:02  {"ts": "2026-11-28T16:30:02.233+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "dbcf63-poison-missing-columns", "attempt": 4, "error_type": "PoisonFile", "error": "required column(s) missing: claim_id, member_name, member_dob, provider_id, service_date, place_of_service, procedure_code"}
+16:30:02  END RequestId: c6cdb35e-3eb6-4181-afd2-2e6b508ce389
+16:30:02  REPORT RequestId: c6cdb35e-3eb6-4181-afd2-2e6b508ce389	Duration: 6.25 ms	Billed Duration: 7 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:30:33  START RequestId: 1d1dec85-337a-4e85-b8de-75bb24afd037 Version: $LATEST
+16:30:33  {"ts": "2026-11-28T16:30:33.114+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-poison-not-utf8", "attempt": 5, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-poison-not-utf8.csv", "size_bytes": 33}
+16:30:33  {"ts": "2026-11-28T16:30:33.114+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "dbcf63-poison-not-utf8", "attempt": 5, "error_type": "PoisonFile", "error": "file is not UTF-8 text (invalid start byte at byte 0)"}
+16:30:33  END RequestId: 1d1dec85-337a-4e85-b8de-75bb24afd037
+16:30:33  REPORT RequestId: 1d1dec85-337a-4e85-b8de-75bb24afd037	Duration: 6.30 ms	Billed Duration: 7 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:30:34  START RequestId: 6169d381-086f-40d1-9a60-532f65dd1736 Version: $LATEST
+16:30:34  {"ts": "2026-11-28T16:30:34.139+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-poison-missing-columns", "attempt": 5, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-poison-missing-columns.csv", "size_bytes": 37}
+16:30:34  {"ts": "2026-11-28T16:30:34.139+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "dbcf63-poison-missing-columns", "attempt": 5, "error_type": "PoisonFile", "error": "required column(s) missing: claim_id, member_name, member_dob, provider_id, service_date, place_of_service, procedure_code"}
+16:30:34  END RequestId: 6169d381-086f-40d1-9a60-532f65dd1736
+16:30:34  REPORT RequestId: 6169d381-086f-40d1-9a60-532f65dd1736	Duration: 5.92 ms	Billed Duration: 6 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:30:41  START RequestId: 24482c0c-3cc1-45bf-9142-22e992264cbf Version: $LATEST
+16:30:41  {"ts": "2026-11-28T16:30:41.578+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-duplicate-event", "attempt": 1, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-duplicate-event.csv", "size_bytes": 788}
+16:30:41  {"ts": "2026-11-28T16:30:41.653+00:00", "level": "INFO", "function": "validator", "message": "claims written", "batch_id": "dbcf63-duplicate-event", "attempt": 1, "loaded": 6}
+16:30:41  {"ts": "2026-11-28T16:30:41.656+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "batch_id": "dbcf63-duplicate-event", "attempt": 1, "record": {"claim_id": "CLM-79890769", "member_id": "M8931237", "member_name": "Taylor Samplesson", "member_dob": "2009-11-22", "provider_id": "P81626", "service_date": "2026-10-12", "place_of_service": "99", "procedure_code": "32198", "paid_amount": "3059.34"}, "reasons": ["UNKNOWN_PLACE_OF_SERVICE"]}
+16:30:41  {"ts": "2026-11-28T16:30:41.660+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "batch_id": "dbcf63-duplicate-event", "attempt": 1, "record": {"claim_id": "CLM-30250386", "member_id": "X8460849", "member_name": "Finley Samplesson", "member_dob": "1984-03-10", "provider_id": "P29647", "service_date": "2026-09-22", "place_of_service": "11", "procedure_code": "91155", "paid_amount": "2692.78"}, "reasons": ["INVALID_MEMBER_ID"]}
+16:30:41  {"ts": "2026-11-28T16:30:41.681+00:00", "level": "INFO", "function": "validator", "message": "load complete", "batch_id": "dbcf63-duplicate-event", "attempt": 1, "received": 8, "loaded": 8, "rejected": 2}
+16:30:41  END RequestId: 24482c0c-3cc1-45bf-9142-22e992264cbf
+16:30:41  REPORT RequestId: 24482c0c-3cc1-45bf-9142-22e992264cbf	Duration: 107.94 ms	Billed Duration: 108 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:30:46  START RequestId: e2bf0afe-17cc-4d94-84f9-eae777f59a84 Version: $LATEST
+16:30:46  {"ts": "2026-11-28T16:30:46.345+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-duplicate-event", "attempt": 1, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-duplicate-event.csv", "size_bytes": 788}
+16:30:46  {"ts": "2026-11-28T16:30:46.389+00:00", "level": "INFO", "function": "validator", "message": "claims written", "batch_id": "dbcf63-duplicate-event", "attempt": 1, "loaded": 6}
+16:30:46  {"ts": "2026-11-28T16:30:46.393+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "batch_id": "dbcf63-duplicate-event", "attempt": 1, "record": {"claim_id": "CLM-79890769", "member_id": "M8931237", "member_name": "Taylor Samplesson", "member_dob": "2009-11-22", "provider_id": "P81626", "service_date": "2026-10-12", "place_of_service": "99", "procedure_code": "32198", "paid_amount": "3059.34"}, "reasons": ["UNKNOWN_PLACE_OF_SERVICE"]}
+16:30:46  {"ts": "2026-11-28T16:30:46.396+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "batch_id": "dbcf63-duplicate-event", "attempt": 1, "record": {"claim_id": "CLM-30250386", "member_id": "X8460849", "member_name": "Finley Samplesson", "member_dob": "1984-03-10", "provider_id": "P29647", "service_date": "2026-09-22", "place_of_service": "11", "procedure_code": "91155", "paid_amount": "2692.78"}, "reasons": ["INVALID_MEMBER_ID"]}
+16:30:46  {"ts": "2026-11-28T16:30:46.417+00:00", "level": "INFO", "function": "validator", "message": "load complete", "batch_id": "dbcf63-duplicate-event", "attempt": 1, "received": 8, "loaded": 8, "rejected": 2}
+16:30:46  END RequestId: e2bf0afe-17cc-4d94-84f9-eae777f59a84
+16:30:46  REPORT RequestId: e2bf0afe-17cc-4d94-84f9-eae777f59a84	Duration: 78.22 ms	Billed Duration: 79 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:30:47  START RequestId: fbab9f75-a910-465a-80df-bffdf12e3554 Version: $LATEST
+16:30:47  {"ts": "2026-11-28T16:30:47.446+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-duplicate-event", "attempt": 1, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-duplicate-event.csv", "size_bytes": 788}
+16:30:47  {"ts": "2026-11-28T16:30:47.509+00:00", "level": "INFO", "function": "validator", "message": "claims written", "batch_id": "dbcf63-duplicate-event", "attempt": 1, "loaded": 6}
+16:30:47  {"ts": "2026-11-28T16:30:47.512+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "batch_id": "dbcf63-duplicate-event", "attempt": 1, "record": {"claim_id": "CLM-79890769", "member_id": "M8931237", "member_name": "Taylor Samplesson", "member_dob": "2009-11-22", "provider_id": "P81626", "service_date": "2026-10-12", "place_of_service": "99", "procedure_code": "32198", "paid_amount": "3059.34"}, "reasons": ["UNKNOWN_PLACE_OF_SERVICE"]}
+16:30:47  {"ts": "2026-11-28T16:30:47.515+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "batch_id": "dbcf63-duplicate-event", "attempt": 1, "record": {"claim_id": "CLM-30250386", "member_id": "X8460849", "member_name": "Finley Samplesson", "member_dob": "1984-03-10", "provider_id": "P29647", "service_date": "2026-09-22", "place_of_service": "11", "procedure_code": "91155", "paid_amount": "2692.78"}, "reasons": ["INVALID_MEMBER_ID"]}
+16:30:47  {"ts": "2026-11-28T16:30:47.535+00:00", "level": "INFO", "function": "validator", "message": "load complete", "batch_id": "dbcf63-duplicate-event", "attempt": 1, "received": 8, "loaded": 8, "rejected": 2}
+16:30:47  END RequestId: fbab9f75-a910-465a-80df-bffdf12e3554
+16:30:47  REPORT RequestId: fbab9f75-a910-465a-80df-bffdf12e3554	Duration: 98.94 ms	Billed Duration: 99 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:30:48  START RequestId: 47ef3fa7-b2eb-4c09-a935-e86da27e3347 Version: $LATEST
+16:30:48  {"ts": "2026-11-28T16:30:48.563+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-same-file-twice", "attempt": 1, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-same-file-twice.csv", "size_bytes": 613}
+16:30:48  {"ts": "2026-11-28T16:30:48.621+00:00", "level": "INFO", "function": "validator", "message": "claims written", "batch_id": "dbcf63-same-file-twice", "attempt": 1, "loaded": 5}
+16:30:48  {"ts": "2026-11-28T16:30:48.625+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "batch_id": "dbcf63-same-file-twice", "attempt": 1, "record": {"claim_id": "CLM-91287780", "member_id": "X7850662", "member_name": "Avery Synthby", "member_dob": "1978-12-19", "provider_id": "P41266", "service_date": "2026-08-22", "place_of_service": "11", "procedure_code": "48222", "paid_amount": "1116.39"}, "reasons": ["INVALID_MEMBER_ID"]}
+16:30:48  {"ts": "2026-11-28T16:30:48.643+00:00", "level": "INFO", "function": "validator", "message": "load complete", "batch_id": "dbcf63-same-file-twice", "attempt": 1, "received": 6, "loaded": 6, "rejected": 1}
+16:30:48  END RequestId: 47ef3fa7-b2eb-4c09-a935-e86da27e3347
+16:30:48  REPORT RequestId: 47ef3fa7-b2eb-4c09-a935-e86da27e3347	Duration: 87.87 ms	Billed Duration: 88 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:30:49  START RequestId: b01de0d7-db00-4b43-93fe-ec459e7d0a2a Version: $LATEST
+16:30:49  {"ts": "2026-11-28T16:30:49.669+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-same-file-twice", "attempt": 1, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-same-file-twice.csv", "size_bytes": 613}
+16:30:49  {"ts": "2026-11-28T16:30:49.705+00:00", "level": "INFO", "function": "validator", "message": "claims written", "batch_id": "dbcf63-same-file-twice", "attempt": 1, "loaded": 5}
+16:30:49  {"ts": "2026-11-28T16:30:49.708+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "batch_id": "dbcf63-same-file-twice", "attempt": 1, "record": {"claim_id": "CLM-91287780", "member_id": "X7850662", "member_name": "Avery Synthby", "member_dob": "1978-12-19", "provider_id": "P41266", "service_date": "2026-08-22", "place_of_service": "11", "procedure_code": "48222", "paid_amount": "1116.39"}, "reasons": ["INVALID_MEMBER_ID"]}
+16:30:49  {"ts": "2026-11-28T16:30:49.754+00:00", "level": "INFO", "function": "validator", "message": "load complete", "batch_id": "dbcf63-same-file-twice", "attempt": 1, "received": 6, "loaded": 6, "rejected": 1}
+16:30:49  END RequestId: b01de0d7-db00-4b43-93fe-ec459e7d0a2a
+16:30:49  REPORT RequestId: b01de0d7-db00-4b43-93fe-ec459e7d0a2a	Duration: 90.13 ms	Billed Duration: 91 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:30:50  START RequestId: f44483f6-ab47-4ab8-8e18-c49b999a9900 Version: $LATEST
+16:30:50  {"ts": "2026-11-28T16:30:50.781+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-same-file-twice", "attempt": 1, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-same-file-twice.csv", "size_bytes": 613}
+16:30:50  {"ts": "2026-11-28T16:30:50.885+00:00", "level": "INFO", "function": "validator", "message": "claims written", "batch_id": "dbcf63-same-file-twice", "attempt": 1, "loaded": 5}
+16:30:50  {"ts": "2026-11-28T16:30:50.888+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "batch_id": "dbcf63-same-file-twice", "attempt": 1, "record": {"claim_id": "CLM-91287780", "member_id": "X7850662", "member_name": "Avery Synthby", "member_dob": "1978-12-19", "provider_id": "P41266", "service_date": "2026-08-22", "place_of_service": "11", "procedure_code": "48222", "paid_amount": "1116.39"}, "reasons": ["INVALID_MEMBER_ID"]}
+16:30:50  {"ts": "2026-11-28T16:30:50.923+00:00", "level": "INFO", "function": "validator", "message": "load complete", "batch_id": "dbcf63-same-file-twice", "attempt": 1, "received": 6, "loaded": 6, "rejected": 1}
+16:30:50  END RequestId: f44483f6-ab47-4ab8-8e18-c49b999a9900
+16:30:50  REPORT RequestId: f44483f6-ab47-4ab8-8e18-c49b999a9900	Duration: 147.23 ms	Billed Duration: 148 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:30:52  START RequestId: b8406240-168c-4140-942a-1d69fc706c51 Version: $LATEST
+16:30:52  {"ts": "2026-11-28T16:30:51.950+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-correction", "attempt": 1, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-correction.csv", "size_bytes": 446}
+16:30:52  {"ts": "2026-11-28T16:30:52.032+00:00", "level": "INFO", "function": "validator", "message": "claims written", "batch_id": "dbcf63-correction", "attempt": 1, "loaded": 4}
+16:30:52  {"ts": "2026-11-28T16:30:52.054+00:00", "level": "INFO", "function": "validator", "message": "load complete", "batch_id": "dbcf63-correction", "attempt": 1, "received": 4, "loaded": 4, "rejected": 0}
+16:30:52  END RequestId: b8406240-168c-4140-942a-1d69fc706c51
+16:30:52  REPORT RequestId: b8406240-168c-4140-942a-1d69fc706c51	Duration: 109.37 ms	Billed Duration: 110 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:30:53  START RequestId: f02b4f1d-2a4e-4d74-aa3c-dbd642efb393 Version: $LATEST
+16:30:53  {"ts": "2026-11-28T16:30:53.080+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-correction", "attempt": 1, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-correction.csv", "size_bytes": 436}
+16:30:53  {"ts": "2026-11-28T16:30:53.140+00:00", "level": "INFO", "function": "validator", "message": "claims written", "batch_id": "dbcf63-correction", "attempt": 1, "loaded": 4}
+16:30:53  {"ts": "2026-11-28T16:30:53.163+00:00", "level": "INFO", "function": "validator", "message": "load complete", "batch_id": "dbcf63-correction", "attempt": 1, "received": 4, "loaded": 4, "rejected": 0}
+16:30:53  END RequestId: f02b4f1d-2a4e-4d74-aa3c-dbd642efb393
+16:30:53  REPORT RequestId: f02b4f1d-2a4e-4d74-aa3c-dbd642efb393	Duration: 87.79 ms	Billed Duration: 88 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:31:04  START RequestId: 50024ca6-1cc0-478d-9a5a-7da232ebe347 Version: $LATEST
+16:31:04  {"ts": "2026-11-28T16:31:04.680+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-poison-not-utf8", "attempt": 6, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-poison-not-utf8.csv", "size_bytes": 33}
+16:31:04  {"ts": "2026-11-28T16:31:04.680+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "dbcf63-poison-not-utf8", "attempt": 6, "error_type": "PoisonFile", "error": "file is not UTF-8 text (invalid start byte at byte 0)"}
+16:31:04  END RequestId: 50024ca6-1cc0-478d-9a5a-7da232ebe347
+16:31:04  REPORT RequestId: 50024ca6-1cc0-478d-9a5a-7da232ebe347	Duration: 6.14 ms	Billed Duration: 7 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:31:05  START RequestId: 2fe3173d-acac-4b14-92a7-38e26a40fa7d Version: $LATEST
+16:31:05  {"ts": "2026-11-28T16:31:05.702+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-poison-missing-columns", "attempt": 6, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-poison-missing-columns.csv", "size_bytes": 37}
+16:31:05  {"ts": "2026-11-28T16:31:05.702+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "dbcf63-poison-missing-columns", "attempt": 6, "error_type": "PoisonFile", "error": "required column(s) missing: claim_id, member_name, member_dob, provider_id, service_date, place_of_service, procedure_code"}
+16:31:05  END RequestId: 2fe3173d-acac-4b14-92a7-38e26a40fa7d
+16:31:05  REPORT RequestId: 2fe3173d-acac-4b14-92a7-38e26a40fa7d	Duration: 5.52 ms	Billed Duration: 6 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:31:40  START RequestId: 29c57b6e-c5ac-4102-8c10-ae682d6ec7ef Version: $LATEST
+16:31:40  {"ts": "2026-11-28T16:31:40.351+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-poison-not-utf8", "attempt": 7, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-poison-not-utf8.csv", "size_bytes": 33}
+16:31:40  {"ts": "2026-11-28T16:31:40.351+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "dbcf63-poison-not-utf8", "attempt": 7, "error_type": "PoisonFile", "error": "file is not UTF-8 text (invalid start byte at byte 0)"}
+16:31:40  END RequestId: 29c57b6e-c5ac-4102-8c10-ae682d6ec7ef
+16:31:40  REPORT RequestId: 29c57b6e-c5ac-4102-8c10-ae682d6ec7ef	Duration: 6.31 ms	Billed Duration: 7 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:31:41  START RequestId: 40098caf-e5d1-462b-a684-51f16bd557fb Version: $LATEST
+16:31:41  {"ts": "2026-11-28T16:31:41.375+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-poison-missing-columns", "attempt": 7, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-poison-missing-columns.csv", "size_bytes": 37}
+16:31:41  {"ts": "2026-11-28T16:31:41.375+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "dbcf63-poison-missing-columns", "attempt": 7, "error_type": "PoisonFile", "error": "required column(s) missing: claim_id, member_name, member_dob, provider_id, service_date, place_of_service, procedure_code"}
+16:31:41  END RequestId: 40098caf-e5d1-462b-a684-51f16bd557fb
+16:31:41  REPORT RequestId: 40098caf-e5d1-462b-a684-51f16bd557fb	Duration: 5.16 ms	Billed Duration: 6 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:32:13  START RequestId: fd8e3df4-d031-4f2a-96ca-a3cf3c7d71f9 Version: $LATEST
+16:32:13  {"ts": "2026-11-28T16:32:13.694+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-poison-not-utf8", "attempt": 8, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-poison-not-utf8.csv", "size_bytes": 33}
+16:32:13  {"ts": "2026-11-28T16:32:13.694+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "dbcf63-poison-not-utf8", "attempt": 8, "error_type": "PoisonFile", "error": "file is not UTF-8 text (invalid start byte at byte 0)"}
+16:32:13  END RequestId: fd8e3df4-d031-4f2a-96ca-a3cf3c7d71f9
+16:32:13  REPORT RequestId: fd8e3df4-d031-4f2a-96ca-a3cf3c7d71f9	Duration: 6.75 ms	Billed Duration: 7 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:32:14  START RequestId: 4f872817-8c99-4610-acf2-37cbde4b2521 Version: $LATEST
+16:32:14  {"ts": "2026-11-28T16:32:14.720+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-poison-missing-columns", "attempt": 8, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-poison-missing-columns.csv", "size_bytes": 37}
+16:32:14  {"ts": "2026-11-28T16:32:14.720+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "dbcf63-poison-missing-columns", "attempt": 8, "error_type": "PoisonFile", "error": "required column(s) missing: claim_id, member_name, member_dob, provider_id, service_date, place_of_service, procedure_code"}
+16:32:14  END RequestId: 4f872817-8c99-4610-acf2-37cbde4b2521
+16:32:14  REPORT RequestId: 4f872817-8c99-4610-acf2-37cbde4b2521	Duration: 6.53 ms	Billed Duration: 7 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:32:55  START RequestId: f0b8062c-fe6c-4275-a718-67147e5ed4ff Version: $LATEST
+16:32:55  {"ts": "2026-11-28T16:32:55.672+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-poison-not-utf8", "attempt": 9, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-poison-not-utf8.csv", "size_bytes": 33}
+16:32:55  {"ts": "2026-11-28T16:32:55.672+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "dbcf63-poison-not-utf8", "attempt": 9, "error_type": "PoisonFile", "error": "file is not UTF-8 text (invalid start byte at byte 0)"}
+16:32:55  END RequestId: f0b8062c-fe6c-4275-a718-67147e5ed4ff
+16:32:55  REPORT RequestId: f0b8062c-fe6c-4275-a718-67147e5ed4ff	Duration: 6.33 ms	Billed Duration: 7 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:32:56  START RequestId: 36e75de8-7a37-4f83-a8ed-b0aa83a27b94 Version: $LATEST
+16:32:56  {"ts": "2026-11-28T16:32:56.695+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-poison-missing-columns", "attempt": 9, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-poison-missing-columns.csv", "size_bytes": 37}
+16:32:56  {"ts": "2026-11-28T16:32:56.696+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "dbcf63-poison-missing-columns", "attempt": 9, "error_type": "PoisonFile", "error": "required column(s) missing: claim_id, member_name, member_dob, provider_id, service_date, place_of_service, procedure_code"}
+16:32:56  END RequestId: 36e75de8-7a37-4f83-a8ed-b0aa83a27b94
+16:32:56  REPORT RequestId: 36e75de8-7a37-4f83-a8ed-b0aa83a27b94	Duration: 5.40 ms	Billed Duration: 6 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:33:31  START RequestId: f0e4e568-c1f3-4dad-af8c-a2c22fd19bc8 Version: $LATEST
+16:33:31  {"ts": "2026-11-28T16:33:31.038+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-poison-not-utf8", "attempt": 10, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-poison-not-utf8.csv", "size_bytes": 33}
+16:33:31  {"ts": "2026-11-28T16:33:31.039+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "dbcf63-poison-not-utf8", "attempt": 10, "error_type": "PoisonFile", "error": "file is not UTF-8 text (invalid start byte at byte 0)"}
+16:33:31  END RequestId: f0e4e568-c1f3-4dad-af8c-a2c22fd19bc8
+16:33:31  REPORT RequestId: f0e4e568-c1f3-4dad-af8c-a2c22fd19bc8	Duration: 6.59 ms	Billed Duration: 7 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:33:32  START RequestId: 29c0a89c-e663-41ae-82a1-a10cc075ee4a Version: $LATEST
+16:33:32  {"ts": "2026-11-28T16:33:32.064+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-poison-missing-columns", "attempt": 10, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-poison-missing-columns.csv", "size_bytes": 37}
+16:33:32  {"ts": "2026-11-28T16:33:32.064+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "dbcf63-poison-missing-columns", "attempt": 10, "error_type": "PoisonFile", "error": "required column(s) missing: claim_id, member_name, member_dob, provider_id, service_date, place_of_service, procedure_code"}
+16:33:32  END RequestId: 29c0a89c-e663-41ae-82a1-a10cc075ee4a
+16:33:32  REPORT RequestId: 29c0a89c-e663-41ae-82a1-a10cc075ee4a	Duration: 6.80 ms	Billed Duration: 7 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:34:03  START RequestId: abc8142c-65bc-479a-a4aa-89fab953d349 Version: $LATEST
+16:34:03  {"ts": "2026-11-28T16:34:03.863+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-poison-not-utf8", "attempt": 11, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-poison-not-utf8.csv", "size_bytes": 33}
+16:34:03  {"ts": "2026-11-28T16:34:03.863+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "dbcf63-poison-not-utf8", "attempt": 11, "error_type": "PoisonFile", "error": "file is not UTF-8 text (invalid start byte at byte 0)"}
+16:34:03  END RequestId: abc8142c-65bc-479a-a4aa-89fab953d349
+16:34:03  REPORT RequestId: abc8142c-65bc-479a-a4aa-89fab953d349	Duration: 6.75 ms	Billed Duration: 7 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:34:04  START RequestId: fbf2e160-b110-4273-aa41-7647ecaa4144 Version: $LATEST
+16:34:04  {"ts": "2026-11-28T16:34:04.886+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-poison-missing-columns", "attempt": 11, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-poison-missing-columns.csv", "size_bytes": 37}
+16:34:04  {"ts": "2026-11-28T16:34:04.886+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "dbcf63-poison-missing-columns", "attempt": 11, "error_type": "PoisonFile", "error": "required column(s) missing: claim_id, member_name, member_dob, provider_id, service_date, place_of_service, procedure_code"}
+16:34:04  END RequestId: fbf2e160-b110-4273-aa41-7647ecaa4144
+16:34:04  REPORT RequestId: fbf2e160-b110-4273-aa41-7647ecaa4144	Duration: 6.37 ms	Billed Duration: 7 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:34:36  START RequestId: e59ec5ab-48e3-4bf8-86ee-c3fd5ad24049 Version: $LATEST
+16:34:36  {"ts": "2026-11-28T16:34:36.600+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-poison-not-utf8", "attempt": 12, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-poison-not-utf8.csv", "size_bytes": 33}
+16:34:36  {"ts": "2026-11-28T16:34:36.600+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "dbcf63-poison-not-utf8", "attempt": 12, "error_type": "PoisonFile", "error": "file is not UTF-8 text (invalid start byte at byte 0)"}
+16:34:36  END RequestId: e59ec5ab-48e3-4bf8-86ee-c3fd5ad24049
+16:34:36  REPORT RequestId: e59ec5ab-48e3-4bf8-86ee-c3fd5ad24049	Duration: 14.34 ms	Billed Duration: 15 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:34:37  START RequestId: 08f59d45-cddd-440b-852f-4f78d8e252b0 Version: $LATEST
+16:34:37  {"ts": "2026-11-28T16:34:37.623+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-poison-missing-columns", "attempt": 12, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-poison-missing-columns.csv", "size_bytes": 37}
+16:34:37  {"ts": "2026-11-28T16:34:37.623+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "dbcf63-poison-missing-columns", "attempt": 12, "error_type": "PoisonFile", "error": "required column(s) missing: claim_id, member_name, member_dob, provider_id, service_date, place_of_service, procedure_code"}
+16:34:37  END RequestId: 08f59d45-cddd-440b-852f-4f78d8e252b0
+16:34:37  REPORT RequestId: 08f59d45-cddd-440b-852f-4f78d8e252b0	Duration: 5.67 ms	Billed Duration: 6 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:35:12  START RequestId: 3419e25a-7958-4121-a71e-4df06628e643 Version: $LATEST
+16:35:12  {"ts": "2026-11-28T16:35:12.463+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-poison-not-utf8", "attempt": 13, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-poison-not-utf8.csv", "size_bytes": 33}
+16:35:12  {"ts": "2026-11-28T16:35:12.464+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "dbcf63-poison-not-utf8", "attempt": 13, "error_type": "PoisonFile", "error": "file is not UTF-8 text (invalid start byte at byte 0)"}
+16:35:12  END RequestId: 3419e25a-7958-4121-a71e-4df06628e643
+16:35:12  REPORT RequestId: 3419e25a-7958-4121-a71e-4df06628e643	Duration: 6.31 ms	Billed Duration: 7 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:35:13  START RequestId: efc2ce99-f2c5-4ffd-9166-6dd50e1207c4 Version: $LATEST
+16:35:13  {"ts": "2026-11-28T16:35:13.490+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-poison-missing-columns", "attempt": 13, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-poison-missing-columns.csv", "size_bytes": 37}
+16:35:13  {"ts": "2026-11-28T16:35:13.491+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "dbcf63-poison-missing-columns", "attempt": 13, "error_type": "PoisonFile", "error": "required column(s) missing: claim_id, member_name, member_dob, provider_id, service_date, place_of_service, procedure_code"}
+16:35:13  END RequestId: efc2ce99-f2c5-4ffd-9166-6dd50e1207c4
+16:35:13  REPORT RequestId: efc2ce99-f2c5-4ffd-9166-6dd50e1207c4	Duration: 6.58 ms	Billed Duration: 7 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:35:47  START RequestId: fdc07fdb-475f-4357-a3a6-fade1e6d513a Version: $LATEST
+16:35:47  {"ts": "2026-11-28T16:35:47.514+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-poison-not-utf8", "attempt": 14, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-poison-not-utf8.csv", "size_bytes": 33}
+16:35:47  {"ts": "2026-11-28T16:35:47.515+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "dbcf63-poison-not-utf8", "attempt": 14, "error_type": "PoisonFile", "error": "file is not UTF-8 text (invalid start byte at byte 0)"}
+16:35:47  END RequestId: fdc07fdb-475f-4357-a3a6-fade1e6d513a
+16:35:47  REPORT RequestId: fdc07fdb-475f-4357-a3a6-fade1e6d513a	Duration: 6.46 ms	Billed Duration: 7 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:35:48  START RequestId: afd752bb-df37-4ee9-ab8d-446901ecc0ba Version: $LATEST
+16:35:48  {"ts": "2026-11-28T16:35:48.539+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-poison-missing-columns", "attempt": 14, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-poison-missing-columns.csv", "size_bytes": 37}
+16:35:48  {"ts": "2026-11-28T16:35:48.539+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "dbcf63-poison-missing-columns", "attempt": 14, "error_type": "PoisonFile", "error": "required column(s) missing: claim_id, member_name, member_dob, provider_id, service_date, place_of_service, procedure_code"}
+16:35:48  END RequestId: afd752bb-df37-4ee9-ab8d-446901ecc0ba
+16:35:48  REPORT RequestId: afd752bb-df37-4ee9-ab8d-446901ecc0ba	Duration: 6.14 ms	Billed Duration: 7 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:36:22  START RequestId: 23ecf043-6246-4f7f-915e-3a3e8b76c96b Version: $LATEST
+16:36:22  {"ts": "2026-11-28T16:36:22.730+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-poison-not-utf8", "attempt": 15, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-poison-not-utf8.csv", "size_bytes": 33}
+16:36:22  {"ts": "2026-11-28T16:36:22.730+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "dbcf63-poison-not-utf8", "attempt": 15, "error_type": "PoisonFile", "error": "file is not UTF-8 text (invalid start byte at byte 0)"}
+16:36:22  END RequestId: 23ecf043-6246-4f7f-915e-3a3e8b76c96b
+16:36:22  REPORT RequestId: 23ecf043-6246-4f7f-915e-3a3e8b76c96b	Duration: 7.30 ms	Billed Duration: 8 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:36:23  START RequestId: 242311d1-f7af-4364-91c5-944b2fe85815 Version: $LATEST
+16:36:23  {"ts": "2026-11-28T16:36:23.754+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-poison-missing-columns", "attempt": 15, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-poison-missing-columns.csv", "size_bytes": 37}
+16:36:23  {"ts": "2026-11-28T16:36:23.755+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "dbcf63-poison-missing-columns", "attempt": 15, "error_type": "PoisonFile", "error": "required column(s) missing: claim_id, member_name, member_dob, provider_id, service_date, place_of_service, procedure_code"}
+16:36:23  END RequestId: 242311d1-f7af-4364-91c5-944b2fe85815
+16:36:23  REPORT RequestId: 242311d1-f7af-4364-91c5-944b2fe85815	Duration: 6.50 ms	Billed Duration: 7 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:37:03  START RequestId: 36c26e3f-d146-4e1b-b30d-98e05cdb26aa Version: $LATEST
+16:37:03  {"ts": "2026-11-28T16:37:03.663+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-poison-not-utf8", "attempt": 16, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-poison-not-utf8.csv", "size_bytes": 33}
+16:37:03  {"ts": "2026-11-28T16:37:03.664+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "dbcf63-poison-not-utf8", "attempt": 16, "error_type": "PoisonFile", "error": "file is not UTF-8 text (invalid start byte at byte 0)"}
+16:37:03  END RequestId: 36c26e3f-d146-4e1b-b30d-98e05cdb26aa
+16:37:03  REPORT RequestId: 36c26e3f-d146-4e1b-b30d-98e05cdb26aa	Duration: 7.35 ms	Billed Duration: 8 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:37:04  START RequestId: 61463a33-22c7-42e2-af99-22bdaa439855 Version: $LATEST
+16:37:04  {"ts": "2026-11-28T16:37:04.685+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-poison-missing-columns", "attempt": 16, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-poison-missing-columns.csv", "size_bytes": 37}
+16:37:04  {"ts": "2026-11-28T16:37:04.685+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "dbcf63-poison-missing-columns", "attempt": 16, "error_type": "PoisonFile", "error": "required column(s) missing: claim_id, member_name, member_dob, provider_id, service_date, place_of_service, procedure_code"}
+16:37:04  END RequestId: 61463a33-22c7-42e2-af99-22bdaa439855
+16:37:04  REPORT RequestId: 61463a33-22c7-42e2-af99-22bdaa439855	Duration: 6.37 ms	Billed Duration: 7 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:37:41  START RequestId: 70249fb4-40b9-47eb-a2f4-eeb83fc5eee3 Version: $LATEST
+16:37:41  {"ts": "2026-11-28T16:37:41.188+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-poison-not-utf8", "attempt": 17, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-poison-not-utf8.csv", "size_bytes": 33}
+16:37:41  {"ts": "2026-11-28T16:37:41.188+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "dbcf63-poison-not-utf8", "attempt": 17, "error_type": "PoisonFile", "error": "file is not UTF-8 text (invalid start byte at byte 0)"}
+16:37:41  END RequestId: 70249fb4-40b9-47eb-a2f4-eeb83fc5eee3
+16:37:41  REPORT RequestId: 70249fb4-40b9-47eb-a2f4-eeb83fc5eee3	Duration: 5.95 ms	Billed Duration: 6 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:37:42  START RequestId: 6c47d246-1397-47e6-90e5-d3410c7f2b1c Version: $LATEST
+16:37:42  {"ts": "2026-11-28T16:37:42.215+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-poison-missing-columns", "attempt": 17, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-poison-missing-columns.csv", "size_bytes": 37}
+16:37:42  {"ts": "2026-11-28T16:37:42.215+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "dbcf63-poison-missing-columns", "attempt": 17, "error_type": "PoisonFile", "error": "required column(s) missing: claim_id, member_name, member_dob, provider_id, service_date, place_of_service, procedure_code"}
+16:37:42  END RequestId: 6c47d246-1397-47e6-90e5-d3410c7f2b1c
+16:37:42  REPORT RequestId: 6c47d246-1397-47e6-90e5-d3410c7f2b1c	Duration: 7.88 ms	Billed Duration: 8 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:38:17  START RequestId: dae6b95c-f1c0-42dd-85f3-f0d14987244d Version: $LATEST
+16:38:17  {"ts": "2026-11-28T16:38:17.181+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-poison-not-utf8", "attempt": 18, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-poison-not-utf8.csv", "size_bytes": 33}
+16:38:17  {"ts": "2026-11-28T16:38:17.181+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "dbcf63-poison-not-utf8", "attempt": 18, "error_type": "PoisonFile", "error": "file is not UTF-8 text (invalid start byte at byte 0)"}
+16:38:17  END RequestId: dae6b95c-f1c0-42dd-85f3-f0d14987244d
+16:38:17  REPORT RequestId: dae6b95c-f1c0-42dd-85f3-f0d14987244d	Duration: 7.18 ms	Billed Duration: 8 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:38:18  START RequestId: 4114691d-d5c2-4845-95ce-d17d81849ce5 Version: $LATEST
+16:38:18  {"ts": "2026-11-28T16:38:18.206+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "dbcf63-poison-missing-columns", "attempt": 18, "bucket": "claims-lab-inbound-000000000000-us-east-1", "key": "inbound/dbcf63-poison-missing-columns.csv", "size_bytes": 37}
+16:38:18  {"ts": "2026-11-28T16:38:18.206+00:00", "level": "ERROR", "function": "validator", "message": "file failed, SQS will retry it", "batch_id": "dbcf63-poison-missing-columns", "attempt": 18, "error_type": "PoisonFile", "error": "required column(s) missing: claim_id, member_name, member_dob, provider_id, service_date, place_of_service, procedure_code"}
+16:38:18  END RequestId: 4114691d-d5c2-4845-95ce-d17d81849ce5
+16:38:18  REPORT RequestId: 4114691d-d5c2-4845-95ce-d17d81849ce5	Duration: 6.22 ms	Billed Duration: 7 ms	Memory Size: 256 MB	Max Memory Used: 256 MB

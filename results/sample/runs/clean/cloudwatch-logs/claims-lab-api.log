@@ -1,0 +1,40 @@
+16:25:32  START RequestId: 361672bf-ee1b-4cf2-bc57-c14a9299e26d Version: $LATEST
+16:25:32  {"ts": "2026-11-28T16:25:32.832+00:00", "level": "INFO", "function": "api", "message": "claim returned", "correlation_id": "9dfa59a5-e713-4497-9daf-bd3faab1f4fb", "claim_id": "CLM-85516995"}
+16:25:32  END RequestId: 361672bf-ee1b-4cf2-bc57-c14a9299e26d
+16:25:32  REPORT RequestId: 361672bf-ee1b-4cf2-bc57-c14a9299e26d	Duration: 146.07 ms	Billed Duration: 147 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:25:34  START RequestId: 85715341-dc33-4c1d-809f-faf3a40af2d2 Version: $LATEST
+16:25:34  {"ts": "2026-11-28T16:25:34.916+00:00", "level": "INFO", "function": "api", "message": "claim returned", "correlation_id": "7cb10acd-ae8a-48e6-aed2-c1e07888ed4d", "claim_id": "CLM-75942564"}
+16:25:34  END RequestId: 85715341-dc33-4c1d-809f-faf3a40af2d2
+16:25:34  REPORT RequestId: 85715341-dc33-4c1d-809f-faf3a40af2d2	Duration: 8.07 ms	Billed Duration: 9 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:25:36  START RequestId: 3dc143ca-2222-4e09-973e-8019482e8d94 Version: $LATEST
+16:25:36  {"ts": "2026-11-28T16:25:36.992+00:00", "level": "WARNING", "function": "api", "message": "request rejected: missing or wrong API key", "correlation_id": "cdffb4a1-bc67-4c0a-8736-201834446477", "path": "/claims/CLM-85516995"}
+16:25:36  END RequestId: 3dc143ca-2222-4e09-973e-8019482e8d94
+16:25:36  REPORT RequestId: 3dc143ca-2222-4e09-973e-8019482e8d94	Duration: 1.30 ms	Billed Duration: 2 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:25:39  START RequestId: 902d6439-7537-4b78-8cb1-917d63015fbe Version: $LATEST
+16:25:39  {"ts": "2026-11-28T16:25:39.058+00:00", "level": "WARNING", "function": "api", "message": "request rejected: missing or wrong API key", "correlation_id": "4e875fad-7805-44b3-8389-2c56940f0f44", "path": "/claims/CLM-85516995"}
+16:25:39  END RequestId: 902d6439-7537-4b78-8cb1-917d63015fbe
+16:25:39  REPORT RequestId: 902d6439-7537-4b78-8cb1-917d63015fbe	Duration: 1.65 ms	Billed Duration: 2 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:25:41  START RequestId: c94c998a-14de-479b-a085-aa22fde11ebe Version: $LATEST
+16:25:41  {"ts": "2026-11-28T16:25:41.156+00:00", "level": "INFO", "function": "api", "message": "claim not found", "correlation_id": "83689cbc-54f5-4bde-8a81-751f99a8510c", "claim_id": "CLM-00000000"}
+16:25:41  END RequestId: c94c998a-14de-479b-a085-aa22fde11ebe
+16:25:41  REPORT RequestId: c94c998a-14de-479b-a085-aa22fde11ebe	Duration: 6.68 ms	Billed Duration: 7 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:25:43  START RequestId: 0a1429e6-402b-4cce-996b-406ead694e9f Version: $LATEST
+16:25:43  {"ts": "2026-11-28T16:25:43.235+00:00", "level": "INFO", "function": "api", "message": "claim not found", "correlation_id": "0fc280c1-8860-4539-975f-10950c27df95", "claim_id": "CLM-15954132"}
+16:25:43  END RequestId: 0a1429e6-402b-4cce-996b-406ead694e9f
+16:25:43  REPORT RequestId: 0a1429e6-402b-4cce-996b-406ead694e9f	Duration: 8.44 ms	Billed Duration: 9 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:25:45  START RequestId: e62d8b36-899f-4407-bd98-c274b72a32c5 Version: $LATEST
+16:25:45  {"ts": "2026-11-28T16:25:45.333+00:00", "level": "INFO", "function": "api", "message": "batch returned", "correlation_id": "d0c4c0e3-2aa1-4905-8eae-f638dc0e06c7", "batch_id": "594bf8-e2e"}
+16:25:45  END RequestId: e62d8b36-899f-4407-bd98-c274b72a32c5
+16:25:45  REPORT RequestId: e62d8b36-899f-4407-bd98-c274b72a32c5	Duration: 18.40 ms	Billed Duration: 19 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:25:54  START RequestId: 71a0c628-730f-4ea2-82a5-cf99ba5e8f6d Version: $LATEST
+16:25:54  {"ts": "2026-11-28T16:25:54.556+00:00", "level": "INFO", "function": "api", "message": "claim returned", "correlation_id": "api-77250786471c4759a74f411265c01132", "claim_id": "CLM-85516995"}
+16:25:54  END RequestId: 71a0c628-730f-4ea2-82a5-cf99ba5e8f6d
+16:25:54  REPORT RequestId: 71a0c628-730f-4ea2-82a5-cf99ba5e8f6d	Duration: 7.81 ms	Billed Duration: 8 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:27:11  START RequestId: d80a0372-358b-40af-9372-c0f0b074cd51 Version: $LATEST
+16:27:11  {"ts": "2026-11-28T16:27:11.818+00:00", "level": "INFO", "function": "api", "message": "claim returned", "correlation_id": "24ceab10-1f31-4a7b-ac5d-a0bcbf112d20", "claim_id": "CLM-85516995"}
+16:27:11  END RequestId: d80a0372-358b-40af-9372-c0f0b074cd51
+16:27:11  REPORT RequestId: d80a0372-358b-40af-9372-c0f0b074cd51	Duration: 9.11 ms	Billed Duration: 10 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
+16:27:13  START RequestId: 91c29231-70c3-4352-a52f-c35f9b237679 Version: $LATEST
+16:27:13  {"ts": "2026-11-28T16:27:13.882+00:00", "level": "WARNING", "function": "api", "message": "request rejected: missing or wrong API key", "correlation_id": "e1b13d93-9f65-43b3-9491-b0018dd2b4d2", "path": "/claims/CLM-85516995"}
+16:27:13  END RequestId: 91c29231-70c3-4352-a52f-c35f9b237679
+16:27:13  REPORT RequestId: 91c29231-70c3-4352-a52f-c35f9b237679	Duration: 1.48 ms	Billed Duration: 2 ms	Memory Size: 256 MB	Max Memory Used: 256 MB

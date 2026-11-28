@@ -1,0 +1,4 @@
+16:56:31  START RequestId: 6f48ed45-449d-40a2-9d98-21eaea9182b0 Version: $LATEST
+16:56:31  {"ts": "2026-11-28T16:56:31.661+00:00", "level": "INFO", "function": "summary", "message": "summary written", "correlation_id": "test-schedule-event", "load_date": "2026-11-28", "key": "summaries/2026-11-28.json", "claims_loaded": 43, "batches": 6}
+16:56:31  END RequestId: 6f48ed45-449d-40a2-9d98-21eaea9182b0
+16:56:31  REPORT RequestId: 6f48ed45-449d-40a2-9d98-21eaea9182b0	Duration: 283.78 ms	Billed Duration: 284 ms	Memory Size: 256 MB	Max Memory Used: 256 MB
