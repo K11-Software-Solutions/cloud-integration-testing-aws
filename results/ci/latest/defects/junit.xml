@@ -1,0 +1,581 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="32" skipped="0" tests="88" time="572.505" timestamp="2026-11-28T19:23:58.237430+00:00" hostname="runnervm3lb7s"><testcase classname="tests.test_00_unit_rules" name="test_generated_valid_rows_pass_every_rule" time="0.001" /><testcase classname="tests.test_00_unit_rules" name="test_each_invalid_kind_gives_its_reason[INVALID_MEMBER_ID]" time="0.000" /><testcase classname="tests.test_00_unit_rules" name="test_each_invalid_kind_gives_its_reason[UNKNOWN_PLACE_OF_SERVICE]" time="0.000" /><testcase classname="tests.test_00_unit_rules" name="test_each_invalid_kind_gives_its_reason[PAID_AMOUNT_OUT_OF_RANGE]" time="0.000" /><testcase classname="tests.test_00_unit_rules" name="test_each_invalid_kind_gives_its_reason[SERVICE_DATE_IN_FUTURE]" time="0.000" /><testcase classname="tests.test_00_unit_rules" name="test_each_invalid_kind_gives_its_reason[INVALID_PROVIDER_ID]" time="0.000" /><testcase classname="tests.test_00_unit_rules" name="test_each_invalid_kind_gives_its_reason[PAID_AMOUNT_MORE_THAN_2_DECIMALS]" time="0.000" /><testcase classname="tests.test_00_unit_rules" name="test_duplicate_claim_in_one_file_is_rejected" time="0.000" /><testcase classname="tests.test_00_unit_rules" name="test_unreadable_files_are_poison[\xff\xfe\x00\x81 not text]" time="0.036" /><testcase classname="tests.test_00_unit_rules" name="test_unreadable_files_are_poison[member_id,paid_amount\nM0000001,1.00\n]" time="0.000" /><testcase classname="tests.test_00_unit_rules" name="test_csv_round_trip_keeps_every_field" time="0.000" /><testcase classname="tests.test_01_deployment" name="test_stack_has_every_output" time="7.143" /><testcase classname="tests.test_01_deployment" name="test_functions_are_active_on_python_312" time="0.152" /><testcase classname="tests.test_01_deployment" name="test_inbound_bucket_sends_csv_events_to_intake_queue" time="0.003" /><testcase classname="tests.test_01_deployment" name="test_validator_reads_the_intake_queue_one_message_at_a_time" time="0.002" /><testcase classname="tests.test_01_deployment" name="test_tables_have_the_indexes_the_code_queries" time="0.011" /><testcase classname="tests.test_01_deployment" name="test_api_key_secret_exists_and_is_json_with_api_key" time="0.002" /><testcase classname="tests.test_02_e2e_load" name="test_batch_record_counts_match_the_file" time="35.493"><failure message="AssertionError: assert Decimal('26') == 20&#10; +  where 20 = len([{'claim_id': 'CLM-33149259', 'member_id': 'M3669986', 'member_name': 'Avery Samplesson', 'member_dob': '1964-04-14', ...m_id': 'CLM-69557592', 'member_id': 'M6237999', 'member_name': 'Quinn Testwell', 'member_dob': '1986-06-15', ...}, ...])">loaded = Batch(batch_id='d1199e-e2e', key='inbound/d1199e-e2e.csv', correlation_id='corr-1edce316b85943daa1673737e3ea3a8d', eta..._ID', 'row_number': 3}, {'claim_id': 'CLM-88674789', 'reason': 'PAID_AMOUNT_MORE_THAN_2_DECIMALS', 'row_number': 27}]})
+
+    def test_batch_record_counts_match_the_file(loaded):
+        rec, exp = loaded.record, loaded.expected
+        assert rec["received"] == len(exp["valid"]) + len(exp["invalid"])
+&gt;       assert rec["loaded"] == len(exp["valid"])
+E       AssertionError: assert Decimal('26') == 20
+E        +  where 20 = len([{'claim_id': 'CLM-33149259', 'member_id': 'M3669986', 'member_name': 'Avery Samplesson', 'member_dob': '1964-04-14', ...m_id': 'CLM-69557592', 'member_id': 'M6237999', 'member_name': 'Quinn Testwell', 'member_dob': '1986-06-15', ...}, ...])
+
+tests/test_02_e2e_load.py:12: AssertionError</failure></testcase><testcase classname="tests.test_02_e2e_load" name="test_every_valid_claim_is_in_dynamodb_with_exact_values" time="0.069" /><testcase classname="tests.test_02_e2e_load" name="test_no_invalid_claim_is_in_dynamodb" time="0.020" /><testcase classname="tests.test_02_e2e_load" name="test_claims_in_table_for_the_batch_equal_loaded_count" time="0.040"><failure message="AssertionError: assert 20 == Decimal('26')&#10; +  where 20 = len([{'member_id': 'M7757456', 'batch_id': 'd1199e-e2e', 'member_dob': '1953-12-09', 'service_date': '2026-11-04', ...}, {...'member_id': 'M0236985', 'batch_id': 'd1199e-e2e', 'member_dob': '2009-03-27', 'service_date': '2026-10-12', ...}, ...])">lab = &lt;conftest.Lab object at 0x786f3b326090&gt;
+loaded = Batch(batch_id='d1199e-e2e', key='inbound/d1199e-e2e.csv', correlation_id='corr-1edce316b85943daa1673737e3ea3a8d', eta..._ID', 'row_number': 3}, {'claim_id': 'CLM-88674789', 'reason': 'PAID_AMOUNT_MORE_THAN_2_DECIMALS', 'row_number': 27}]})
+
+    def test_claims_in_table_for_the_batch_equal_loaded_count(lab, loaded):
+        items = lab.claims.query_index("batch_id-index", "batch_id", loaded.batch_id)
+&gt;       assert len(items) == loaded.record["loaded"] == len(loaded.expected["valid"])
+E       AssertionError: assert 20 == Decimal('26')
+E        +  where 20 = len([{'member_id': 'M7757456', 'batch_id': 'd1199e-e2e', 'member_dob': '1953-12-09', 'service_date': '2026-11-04', ...}, {...'member_id': 'M0236985', 'batch_id': 'd1199e-e2e', 'member_dob': '2009-03-27', 'service_date': '2026-10-12', ...}, ...])
+
+tests/test_02_e2e_load.py:34: AssertionError</failure></testcase><testcase classname="tests.test_02_e2e_load" name="test_load_date_is_today_utc" time="0.008" /><testcase classname="tests.test_03_api" name="test_get_claim_returns_what_is_in_the_table" time="0.515" /><testcase classname="tests.test_03_api" name="test_get_claim_returns_only_public_fields_no_phi" time="0.018"><failure message="AssertionError: PHI fields returned: ['member_dob', 'member_name']&#10;assert not ({'member_dob', 'member_name'} &amp; {'batch_id', 'claim_id', 'correlation_id', 'load_date', 'member_dob', 'member_id', ...})&#10; +  where {'batch_id', 'claim_id', 'correlation_id', 'load_date', 'member_dob', 'member_id', ...} = set({'member_id': 'M1484842', 'batch_id': 'd1199e-e2e', 'member_dob': '1971-03-01', 'service_date': '2026-09-13', ...})">lab = &lt;conftest.Lab object at 0x786f3b326090&gt;
+loaded = Batch(batch_id='d1199e-e2e', key='inbound/d1199e-e2e.csv', correlation_id='corr-1edce316b85943daa1673737e3ea3a8d', eta..._ID', 'row_number': 3}, {'claim_id': 'CLM-88674789', 'reason': 'PAID_AMOUNT_MORE_THAN_2_DECIMALS', 'row_number': 27}]})
+
+    def test_get_claim_returns_only_public_fields_no_phi(lab, loaded):
+        body = lab.api_get("/claims/" + loaded.expected["valid"][1]["claim_id"]).json()
+&gt;       assert not (PHI_COLUMNS &amp; set(body)), "PHI fields returned: %s" % sorted(PHI_COLUMNS &amp; set(body))
+E       AssertionError: PHI fields returned: ['member_dob', 'member_name']
+E       assert not ({'member_dob', 'member_name'} &amp; {'batch_id', 'claim_id', 'correlation_id', 'load_date', 'member_dob', 'member_id', ...})
+E        +  where {'batch_id', 'claim_id', 'correlation_id', 'load_date', 'member_dob', 'member_id', ...} = set({'member_id': 'M1484842', 'batch_id': 'd1199e-e2e', 'member_dob': '1971-03-01', 'service_date': '2026-09-13', ...})
+
+tests/test_03_api.py:23: AssertionError</failure></testcase><testcase classname="tests.test_03_api" name="test_missing_api_key_is_401" time="0.009" /><testcase classname="tests.test_03_api" name="test_wrong_api_key_is_401" time="0.008" /><testcase classname="tests.test_03_api" name="test_unknown_claim_is_404" time="0.012" /><testcase classname="tests.test_03_api" name="test_rejected_claim_is_not_served" time="0.012" /><testcase classname="tests.test_03_api" name="test_get_batch_counts_agree_with_the_table" time="0.019"><failure message="AssertionError: assert 26 == 20&#10; +  where 26 = int('26')">lab = &lt;conftest.Lab object at 0x786f3b326090&gt;
+loaded = Batch(batch_id='d1199e-e2e', key='inbound/d1199e-e2e.csv', correlation_id='corr-1edce316b85943daa1673737e3ea3a8d', eta..._ID', 'row_number': 3}, {'claim_id': 'CLM-88674789', 'reason': 'PAID_AMOUNT_MORE_THAN_2_DECIMALS', 'row_number': 27}]})
+
+    def test_get_batch_counts_agree_with_the_table(lab, loaded):
+        r = lab.api_get("/batches/" + loaded.batch_id)
+        assert r.status_code == 200, r.text
+        body = r.json()
+        assert body["status"] == "COMPLETE"
+&gt;       assert int(body["loaded"]) == body["claims_in_table"] == len(loaded.expected["valid"])
+E       AssertionError: assert 26 == 20
+E        +  where 26 = int('26')
+
+tests/test_03_api.py:48: AssertionError</failure></testcase><testcase classname="tests.test_04_rejects_and_sns" name="test_each_invalid_row_is_on_the_rejects_queue_with_its_reason" time="1.012" /><testcase classname="tests.test_04_rejects_and_sns" name="test_reject_messages_carry_no_phi" time="1.003" /><testcase classname="tests.test_04_rejects_and_sns" name="test_exactly_one_load_complete_message_per_batch" time="1.664" /><testcase classname="tests.test_04_rejects_and_sns" name="test_load_complete_counts_are_right" time="1.002"><failure message="AssertionError: assert 26 == 20&#10; +  where 20 = len([{'claim_id': 'CLM-33149259', 'member_id': 'M3669986', 'member_name': 'Avery Samplesson', 'member_dob': '1964-04-14', ...m_id': 'CLM-69557592', 'member_id': 'M6237999', 'member_name': 'Quinn Testwell', 'member_dob': '1986-06-15', ...}, ...])">lab = &lt;conftest.Lab object at 0x786f3b326090&gt;
+loaded = Batch(batch_id='d1199e-e2e', key='inbound/d1199e-e2e.csv', correlation_id='corr-1edce316b85943daa1673737e3ea3a8d', eta..._ID', 'row_number': 3}, {'claim_id': 'CLM-88674789', 'reason': 'PAID_AMOUNT_MORE_THAN_2_DECIMALS', 'row_number': 27}]})
+
+    def test_load_complete_counts_are_right(lab, loaded):
+        body = lab.sns_for(loaded)[0]["body"]["message"]
+        assert body["received"] == len(loaded.expected["valid"]) + len(loaded.expected["invalid"])
+&gt;       assert body["loaded"] == len(loaded.expected["valid"])
+E       AssertionError: assert 26 == 20
+E        +  where 20 = len([{'claim_id': 'CLM-33149259', 'member_id': 'M3669986', 'member_name': 'Avery Samplesson', 'member_dob': '1964-04-14', ...m_id': 'CLM-69557592', 'member_id': 'M6237999', 'member_name': 'Quinn Testwell', 'member_dob': '1986-06-15', ...}, ...])
+
+tests/test_04_rejects_and_sns.py:32: AssertionError</failure></testcase><testcase classname="tests.test_04_rejects_and_sns" name="test_load_complete_has_batch_id_attribute_for_subscriber_filters" time="1.002" /><testcase classname="tests.test_05_logs_and_tracing" name="test_one_search_by_correlation_id_shows_the_whole_journey" time="45.008"><failure message="cloudtest.wait.WaitTimeout: Timed out after 45 s waiting for log lines for corr-1edce316b85943daa1673737e3ea3a8d (last value: None)">lab = &lt;conftest.Lab object at 0x786f3b326090&gt;
+loaded = Batch(batch_id='d1199e-e2e', key='inbound/d1199e-e2e.csv', correlation_id='corr-1edce316b85943daa1673737e3ea3a8d', eta..._ID', 'row_number': 3}, {'claim_id': 'CLM-88674789', 'reason': 'PAID_AMOUNT_MORE_THAN_2_DECIMALS', 'row_number': 27}]})
+
+    def test_one_search_by_correlation_id_shows_the_whole_journey(lab, loaded):
+&gt;       steps = wait_until(lambda: (lambda s: s if "load complete" in s else None)(_journey(lab, loaded)),
+                           timeout=45, what="log lines for %s" % loaded.correlation_id)
+
+tests/test_05_logs_and_tracing.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+probe = &lt;function test_one_search_by_correlation_id_shows_the_whole_journey.&lt;locals&gt;.&lt;lambda&gt; at 0x786f3b3b7a60&gt;
+timeout = 45, interval = 5.0, max_interval = 5.0
+what = 'log lines for corr-1edce316b85943daa1673737e3ea3a8d'
+
+    def wait_until(probe, timeout=60.0, interval=0.5, max_interval=5.0, what="condition"):
+        deadline = time.monotonic() + timeout
+        last, error = None, None
+        while True:
+            try:
+                last = probe()
+                error = None
+                if last:
+                    return last
+            except Exception as e:  # e.g. a resource that does not exist yet
+                error = e
+            if time.monotonic() &gt;= deadline:
+                detail = "last error: %r" % error if error else "last value: %r" % (last,)
+&gt;               raise WaitTimeout("Timed out after %.0f s waiting for %s (%s)" % (timeout, what, detail))
+E               cloudtest.wait.WaitTimeout: Timed out after 45 s waiting for log lines for corr-1edce316b85943daa1673737e3ea3a8d (last value: None)
+
+cloudtest/wait.py:29: WaitTimeout</failure></testcase><testcase classname="tests.test_05_logs_and_tracing" name="test_every_validator_log_line_for_a_batch_has_the_correlation_id" time="0.003"><failure message="AssertionError: 9 line(s) without the correlation id, e.g. ['file received', 'claims written', 'claim rejected']&#10;assert not ['file received', 'claims written', 'claim rejected', 'claim rejected', 'claim rejected', 'claim rejected', ...]">lab = &lt;conftest.Lab object at 0x786f3b326090&gt;
+loaded = Batch(batch_id='d1199e-e2e', key='inbound/d1199e-e2e.csv', correlation_id='corr-1edce316b85943daa1673737e3ea3a8d', eta..._ID', 'row_number': 3}, {'claim_id': 'CLM-88674789', 'reason': 'PAID_AMOUNT_MORE_THAN_2_DECIMALS', 'row_number': 27}]})
+
+    def test_every_validator_log_line_for_a_batch_has_the_correlation_id(lab, loaded):
+        lines = [l for l in json_lines(lab.log_lines(loaded.batch_id, ["/aws/lambda/claims-lab-validator"]))
+                 if l.get("batch_id") == loaded.batch_id]
+        assert lines, "no structured log lines found for batch %s" % loaded.batch_id
+        missing = [l["message"] for l in lines if l.get("correlation_id") != loaded.correlation_id]
+&gt;       assert not missing, "%d line(s) without the correlation id, e.g. %r" % (len(missing), missing[:3])
+E       AssertionError: 9 line(s) without the correlation id, e.g. ['file received', 'claims written', 'claim rejected']
+E       assert not ['file received', 'claims written', 'claim rejected', 'claim rejected', 'claim rejected', 'claim rejected', ...]
+
+tests/test_05_logs_and_tracing.py:25: AssertionError</failure></testcase><testcase classname="tests.test_05_logs_and_tracing" name="test_api_logs_the_callers_correlation_id" time="30.017"><failure message="cloudtest.wait.WaitTimeout: Timed out after 30 s waiting for API log line with api-77a7994f4d1a41a998dc4065dcd03a76 (last value: [])">lab = &lt;conftest.Lab object at 0x786f3b326090&gt;
+loaded = Batch(batch_id='d1199e-e2e', key='inbound/d1199e-e2e.csv', correlation_id='corr-1edce316b85943daa1673737e3ea3a8d', eta..._ID', 'row_number': 3}, {'claim_id': 'CLM-88674789', 'reason': 'PAID_AMOUNT_MORE_THAN_2_DECIMALS', 'row_number': 27}]})
+
+    def test_api_logs_the_callers_correlation_id(lab, loaded):
+        cid = "api-" + uuid.uuid4().hex
+        r = lab.api_get("/claims/" + loaded.expected["valid"][0]["claim_id"], headers={"X-Correlation-Id": cid})
+        assert r.headers.get("X-Correlation-Id") == cid
+&gt;       lines = wait_until(lambda: json_lines(lab.log_lines(cid, ["/aws/lambda/claims-lab-api"])), timeout=30,
+                           what="API log line with %s" % cid)
+
+tests/test_05_logs_and_tracing.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+probe = &lt;function test_api_logs_the_callers_correlation_id.&lt;locals&gt;.&lt;lambda&gt; at 0x786f3930d4e0&gt;
+timeout = 30, interval = 5.0, max_interval = 5.0
+what = 'API log line with api-77a7994f4d1a41a998dc4065dcd03a76'
+
+    def wait_until(probe, timeout=60.0, interval=0.5, max_interval=5.0, what="condition"):
+        deadline = time.monotonic() + timeout
+        last, error = None, None
+        while True:
+            try:
+                last = probe()
+                error = None
+                if last:
+                    return last
+            except Exception as e:  # e.g. a resource that does not exist yet
+                error = e
+            if time.monotonic() &gt;= deadline:
+                detail = "last error: %r" % error if error else "last value: %r" % (last,)
+&gt;               raise WaitTimeout("Timed out after %.0f s waiting for %s (%s)" % (timeout, what, detail))
+E               cloudtest.wait.WaitTimeout: Timed out after 30 s waiting for API log line with api-77a7994f4d1a41a998dc4065dcd03a76 (last value: [])
+
+cloudtest/wait.py:29: WaitTimeout</failure></testcase><testcase classname="tests.test_05_logs_and_tracing" name="test_log_lines_are_json_with_level_and_function" time="0.003" /><testcase classname="tests.test_05_logs_and_tracing" name="test_log_groups_keep_logs_30_days_in_the_template" time="0.000" /><testcase classname="tests.test_06_idempotency" name="test_duplicate_s3_event_does_not_change_the_data" time="2.906"><failure message="AssertionError: assert (Decimal('16'... Decimal('4')) == (Decimal('8')... Decimal('2'))&#10;  &#10;  At index 0 diff: Decimal('16') != Decimal('8')&#10;  &#10;  Full diff: (-: missing in left side, +: extra in left side)&#10;    (&#10;  +     Decimal('16'),&#10;  +     Decimal('16'),&#10;  -     Decimal('8'),&#10;  ?              ^&#10;  +     Decimal('4'),&#10;  ?              ^&#10;  -     Decimal('8'),&#10;  -     Decimal('2'),&#10;    )">lab = &lt;conftest.Lab object at 0x786f3b326090&gt;
+fault_batches = {'poison': Batch(batch_id='d1199e-poison-not-utf8', key='inbound/d1199e-poison-not-utf8.csv', correlation_id='corr-5a6..._date': '2026-09-22', 'place_of_service': '11', 'procedure_code': '28687', 'paid_amount': '2340.19'}], 'invalid': []})}
+
+    def test_duplicate_s3_event_does_not_change_the_data(lab, fault_batches):
+        batch = lab.upload_generated("duplicate-event", 6, 2)
+        first = lab.wait_complete(batch)
+        claims_before = lab.claims.query_index("batch_id-index", "batch_id", batch.batch_id)
+    
+        _replay_and_settle(lab, batch, replays=2)
+    
+        after = lab.batches.get({"batch_id": batch.batch_id})
+&gt;       assert (after["received"], after["loaded"], after["rejected"]) == (first["received"], first["loaded"], first["rejected"])
+E       AssertionError: assert (Decimal('16'... Decimal('4')) == (Decimal('8')... Decimal('2'))
+E         
+E         At index 0 diff: Decimal('16') != Decimal('8')
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           (
+E         +     Decimal('16'),
+E         +     Decimal('16'),
+E         -     Decimal('8'),
+E         ?              ^
+E         +     Decimal('4'),
+E         ?              ^
+E         -     Decimal('8'),
+E         -     Decimal('2'),
+E           )
+
+tests/test_06_idempotency.py:35: AssertionError</failure></testcase><testcase classname="tests.test_06_idempotency" name="test_same_file_uploaded_twice_is_loaded_once" time="4.146"><failure message="AssertionError: assert 3 == 1&#10; +  where 3 = len([{'id': '6403ae61-4eb0-418f-866c-8cab07c6b876', 'body': {'subject': 'claims load complete', 'message': {'batch_id': 'd...': 'Root=1-6b0b2ad0-0f2dce1b30457e897a812f5f;Parent=76cd6531bde4abe5;Sampled=1', 'ApproximateReceiveCount': '1', ...}}])&#10;[+2 more lines; full report in element text]">lab = &lt;conftest.Lab object at 0x786f3b326090&gt;
+fault_batches = {'poison': Batch(batch_id='d1199e-poison-not-utf8', key='inbound/d1199e-poison-not-utf8.csv', correlation_id='corr-5a6..._date': '2026-09-22', 'place_of_service': '11', 'procedure_code': '28687', 'paid_amount': '2340.19'}], 'invalid': []})}
+
+    def test_same_file_uploaded_twice_is_loaded_once(lab, fault_batches):
+        batch = lab.upload_generated("same-file-twice", 5, 1)
+        lab.wait_complete(batch)
+        body = lab.inbound.get(batch.key)
+        lab.inbound.put(batch.key, body, {"correlation-id": batch.correlation_id})  # same bytes -&gt; same ETag
+        _replay_and_settle(lab, batch, replays=1)
+&gt;       assert len(lab.sns_for(batch)) == 1
+E       AssertionError: assert 3 == 1
+E        +  where 3 = len([{'id': '6403ae61-4eb0-418f-866c-8cab07c6b876', 'body': {'subject': 'claims load complete', 'message': {'batch_id': 'd...': 'Root=1-6b0b2ad0-0f2dce1b30457e897a812f5f;Parent=76cd6531bde4abe5;Sampled=1', 'ApproximateReceiveCount': '1', ...}}])
+E        +    where [{'id': '6403ae61-4eb0-418f-866c-8cab07c6b876', 'body': {'subject': 'claims load complete', 'message': {'batch_id': 'd...': 'Root=1-6b0b2ad0-0f2dce1b30457e897a812f5f;Parent=76cd6531bde4abe5;Sampled=1', 'ApproximateReceiveCount': '1', ...}}] = sns_for(Batch(batch_id='d1199e-same-file-twice', key='inbound/d1199e-same-file-twice.csv', correlation_id='corr-80f64a7d49b84d...'paid_amount': '2306.82'}], 'invalid': [{'claim_id': 'CLM-87999772', 'reason': 'INVALID_MEMBER_ID', 'row_number': 4}]}))
+E        +      where sns_for = &lt;conftest.Lab object at 0x786f3b326090&gt;.sns_for
+
+tests/test_06_idempotency.py:47: AssertionError</failure></testcase><testcase classname="tests.test_06_idempotency" name="test_corrected_file_with_new_content_is_reloaded" time="1.784" /><testcase classname="tests.test_07_poison_and_dlq" name="test_poison_file_lands_in_the_dlq" time="201.007"><failure message="AssertionError: poison file did not reach the DLQ within 200 s&#10;assert 'timeout' == 'dlq'&#10;  &#10;  - dlq&#10;  + timeout">lab = &lt;conftest.Lab object at 0x786f3b326090&gt;
+fault_batches = {'poison': Batch(batch_id='d1199e-poison-not-utf8', key='inbound/d1199e-poison-not-utf8.csv', correlation_id='corr-5a6..._date': '2026-09-22', 'place_of_service': '11', 'procedure_code': '28687', 'paid_amount': '2340.19'}], 'invalid': []})}
+
+    def test_poison_file_lands_in_the_dlq(lab, fault_batches):
+        batch = fault_batches["poison"]
+&gt;       assert lab.settle(batch, DLQ_WAIT) == "dlq", "poison file did not reach the DLQ within %d s" % DLQ_WAIT
+E       AssertionError: poison file did not reach the DLQ within 200 s
+E       assert 'timeout' == 'dlq'
+E         
+E         - dlq
+E         + timeout
+
+tests/test_07_poison_and_dlq.py:16: AssertionError</failure></testcase><testcase classname="tests.test_07_poison_and_dlq" name="test_poison_file_was_tried_exactly_the_agreed_number_of_times" time="0.000"><failure message="AssertionError: assert 'timeout' == 'dlq'&#10;  &#10;  - dlq&#10;  + timeout">lab = &lt;conftest.Lab object at 0x786f3b326090&gt;
+fault_batches = {'poison': Batch(batch_id='d1199e-poison-not-utf8', key='inbound/d1199e-poison-not-utf8.csv', correlation_id='corr-5a6..._date': '2026-09-22', 'place_of_service': '11', 'procedure_code': '28687', 'paid_amount': '2340.19'}], 'invalid': []})}
+
+    def test_poison_file_was_tried_exactly_the_agreed_number_of_times(lab, fault_batches):
+        batch = fault_batches["poison"]
+&gt;       assert lab.settle(batch, DLQ_WAIT) == "dlq"
+E       AssertionError: assert 'timeout' == 'dlq'
+E         
+E         - dlq
+E         + timeout
+
+tests/test_07_poison_and_dlq.py:22: AssertionError</failure></testcase><testcase classname="tests.test_07_poison_and_dlq" name="test_file_missing_required_columns_lands_in_the_dlq" time="201.007"><failure message="AssertionError: assert 'timeout' == 'dlq'&#10;  &#10;  - dlq&#10;  + timeout">lab = &lt;conftest.Lab object at 0x786f3b326090&gt;
+fault_batches = {'poison': Batch(batch_id='d1199e-poison-not-utf8', key='inbound/d1199e-poison-not-utf8.csv', correlation_id='corr-5a6..._date': '2026-09-22', 'place_of_service': '11', 'procedure_code': '28687', 'paid_amount': '2340.19'}], 'invalid': []})}
+
+    def test_file_missing_required_columns_lands_in_the_dlq(lab, fault_batches):
+        batch = fault_batches["missing_columns"]
+&gt;       assert lab.settle(batch, DLQ_WAIT) == "dlq"
+E       AssertionError: assert 'timeout' == 'dlq'
+E         
+E         - dlq
+E         + timeout
+
+tests/test_07_poison_and_dlq.py:28: AssertionError</failure></testcase><testcase classname="tests.test_07_poison_and_dlq" name="test_poison_file_leaves_no_partial_data" time="1.017" /><testcase classname="tests.test_07_poison_and_dlq" name="test_intake_queue_has_a_redrive_policy" time="0.002"><failure message="AssertionError: intake queue has no dead-letter queue&#10;assert 'RedrivePolicy' in {'CreatedTimestamp': '1795893842', 'DelaySeconds': '0', 'LastModifiedTimestamp': '1795893842', 'MaximumMessageSize': '1048576', ...}">lab = &lt;conftest.Lab object at 0x786f3b326090&gt;
+
+    def test_intake_queue_has_a_redrive_policy(lab):
+        attrs = lab.intake.attributes()
+&gt;       assert "RedrivePolicy" in attrs, "intake queue has no dead-letter queue"
+E       AssertionError: intake queue has no dead-letter queue
+E       assert 'RedrivePolicy' in {'CreatedTimestamp': '1795893842', 'DelaySeconds': '0', 'LastModifiedTimestamp': '1795893842', 'MaximumMessageSize': '1048576', ...}
+
+tests/test_07_poison_and_dlq.py:44: AssertionError</failure></testcase><testcase classname="tests.test_08_retry_and_timeout" name="test_transient_failure_is_retried_and_the_file_loads" time="0.008"><failure message="assert False&#10; +  where False = any(&lt;generator object test_transient_failure_is_retried_and_the_file_loads.&lt;locals&gt;.&lt;genexpr&gt; at 0x786f3b3bf4c0&gt;)">lab = &lt;conftest.Lab object at 0x786f3b326090&gt;
+fault_batches = {'poison': Batch(batch_id='d1199e-poison-not-utf8', key='inbound/d1199e-poison-not-utf8.csv', correlation_id='corr-5a6..._date': '2026-09-22', 'place_of_service': '11', 'procedure_code': '28687', 'paid_amount': '2340.19'}], 'invalid': []})}
+
+    def test_transient_failure_is_retried_and_the_file_loads(lab, fault_batches):
+        batch = fault_batches["transient"]
+        outcome = lab.settle(batch, 150)
+        assert outcome == "complete", "a file that fails once must not end up in the DLQ"
+        lines = json_lines(lab.log_lines(batch.correlation_id, ["/aws/lambda/claims-lab-validator"]))
+&gt;       assert any(l["message"].startswith("file failed") and l["attempt"] == 1 for l in lines)
+E       assert False
+E        +  where False = any(&lt;generator object test_transient_failure_is_retried_and_the_file_loads.&lt;locals&gt;.&lt;genexpr&gt; at 0x786f3b3bf4c0&gt;)
+
+tests/test_08_retry_and_timeout.py:15: AssertionError</failure></testcase><testcase classname="tests.test_08_retry_and_timeout" name="test_timed_out_attempt_is_retried_and_the_file_loads" time="1.008" /><testcase classname="tests.test_08_retry_and_timeout" name="test_visibility_timeout_is_at_least_six_times_the_function_timeout" time="0.004"><failure message="AssertionError: visibility 30 s &lt; 6 x function timeout 25 s&#10;assert 30 &gt;= (6 * 25)">lab = &lt;conftest.Lab object at 0x786f3b326090&gt;
+
+    def test_visibility_timeout_is_at_least_six_times_the_function_timeout(lab):
+        visibility = int(lab.intake.attributes()["VisibilityTimeout"])
+        timeout = lab.session.client("lambda").get_function_configuration(FunctionName="claims-lab-validator")["Timeout"]
+&gt;       assert visibility &gt;= 6 * timeout, "visibility %d s &lt; 6 x function timeout %d s" % (visibility, timeout)
+E       AssertionError: visibility 30 s &lt; 6 x function timeout 25 s
+E       assert 30 &gt;= (6 * 25)
+
+tests/test_08_retry_and_timeout.py:31: AssertionError</failure></testcase><testcase classname="tests.test_08_retry_and_timeout" name="test_max_receive_count_matches_the_agreed_retry_policy" time="0.002"><failure message="AssertionError: no redrive policy&#10;assert None">lab = &lt;conftest.Lab object at 0x786f3b326090&gt;
+
+    def test_max_receive_count_matches_the_agreed_retry_policy(lab):
+        redrive = lab.intake.attributes().get("RedrivePolicy")
+&gt;       assert redrive, "no redrive policy"
+E       AssertionError: no redrive policy
+E       assert None
+
+tests/test_08_retry_and_timeout.py:36: AssertionError</failure></testcase><testcase classname="tests.test_08_retry_and_timeout" name="test_dlq_keeps_messages_longer_than_the_source_queue" time="0.003" /><testcase classname="tests.test_09_throttling" name="test_unprocessed_items_are_sent_again" time="0.035"><failure message="AssertionError: 1 responses remaining in queue.">writer = (&lt;module 'claims_app.writer' from '/home/runner/work/cloud-integration-testing-aws/cloud-integration-testing-aws/app/c...common' from '/home/runner/work/cloud-integration-testing-aws/cloud-integration-testing-aws/app/claims_app/common.py'&gt;)
+ddb = (&lt;botocore.client.DynamoDB object at 0x786f3a9d37d0&gt;, &lt;botocore.stub.Stubber object at 0x786f3aca2e50&gt;)
+
+    def test_unprocessed_items_are_sent_again(writer, ddb):
+        w, _ = writer
+        c, stub = ddb
+        batch = items(5)
+        stub.add_response("batch_write_item", {"UnprocessedItems": put(batch[3:])}, {"RequestItems": put(batch)})
+        stub.add_response("batch_write_item", {"UnprocessedItems": {}}, {"RequestItems": put(batch[3:])})
+        w.write_items(c, TABLE, batch, sleep=lambda s: None)
+&gt;       stub.assert_no_pending_responses()  # both calls were made: nothing was dropped
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_09_throttling.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;botocore.stub.Stubber object at 0x786f3aca2e50&gt;
+
+    def assert_no_pending_responses(self):
+        """
+        Asserts that all expected calls were made.
+        """
+        remaining = len(self._queue)
+        if remaining != 0:
+&gt;           raise AssertionError(f"{remaining} responses remaining in queue.")
+E           AssertionError: 1 responses remaining in queue.
+
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/botocore/stub.py:359: AssertionError</failure></testcase><testcase classname="tests.test_09_throttling" name="test_throttling_error_is_retried" time="0.003"><failure message="botocore.errorfactory.ProvisionedThroughputExceededException: An error occurred (ProvisionedThroughputExceededException) when calling the BatchWriteItem operation:">writer = (&lt;module 'claims_app.writer' from '/home/runner/work/cloud-integration-testing-aws/cloud-integration-testing-aws/app/c...common' from '/home/runner/work/cloud-integration-testing-aws/cloud-integration-testing-aws/app/claims_app/common.py'&gt;)
+ddb = (&lt;botocore.client.DynamoDB object at 0x786f3b1f7fd0&gt;, &lt;botocore.stub.Stubber object at 0x786f3b0730d0&gt;)
+
+    def test_throttling_error_is_retried(writer, ddb):
+        w, _ = writer
+        c, stub = ddb
+        batch = items(2)
+        stub.add_client_error("batch_write_item", "ProvisionedThroughputExceededException", http_status_code=400)
+        stub.add_response("batch_write_item", {"UnprocessedItems": {}}, {"RequestItems": put(batch)})
+&gt;       w.write_items(c, TABLE, batch, sleep=lambda s: None)
+
+tests/test_09_throttling.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+app/claims_app/writer.py:38: in write_items
+    response = ddb.batch_write_item(RequestItems=request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/botocore/client.py:606: in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/botocore/context.py:123: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;botocore.client.DynamoDB object at 0x786f3b1f7fd0&gt;
+operation_name = 'BatchWriteItem'
+api_params = {'RequestItems': {'claims-lab-claims': [{'PutRequest': {'Item': {'claim_id': {...}}}}, {'PutRequest': {'Item': {'claim_id': {...}}}}]}}
+
+    @with_current_context()
+    def _make_api_call(self, operation_name, api_params):
+        operation_model = self._service_model.operation_model(operation_name)
+        service_name = self._service_model.service_name
+        history_recorder.record(
+            'API_CALL',
+            {
+                'service': service_name,
+                'operation': operation_name,
+                'params': api_params,
+            },
+        )
+        if operation_model.deprecated:
+            logger.debug(
+                'Warning: %s.%s() is deprecated', service_name, operation_name
+            )
+        # If the operation has the `auth` property and the client has a
+        # configured auth scheme preference, use both to compute the
+        # auth type. Otherwise, fallback to auth/auth_type resolution.
+        if operation_model.auth and self.meta.config.auth_scheme_preference:
+            preferred_schemes = self.meta.config.auth_scheme_preference.split(
+                ','
+            )
+            auth_type = resolve_auth_scheme_preference(
+                preferred_schemes, operation_model.auth
+            )
+        else:
+            auth_type = operation_model.resolved_auth_type
+        request_context = {
+            'client_region': self.meta.region_name,
+            'client_config': self.meta.config,
+            'has_streaming_input': operation_model.has_streaming_input,
+            'auth_type': auth_type,
+            'unsigned_payload': operation_model.unsigned_payload,
+            'auth_options': self._service_model.metadata.get('auth'),
+        }
+    
+        api_params = self._emit_api_params(
+            api_params=api_params,
+            operation_model=operation_model,
+            context=request_context,
+        )
+        (
+            endpoint_url,
+            additional_headers,
+            properties,
+        ) = self._resolve_endpoint_ruleset(
+            operation_model, api_params, request_context
+        )
+        if properties:
+            # Pass arbitrary endpoint info with the Request
+            # for use during construction.
+            request_context['endpoint_properties'] = properties
+        request_dict = self._convert_to_request_dict(
+            api_params=api_params,
+            operation_model=operation_model,
+            endpoint_url=endpoint_url,
+            context=request_context,
+            headers=additional_headers,
+        )
+        resolve_checksum_context(request_dict, operation_model, api_params)
+    
+        service_id = self._service_model.service_id.hyphenize()
+        handler, event_response = self.meta.events.emit_until_response(
+            f'before-call.{service_id}.{operation_name}',
+            model=operation_model,
+            params=request_dict,
+            request_signer=self._request_signer,
+            context=request_context,
+        )
+    
+        if event_response is not None:
+            http, parsed_response = event_response
+        else:
+            maybe_compress_request(
+                self.meta.config, request_dict, operation_model
+            )
+            apply_request_checksum(request_dict)
+            http, parsed_response = self._make_request(
+                operation_model, request_dict, request_context
+            )
+    
+        self.meta.events.emit(
+            f'after-call.{service_id}.{operation_name}',
+            http_response=http,
+            parsed=parsed_response,
+            model=operation_model,
+            context=request_context,
+        )
+    
+        if http.status_code &gt;= 300:
+            error_info = parsed_response.get("Error", {})
+            error_code = request_context.get(
+                'error_code_override'
+            ) or error_info.get("Code")
+            error_class = self.exceptions.from_code(error_code)
+&gt;           raise error_class(parsed_response, operation_name)
+E           botocore.errorfactory.ProvisionedThroughputExceededException: An error occurred (ProvisionedThroughputExceededException) when calling the BatchWriteItem operation:
+
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/botocore/client.py:1094: ProvisionedThroughputExceededException</failure></testcase><testcase classname="tests.test_09_throttling" name="test_writer_fails_loudly_when_throttling_never_stops" time="0.002"><failure message="Failed: DID NOT RAISE ThrottledError">writer = (&lt;module 'claims_app.writer' from '/home/runner/work/cloud-integration-testing-aws/cloud-integration-testing-aws/app/c...common' from '/home/runner/work/cloud-integration-testing-aws/cloud-integration-testing-aws/app/claims_app/common.py'&gt;)
+ddb = (&lt;botocore.client.DynamoDB object at 0x786f391bb1d0&gt;, &lt;botocore.stub.Stubber object at 0x786f3ae7a610&gt;)
+
+    def test_writer_fails_loudly_when_throttling_never_stops(writer, ddb):
+        w, _ = writer
+        c, stub = ddb
+        batch = items(1)
+        for _ in range(10):
+            stub.add_response("batch_write_item", {"UnprocessedItems": put(batch)})
+&gt;       with pytest.raises(w.ThrottledError):
+E       Failed: DID NOT RAISE ThrottledError
+
+tests/test_09_throttling.py:60: Failed</failure></testcase><testcase classname="tests.test_09_throttling" name="test_backoff_grows_between_retries" time="0.002"><failure message="assert (0 == 3)&#10; +  where 0 = len([])">writer = (&lt;module 'claims_app.writer' from '/home/runner/work/cloud-integration-testing-aws/cloud-integration-testing-aws/app/c...common' from '/home/runner/work/cloud-integration-testing-aws/cloud-integration-testing-aws/app/claims_app/common.py'&gt;)
+ddb = (&lt;botocore.client.DynamoDB object at 0x786f3b1a7210&gt;, &lt;botocore.stub.Stubber object at 0x786f3b162e90&gt;)
+
+    def test_backoff_grows_between_retries(writer, ddb):
+        w, _ = writer
+        c, stub = ddb
+        batch = items(1)
+        for _ in range(3):
+            stub.add_response("batch_write_item", {"UnprocessedItems": put(batch)})
+        stub.add_response("batch_write_item", {"UnprocessedItems": {}})
+        sleeps = []
+        w.write_items(c, TABLE, batch, sleep=sleeps.append)
+&gt;       assert len(sleeps) == 3 and sleeps == sorted(sleeps) and sleeps[0] &lt; sleeps[-1]
+E       assert (0 == 3)
+E        +  where 0 = len([])
+
+tests/test_09_throttling.py:73: AssertionError</failure></testcase><testcase classname="tests.test_09_throttling" name="test_sdk_retries_are_switched_on" time="0.000"><failure message="AssertionError: assert 1 &gt;= 3&#10; +  where 1 = &lt;built-in method get of dict object at 0x786f3b1a2440&gt;('total_max_attempts', 0)&#10; +    where &lt;built-in method get of dict object at 0x786f3b1a2440&gt; = {'total_max_attempts': 1, 'mode': 'standard'}.get">writer = (&lt;module 'claims_app.writer' from '/home/runner/work/cloud-integration-testing-aws/cloud-integration-testing-aws/app/c...common' from '/home/runner/work/cloud-integration-testing-aws/cloud-integration-testing-aws/app/claims_app/common.py'&gt;)
+
+    def test_sdk_retries_are_switched_on(writer):
+        _, common = writer
+        retries = common.boto_config().retries
+        assert retries.get("mode") in ("standard", "adaptive")
+&gt;       assert retries.get("total_max_attempts", 0) &gt;= 3
+E       AssertionError: assert 1 &gt;= 3
+E        +  where 1 = &lt;built-in method get of dict object at 0x786f3b1a2440&gt;('total_max_attempts', 0)
+E        +    where &lt;built-in method get of dict object at 0x786f3b1a2440&gt; = {'total_max_attempts': 1, 'mode': 'standard'}.get
+
+tests/test_09_throttling.py:80: AssertionError</failure></testcase><testcase classname="tests.test_09_throttling" name="test_more_than_25_items_are_split_into_batches" time="0.002" /><testcase classname="tests.test_10_secrets" name="test_secret_value_is_generated_not_written_in_the_template" time="0.000"><failure message="AssertionError: the template contains a literal secret value&#10;assert 'SecretString' not in {'Name': 'claims-lab/api-key', 'Description': 'API key the claims API expects in the x-api-key header. Generated, never in code.', 'SecretString': '{&quot;client&quot;: &quot;claims-lab&quot;, &quot;api_key&quot;: &quot;k11-lab-hardcoded-api-key-0000000001&quot;}'}">template = {'AWSTemplateFormatVersion': '2010-09-09', 'Description': 'K11 Tech Lab - claims intake on AWS managed services (synth...ame': 'batch_id', 'AttributeType': 'S'}], 'KeySchema': [{'AttributeName': 'batch_id', 'KeyType': 'HASH'}]}}, ...}, ...}
+
+    def test_secret_value_is_generated_not_written_in_the_template(template):
+        props = template["Resources"]["ApiKeySecret"]["Properties"]
+&gt;       assert "SecretString" not in props, "the template contains a literal secret value"
+E       AssertionError: the template contains a literal secret value
+E       assert 'SecretString' not in {'Name': 'claims-lab/api-key', 'Description': 'API key the claims API expects in the x-api-key header. Generated, never in code.', 'SecretString': '{"client": "claims-lab", "api_key": "k11-lab-hardcoded-api-key-0000000001"}'}
+
+tests/test_10_secrets.py:24: AssertionError</failure></testcase><testcase classname="tests.test_10_secrets" name="test_no_function_environment_contains_the_secret_value" time="0.004"><failure message="AssertionError: claims-lab-api has the API key in env var(s) ['API_KEY']&#10;assert not ['API_KEY']">lab = &lt;conftest.Lab object at 0x786f3b326090&gt;
+
+    def test_no_function_environment_contains_the_secret_value(lab):
+        for name in FUNCTIONS:
+            leaked = [k for k, v in _env(lab, name).items() if lab.api_key in v]
+&gt;           assert not leaked, "%s has the API key in env var(s) %s" % (name, leaked)
+E           AssertionError: claims-lab-api has the API key in env var(s) ['API_KEY']
+E           assert not ['API_KEY']
+
+tests/test_10_secrets.py:31: AssertionError</failure></testcase><testcase classname="tests.test_10_secrets" name="test_no_environment_variable_looks_like_a_secret" time="0.004"><failure message="AssertionError: claims-lab-api: env vars that look like secrets: ['API_KEY'] (store an id/ARN, not the value)&#10;assert not ['API_KEY']">lab = &lt;conftest.Lab object at 0x786f3b326090&gt;
+
+    def test_no_environment_variable_looks_like_a_secret(lab):
+        for name in FUNCTIONS:
+            suspicious = [k for k in _env(lab, name) if SECRET_NAME_HINTS.search(k) and not k.endswith(SAFE_SUFFIXES)]
+&gt;           assert not suspicious, "%s: env vars that look like secrets: %s (store an id/ARN, not the value)" % (name, suspicious)
+E           AssertionError: claims-lab-api: env vars that look like secrets: ['API_KEY'] (store an id/ARN, not the value)
+E           assert not ['API_KEY']
+
+tests/test_10_secrets.py:37: AssertionError</failure></testcase><testcase classname="tests.test_10_secrets" name="test_source_code_and_template_have_no_secret_literals" time="0.001" /><testcase classname="tests.test_10_secrets" name="test_the_secret_value_never_appears_in_logs" time="0.031" /><testcase classname="tests.test_10_secrets" name="test_api_function_reads_the_secret_by_id" time="0.002" /><testcase classname="tests.test_11_phi_in_logs" name="test_no_member_name_or_date_of_birth_in_any_log" time="30.010"><failure message="cloudtest.wait.WaitTimeout: Timed out after 30 s waiting for logs for the e2e batch (last value: [])">lab = &lt;conftest.Lab object at 0x786f3b326090&gt;
+loaded = Batch(batch_id='d1199e-e2e', key='inbound/d1199e-e2e.csv', correlation_id='corr-1edce316b85943daa1673737e3ea3a8d', eta..._ID', 'row_number': 3}, {'claim_id': 'CLM-88674789', 'reason': 'PAID_AMOUNT_MORE_THAN_2_DECIMALS', 'row_number': 27}]})
+
+    def test_no_member_name_or_date_of_birth_in_any_log(lab, loaded):
+&gt;       wait_until(lambda: lab.log_lines(loaded.correlation_id), timeout=30, what="logs for the e2e batch")
+
+tests/test_11_phi_in_logs.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+probe = &lt;function test_no_member_name_or_date_of_birth_in_any_log.&lt;locals&gt;.&lt;lambda&gt; at 0x786f3b1125c0&gt;
+timeout = 30, interval = 5.0, max_interval = 5.0
+what = 'logs for the e2e batch'
+
+    def wait_until(probe, timeout=60.0, interval=0.5, max_interval=5.0, what="condition"):
+        deadline = time.monotonic() + timeout
+        last, error = None, None
+        while True:
+            try:
+                last = probe()
+                error = None
+                if last:
+                    return last
+            except Exception as e:  # e.g. a resource that does not exist yet
+                error = e
+            if time.monotonic() &gt;= deadline:
+                detail = "last error: %r" % error if error else "last value: %r" % (last,)
+&gt;               raise WaitTimeout("Timed out after %.0f s waiting for %s (%s)" % (timeout, what, detail))
+E               cloudtest.wait.WaitTimeout: Timed out after 30 s waiting for logs for the e2e batch (last value: [])
+
+cloudtest/wait.py:29: WaitTimeout</failure></testcase><testcase classname="tests.test_11_phi_in_logs" name="test_rejected_rows_are_logged_without_phi" time="0.005"><failure message="AssertionError: assert 0 == 6&#10; +  where 0 = len([])&#10; +  and   6 = len([{'claim_id': 'CLM-69247843', 'reason': 'INVALID_MEMBER_ID', 'row_number': 2}, {'claim_id': 'CLM-58958386', 'reason': ...ER_ID', 'row_number': 3}, {'claim_id': 'CLM-88674789', 'reason': 'PAID_AMOUNT_MORE_THAN_2_DECIMALS', 'row_number': 27}])">lab = &lt;conftest.Lab object at 0x786f3b326090&gt;
+loaded = Batch(batch_id='d1199e-e2e', key='inbound/d1199e-e2e.csv', correlation_id='corr-1edce316b85943daa1673737e3ea3a8d', eta..._ID', 'row_number': 3}, {'claim_id': 'CLM-88674789', 'reason': 'PAID_AMOUNT_MORE_THAN_2_DECIMALS', 'row_number': 27}]})
+
+    def test_rejected_rows_are_logged_without_phi(lab, loaded):
+        lines = [e.message for e in lab.log_lines("claim rejected", ["/aws/lambda/claims-lab-validator"])
+                 if loaded.correlation_id in e.message]
+&gt;       assert len(lines) == len(loaded.expected["invalid"])
+E       AssertionError: assert 0 == 6
+E        +  where 0 = len([])
+E        +  and   6 = len([{'claim_id': 'CLM-69247843', 'reason': 'INVALID_MEMBER_ID', 'row_number': 2}, {'claim_id': 'CLM-58958386', 'reason': ...ER_ID', 'row_number': 3}, {'claim_id': 'CLM-88674789', 'reason': 'PAID_AMOUNT_MORE_THAN_2_DECIMALS', 'row_number': 27}])
+
+tests/test_11_phi_in_logs.py:32: AssertionError</failure></testcase><testcase classname="tests.test_11_phi_in_logs" name="test_no_ssn_like_pattern_in_logs" time="0.009" /><testcase classname="tests.test_11_phi_in_logs" name="test_load_complete_message_has_no_phi" time="1.002" /><testcase classname="tests.test_12_iam_least_privilege" name="test_no_wildcard_actions[ApiRole]" time="0.000" /><testcase classname="tests.test_12_iam_least_privilege" name="test_no_wildcard_actions[SummaryRole]" time="0.000" /><testcase classname="tests.test_12_iam_least_privilege" name="test_no_wildcard_actions[ValidatorRole]" time="0.000"><failure message="AssertionError: ValidatorRole allows wildcard actions ['dynamodb:*', 's3:*']&#10;assert not ['dynamodb:*', 's3:*']">template = {'AWSTemplateFormatVersion': '2010-09-09', 'Description': 'K11 Tech Lab - claims intake on AWS managed services (synth...ame': 'batch_id', 'AttributeType': 'S'}], 'KeySchema': [{'AttributeName': 'batch_id', 'KeyType': 'HASH'}]}}, ...}, ...}
+role = 'ValidatorRole'
+
+    @pytest.mark.offline
+    @pytest.mark.parametrize("role", sorted(ALLOWED))
+    def test_no_wildcard_actions(template, role):
+        props = template["Resources"][role]["Properties"]
+        bad = [a for s in _statements(props) for a in _listify(s["Action"]) if "*" in a]
+&gt;       assert not bad, "%s allows wildcard actions %s" % (role, bad)
+E       AssertionError: ValidatorRole allows wildcard actions ['dynamodb:*', 's3:*']
+E       assert not ['dynamodb:*', 's3:*']
+
+tests/test_12_iam_least_privilege.py:41: AssertionError</failure></testcase><testcase classname="tests.test_12_iam_least_privilege" name="test_no_wildcard_resources[ApiRole]" time="0.000" /><testcase classname="tests.test_12_iam_least_privilege" name="test_no_wildcard_resources[SummaryRole]" time="0.000" /><testcase classname="tests.test_12_iam_least_privilege" name="test_no_wildcard_resources[ValidatorRole]" time="0.000"><failure message="AssertionError: ValidatorRole has Resource &quot;*&quot; in statement(s) ['QuickFixForAccessDenied']&#10;assert not ['QuickFixForAccessDenied']">template = {'AWSTemplateFormatVersion': '2010-09-09', 'Description': 'K11 Tech Lab - claims intake on AWS managed services (synth...ame': 'batch_id', 'AttributeType': 'S'}], 'KeySchema': [{'AttributeName': 'batch_id', 'KeyType': 'HASH'}]}}, ...}, ...}
+role = 'ValidatorRole'
+
+    @pytest.mark.offline
+    @pytest.mark.parametrize("role", sorted(ALLOWED))
+    def test_no_wildcard_resources(template, role):
+        props = template["Resources"][role]["Properties"]
+        bad = [s.get("Sid") for s in _statements(props) if "*" in _listify(s.get("Resource"))]
+&gt;       assert not bad, "%s has Resource \"*\" in statement(s) %s" % (role, bad)
+E       AssertionError: ValidatorRole has Resource "*" in statement(s) ['QuickFixForAccessDenied']
+E       assert not ['QuickFixForAccessDenied']
+
+tests/test_12_iam_least_privilege.py:49: AssertionError</failure></testcase><testcase classname="tests.test_12_iam_least_privilege" name="test_only_the_actions_the_function_needs[ApiRole]" time="0.000" /><testcase classname="tests.test_12_iam_least_privilege" name="test_only_the_actions_the_function_needs[SummaryRole]" time="0.000" /><testcase classname="tests.test_12_iam_least_privilege" name="test_only_the_actions_the_function_needs[ValidatorRole]" time="0.000"><failure message="AssertionError: ValidatorRole: unexpected actions ['dynamodb:*', 's3:*']&#10;assert {'dynamodb:*'...gStream', ...} &lt;= {'dynamodb:Ba...gEvents', ...}&#10;  &#10;  Extra items in the left set:&#10;  's3:*'&#10;  'dynamodb:*'">template = {'AWSTemplateFormatVersion': '2010-09-09', 'Description': 'K11 Tech Lab - claims intake on AWS managed services (synth...ame': 'batch_id', 'AttributeType': 'S'}], 'KeySchema': [{'AttributeName': 'batch_id', 'KeyType': 'HASH'}]}}, ...}, ...}
+role = 'ValidatorRole'
+
+    @pytest.mark.offline
+    @pytest.mark.parametrize("role", sorted(ALLOWED))
+    def test_only_the_actions_the_function_needs(template, role):
+        props = template["Resources"][role]["Properties"]
+        actions = {a for s in _statements(props) for a in _listify(s["Action"])}
+&gt;       assert actions &lt;= ALLOWED[role], "%s: unexpected actions %s" % (role, sorted(actions - ALLOWED[role]))
+E       AssertionError: ValidatorRole: unexpected actions ['dynamodb:*', 's3:*']
+E       assert {'dynamodb:*'...gStream', ...} &lt;= {'dynamodb:Ba...gEvents', ...}
+E         
+E         Extra items in the left set:
+E         's3:*'
+E         'dynamodb:*'
+
+tests/test_12_iam_least_privilege.py:57: AssertionError</failure></testcase><testcase classname="tests.test_12_iam_least_privilege" name="test_no_managed_policies_and_only_lambda_can_assume[ApiRole]" time="0.000" /><testcase classname="tests.test_12_iam_least_privilege" name="test_no_managed_policies_and_only_lambda_can_assume[SummaryRole]" time="0.000" /><testcase classname="tests.test_12_iam_least_privilege" name="test_no_managed_policies_and_only_lambda_can_assume[ValidatorRole]" time="0.000" /><testcase classname="tests.test_12_iam_least_privilege" name="test_no_notaction_or_notresource" time="0.000" /><testcase classname="tests.test_12_iam_least_privilege" name="test_intake_queue_accepts_messages_only_from_the_inbound_bucket" time="0.000" /><testcase classname="tests.test_12_iam_least_privilege" name="test_buckets_block_public_access_and_encrypt" time="0.000" /><testcase classname="tests.test_12_iam_least_privilege" name="test_deployed_policy_has_no_wildcards_either[ApiRole]" time="0.016" /><testcase classname="tests.test_12_iam_least_privilege" name="test_deployed_policy_has_no_wildcards_either[SummaryRole]" time="0.006" /><testcase classname="tests.test_12_iam_least_privilege" name="test_deployed_policy_has_no_wildcards_either[ValidatorRole]" time="0.004"><failure message="AssertionError: assert not ['dynamodb:*', 's3:*']">lab = &lt;conftest.Lab object at 0x786f3b326090&gt;, role = 'ValidatorRole'
+
+    @pytest.mark.parametrize("role", sorted(ALLOWED))
+    def test_deployed_policy_has_no_wildcards_either(lab, role):
+        """Same check on what IAM actually stored for the deployed role (catches drift from the template)."""
+        iam = lab.session.client("iam")
+        name = ROLE_NAMES[role]
+        docs = []
+        for pname in iam.list_role_policies(RoleName=name)["PolicyNames"]:
+            doc = iam.get_role_policy(RoleName=name, PolicyName=pname)["PolicyDocument"]
+            docs.append(json.loads(urllib.parse.unquote(doc)) if isinstance(doc, str) else doc)
+        assert docs, "no inline policy on %s" % name
+        statements = [s for d in docs for s in _listify(d["Statement"])]
+&gt;       assert not [a for s in statements for a in _listify(s["Action"]) if "*" in a]
+E       AssertionError: assert not ['dynamodb:*', 's3:*']
+
+tests/test_12_iam_least_privilege.py:102: AssertionError</failure></testcase><testcase classname="tests.test_13_nightly_summary" name="test_schedule_runs_nightly_and_targets_the_summary_function" time="0.057" /><testcase classname="tests.test_13_nightly_summary" name="test_summary_reconciles_with_the_table_and_the_batch_records" time="3.614"><failure message="AssertionError: summary and batch records disagree on claims loaded&#10;assert 43 == 84&#10; +  where 84 = sum(&lt;generator object test_summary_reconciles_with_the_table_and_the_batch_records.&lt;locals&gt;.&lt;genexpr&gt; at 0x786f39306960&gt;)">lab = &lt;conftest.Lab object at 0x786f3b326090&gt;
+loaded = Batch(batch_id='d1199e-e2e', key='inbound/d1199e-e2e.csv', correlation_id='corr-1edce316b85943daa1673737e3ea3a8d', eta..._ID', 'row_number': 3}, {'claim_id': 'CLM-88674789', 'reason': 'PAID_AMOUNT_MORE_THAN_2_DECIMALS', 'row_number': 27}]})
+fault_batches = {'poison': Batch(batch_id='d1199e-poison-not-utf8', key='inbound/d1199e-poison-not-utf8.csv', correlation_id='corr-5a6..._date': '2026-09-22', 'place_of_service': '11', 'procedure_code': '28687', 'paid_amount': '2340.19'}], 'invalid': []})}
+
+    def test_summary_reconciles_with_the_table_and_the_batch_records(lab, loaded, fault_batches):
+        # Every file must settle first (eventual consistency): loaded, or parked in the DLQ.
+        for b in list(lab.uploaded):
+            lab.settle(b)
+        today = dt.datetime.now(dt.timezone.utc).date()
+        result = _invoke_summary(lab, today)
+        assert result["load_date"] == today.isoformat()
+    
+        stored = json.loads(lab.reports.get(result["key"]))
+        assert stored == {k: v for k, v in result.items() if k != "key"}
+    
+        items = lab.claims.query_index("load_date-index", "load_date", today.isoformat())
+        assert stored["claims_loaded"] == len(items)
+        assert Decimal(stored["total_paid"]) == sum(i["paid_amount"] for i in items)
+    
+        batches = _scan_batches(lab, today)
+&gt;       assert stored["claims_loaded"] == sum(int(b["loaded"]) for b in batches), \
+            "summary and batch records disagree on claims loaded"
+E       AssertionError: summary and batch records disagree on claims loaded
+E       assert 43 == 84
+E        +  where 84 = sum(&lt;generator object test_summary_reconciles_with_the_table_and_the_batch_records.&lt;locals&gt;.&lt;genexpr&gt; at 0x786f39306960&gt;)
+
+tests/test_13_nightly_summary.py:54: AssertionError</failure></testcase></testsuite></testsuites>

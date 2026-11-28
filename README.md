@@ -34,6 +34,7 @@
 | [`perf/`](perf/) | k6 functional smoke script for the API |
 | [`scripts/`](scripts/) | Run clean + defects modes and the per-defect matrix, k6 smoke, draw the images |
 | [`results/sample/`](results/sample/) | Real outputs: clean vs defects summary, defect matrix, k6 smoke log, and per run an HTML report and the evidence |
+| [`results/ci/latest/`](results/ci/latest/README.md) | Reports from the latest GitHub Actions run on `main`: HTML, Allure, JUnit and evidence |
 | [`.github/workflows/`](.github/workflows/) | CI: offline tests, clean mode on a LocalStack service container, and a job where defects mode must fail |
 | [`docs/Cloud_Integration_Testing_AWS_Guide.pdf`](docs/Cloud_Integration_Testing_AWS_Guide.pdf) | The whole path as a designed PDF guide |
 
@@ -142,6 +143,7 @@ Real runs on Windows 11, Docker 28.1, Python 3.11, boto3 1.44.13, LocalStack 4.1
 | each defect alone | 10 runs | | 1 to 10 failed per defect | see the [matrix](results/sample/defect_matrix.md) |
 
 - **Evidence for every run** is in [`results/sample/runs/`](results/sample/runs/): full pytest output, JUnit XML, every CloudWatch log line the functions wrote, the SNS, rejects and DLQ messages, the batches table, queue and function settings, the deployed template and the LocalStack container log ([what each file is](results/sample/README.md)).
+- **GitHub Actions** reproduces the same numbers on a GitHub-hosted runner (clean 88/88; all defects 56 passed, 32 failed). The reports of the latest `main` run (HTML, Allure, JUnit and evidence) are committed in [`results/ci/latest/`](results/ci/latest/README.md); refresh them with `python scripts/fetch_ci_reports.py`.
 - k6 2.4.0 functional smoke against the local API: [`results/sample/k6_smoke.txt`](results/sample/k6_smoke.txt). Functional checks only; LocalStack timings are not AWS performance numbers.
 - Wall times are laptop timings, dominated by deliberate waits (the 30-second SQS visibility timeout between retries).
 - **Not run:** anything on a real AWS account ([tutorial 11](docs/tutorials/11-non-functional-on-real-aws.md) is an outline): performance, autoscaling, real throttling, IAM enforcement, X-Ray, CloudWatch alarms. IAM is covered by static policy checks only, because the free LocalStack image does not enforce IAM. Nothing was run on Azure or Google Cloud ([tutorial 13](docs/tutorials/13-azure-gcp-mapping.md) is a mapping; the adapters there are sketches).

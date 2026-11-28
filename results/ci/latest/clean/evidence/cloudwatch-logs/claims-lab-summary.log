@@ -1,0 +1,4 @@
+19:25:57  START RequestId: 80f68612-4b1e-4f1c-be38-df98b20d3d42 Version: $LATEST
+19:25:57  {"ts": "2026-11-28T19:25:57.948+00:00", "level": "INFO", "function": "summary", "message": "summary written", "correlation_id": "test-schedule-event", "load_date": "2026-11-28", "key": "summaries/2026-11-28.json", "claims_loaded": 43, "batches": 6}
+19:25:57  END RequestId: 80f68612-4b1e-4f1c-be38-df98b20d3d42
+19:25:57  REPORT RequestId: 80f68612-4b1e-4f1c-be38-df98b20d3d42	Duration: 96.03 ms	Billed Duration: 97 ms	Memory Size: 256 MB	Max Memory Used: 256 MB

@@ -1,0 +1,4 @@
+19:33:27  START RequestId: 8016b661-1f7e-434e-8535-0af0960afbd4 Version: $LATEST
+19:33:27  {"ts": "2026-11-28T19:33:27.621+00:00", "level": "INFO", "function": "summary", "message": "summary written", "load_date": "2026-11-28", "key": "summaries/2026-11-28.json", "claims_loaded": 43, "batches": 6}
+19:33:27  END RequestId: 8016b661-1f7e-434e-8535-0af0960afbd4
+19:33:27  REPORT RequestId: 8016b661-1f7e-434e-8535-0af0960afbd4	Duration: 96.25 ms	Billed Duration: 97 ms	Memory Size: 256 MB	Max Memory Used: 256 MB

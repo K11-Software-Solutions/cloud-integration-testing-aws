@@ -1,0 +1,56 @@
+[
+  {
+    "loaded": "8",
+    "batch_id": "d1199e-correction",
+    "rejected": "0",
+    "correlation_id": "corr-d66ce43164fa41a5880760f566ccf773",
+    "etag": "6091d452715e35f0efd5434eb831e69a",
+    "received": "8",
+    "status": "COMPLETE"
+  },
+  {
+    "loaded": "24",
+    "batch_id": "d1199e-duplicate-event",
+    "rejected": "6",
+    "correlation_id": "corr-564911ec74344f008852101fd7bf894c",
+    "etag": "56157a2f8be7d6d2fcb30145a3bfb10f",
+    "received": "24",
+    "status": "COMPLETE"
+  },
+  {
+    "loaded": "26",
+    "batch_id": "d1199e-e2e",
+    "rejected": "6",
+    "correlation_id": "corr-1edce316b85943daa1673737e3ea3a8d",
+    "etag": "54a4478cb7e6a9fee6cde8bd57cbff6c",
+    "received": "26",
+    "status": "COMPLETE"
+  },
+  {
+    "loaded": "18",
+    "batch_id": "d1199e-same-file-twice",
+    "rejected": "3",
+    "correlation_id": "corr-80f64a7d49b84ddb866237efbcf64e7d",
+    "etag": "7ff8ea6faaece8b3a993506ffe32ac8d",
+    "received": "18",
+    "status": "COMPLETE"
+  },
+  {
+    "loaded": "4",
+    "batch_id": "d1199e-timeout-first-attempt",
+    "rejected": "0",
+    "correlation_id": "corr-9eeed235a710465e879addb0726da2f5",
+    "etag": "7b61467bf4e78ff517df160dbf3672f2",
+    "received": "4",
+    "status": "COMPLETE"
+  },
+  {
+    "loaded": "4",
+    "batch_id": "d1199e-transient-failure",
+    "rejected": "0",
+    "correlation_id": "corr-4d86a6634d3c4f9e96b3637cd9ff85b5",
+    "etag": "20d9a5cf7754c66326e9be4cadea64f1",
+    "received": "4",
+    "status": "COMPLETE"
+  }
+]
