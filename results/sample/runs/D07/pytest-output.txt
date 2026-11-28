@@ -1,9 +1,9 @@
-$ python -m pytest -p no:cacheprovider -rfE --tb=short -v --mode defects --junitxml C:\Users\kavit\OneDrive\Documents\automation\k11-tech\cloud-integration-testing-aws\results\sample\runs\D07\junit.xml --defects D07
-# started 2026-11-28T17:02:32Z, exit code 1, 171 s
+$ python -m pytest -p no:cacheprovider -rfE --tb=short -v --mode defects --junitxml C:\Users\kavit\OneDrive\Documents\automation\k11-tech\cloud-integration-testing-aws\results\sample\runs\D07\junit.xml --html C:\Users\kavit\OneDrive\Documents\automation\k11-tech\cloud-integration-testing-aws\results\sample\runs\D07\report.html --self-contained-html --defects D07
+# started 2026-11-28T18:54:56Z, exit code 1, 183 s
 
 ============================= test session starts =============================
 platform win32 -- Python 3.11.0, pytest-8.4.2, pluggy-1.6.0 -- C:\Users\kavit\AppData\Local\Programs\Python\Python311\python.exe
-metadata: {'Python': '3.11.0', 'Platform': 'Windows-10-10.0.26300-SP0', 'Packages': {'pytest': '8.4.2', 'pluggy': '1.6.0'}, 'Plugins': {'allure-pytest': '2.15.3', 'anyio': '4.11.0', 'deepeval': '3.7.8', 'langsmith': '0.8.9', 'asyncio': '1.3.0', 'base-url': '2.1.0', 'html': '4.1.1', 'json-report': '1.5.0', 'metadata': '3.1.1', 'repeat': '0.9.4', 'rerunfailures': '12.0', 'timeout': '2.4.0', 'respx': '0.23.1'}, 'JAVA_HOME': 'C:\\Program Files\\Java\\jdk-21', 'Base URL': ''}
+metadata: {'Python': '3.11.0', 'Platform': 'Windows-10-10.0.26300-SP0', 'Packages': {'pytest': '8.4.2', 'pluggy': '1.6.0'}, 'Plugins': {'allure-pytest': '2.15.3', 'anyio': '4.11.0', 'deepeval': '3.7.8', 'langsmith': '0.8.9', 'asyncio': '1.3.0', 'base-url': '2.1.0', 'html': '4.1.1', 'json-report': '1.5.0', 'metadata': '3.1.1', 'repeat': '0.9.4', 'rerunfailures': '12.0', 'timeout': '2.4.0', 'respx': '0.23.1'}, 'JAVA_HOME': 'C:\\Program Files\\Java\\jdk-21', 'Target': 'localstack', 'Mode': 'defects', 'Defects': 'D07', 'LocalStack image': 'localstack/localstack:4.14.0', 'Base URL': ''}
 cloud lab: target=localstack mode=defects defects=D07
 rootdir: C:\Users\kavit\OneDrive\Documents\automation\k11-tech\cloud-integration-testing-aws
 configfile: pytest.ini
@@ -138,13 +138,14 @@ ______________________ test_sdk_retries_are_switched_on _______________________
 tests\test_09_throttling.py:80: in test_sdk_retries_are_switched_on
     assert retries.get("total_max_attempts", 0) >= 3
 E   AssertionError: assert 1 >= 3
-E    +  where 1 = <built-in method get of dict object at 0x000002C086E527C0>('total_max_attempts', 0)
-E    +    where <built-in method get of dict object at 0x000002C086E527C0> = {'mode': 'standard', 'total_max_attempts': 1}.get
+E    +  where 1 = <built-in method get of dict object at 0x0000022E70DE12C0>('total_max_attempts', 0)
+E    +    where <built-in method get of dict object at 0x0000022E70DE12C0> = {'mode': 'standard', 'total_max_attempts': 1}.get
 - generated xml file: C:\Users\kavit\OneDrive\Documents\automation\k11-tech\cloud-integration-testing-aws\results\sample\runs\D07\junit.xml -
+- Generated html report: file:///C:/Users/kavit/OneDrive/Documents/automation/k11-tech/cloud-integration-testing-aws/results/sample/runs/D07/report.html -
 =========================== short test summary info ===========================
 FAILED tests/test_09_throttling.py::test_unprocessed_items_are_sent_again - A...
 FAILED tests/test_09_throttling.py::test_throttling_error_is_retried - botoco...
 FAILED tests/test_09_throttling.py::test_writer_fails_loudly_when_throttling_never_stops
 FAILED tests/test_09_throttling.py::test_backoff_grows_between_retries - asse...
 FAILED tests/test_09_throttling.py::test_sdk_retries_are_switched_on - Assert...
-================== 5 failed, 83 passed in 162.24s (0:02:42) ===================
+================== 5 failed, 83 passed in 170.12s (0:02:50) ===================

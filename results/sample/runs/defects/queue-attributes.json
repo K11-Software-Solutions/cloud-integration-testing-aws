@@ -1,8 +1,8 @@
 {
   "intake": {
-    "CreatedTimestamp": "1795883275",
+    "CreatedTimestamp": "1795889984",
     "DelaySeconds": "0",
-    "LastModifiedTimestamp": "1795883275",
+    "LastModifiedTimestamp": "1795889984",
     "MaximumMessageSize": "1048576",
     "MessageRetentionPeriod": "345600",
     "QueueArn": "arn:aws:sqs:us-east-1:000000000000:claims-lab-intake",
@@ -15,9 +15,9 @@
     "ApproximateNumberOfMessagesNotVisible": "2"
   },
   "dlq": {
-    "CreatedTimestamp": "1795883275",
+    "CreatedTimestamp": "1795889984",
     "DelaySeconds": "0",
-    "LastModifiedTimestamp": "1795883275",
+    "LastModifiedTimestamp": "1795889984",
     "MaximumMessageSize": "1048576",
     "MessageRetentionPeriod": "1209600",
     "QueueArn": "arn:aws:sqs:us-east-1:000000000000:claims-lab-intake-dlq",
@@ -29,9 +29,9 @@
     "ApproximateNumberOfMessagesNotVisible": "0"
   },
   "rejects": {
-    "CreatedTimestamp": "1795883278",
+    "CreatedTimestamp": "1795889985",
     "DelaySeconds": "0",
-    "LastModifiedTimestamp": "1795883278",
+    "LastModifiedTimestamp": "1795889985",
     "MaximumMessageSize": "1048576",
     "MessageRetentionPeriod": "1209600",
     "QueueArn": "arn:aws:sqs:us-east-1:000000000000:claims-lab-rejects",

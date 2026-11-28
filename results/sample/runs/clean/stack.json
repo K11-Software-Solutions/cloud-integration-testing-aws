@@ -4,10 +4,10 @@
   "stack": "claims-lab",
   "defects": [],
   "allow_chaos": "true",
-  "deploy_seconds": 16.9,
+  "deploy_seconds": 17.2,
   "outputs": {
-    "ApiId": "3i8jwcvsuf",
-    "ApiKeySecretArn": "arn:aws:secretsmanager:us-east-1:000000000000:secret:claims-lab/api-key-KiptGY",
+    "ApiId": "vtxd1taf2b",
+    "ApiKeySecretArn": "arn:aws:secretsmanager:us-east-1:000000000000:secret:claims-lab/api-key-RCwXla",
     "ApiStage": "lab",
     "BatchesTableName": "claims-lab-batches",
     "ClaimsTableName": "claims-lab-claims",

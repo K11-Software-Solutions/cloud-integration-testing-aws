@@ -1,9 +1,9 @@
-$ python -m pytest -p no:cacheprovider -rfE --tb=short -v --mode defects --junitxml C:\Users\kavit\OneDrive\Documents\automation\k11-tech\cloud-integration-testing-aws\results\sample\runs\D10\junit.xml --defects D10
-# started 2026-11-28T17:11:22Z, exit code 1, 356 s
+$ python -m pytest -p no:cacheprovider -rfE --tb=short -v --mode defects --junitxml C:\Users\kavit\OneDrive\Documents\automation\k11-tech\cloud-integration-testing-aws\results\sample\runs\D10\junit.xml --html C:\Users\kavit\OneDrive\Documents\automation\k11-tech\cloud-integration-testing-aws\results\sample\runs\D10\report.html --self-contained-html --defects D10
+# started 2026-11-28T19:04:19Z, exit code 1, 376 s
 
 ============================= test session starts =============================
 platform win32 -- Python 3.11.0, pytest-8.4.2, pluggy-1.6.0 -- C:\Users\kavit\AppData\Local\Programs\Python\Python311\python.exe
-metadata: {'Python': '3.11.0', 'Platform': 'Windows-10-10.0.26300-SP0', 'Packages': {'pytest': '8.4.2', 'pluggy': '1.6.0'}, 'Plugins': {'allure-pytest': '2.15.3', 'anyio': '4.11.0', 'deepeval': '3.7.8', 'langsmith': '0.8.9', 'asyncio': '1.3.0', 'base-url': '2.1.0', 'html': '4.1.1', 'json-report': '1.5.0', 'metadata': '3.1.1', 'repeat': '0.9.4', 'rerunfailures': '12.0', 'timeout': '2.4.0', 'respx': '0.23.1'}, 'JAVA_HOME': 'C:\\Program Files\\Java\\jdk-21', 'Base URL': ''}
+metadata: {'Python': '3.11.0', 'Platform': 'Windows-10-10.0.26300-SP0', 'Packages': {'pytest': '8.4.2', 'pluggy': '1.6.0'}, 'Plugins': {'allure-pytest': '2.15.3', 'anyio': '4.11.0', 'deepeval': '3.7.8', 'langsmith': '0.8.9', 'asyncio': '1.3.0', 'base-url': '2.1.0', 'html': '4.1.1', 'json-report': '1.5.0', 'metadata': '3.1.1', 'repeat': '0.9.4', 'rerunfailures': '12.0', 'timeout': '2.4.0', 'respx': '0.23.1'}, 'JAVA_HOME': 'C:\\Program Files\\Java\\jdk-21', 'Target': 'localstack', 'Mode': 'defects', 'Defects': 'D10', 'LocalStack image': 'localstack/localstack:4.14.0', 'Base URL': ''}
 cloud lab: target=localstack mode=defects defects=D10
 rootdir: C:\Users\kavit\OneDrive\Documents\automation\k11-tech\cloud-integration-testing-aws
 configfile: pytest.ini
@@ -108,7 +108,7 @@ tests\test_05_logs_and_tracing.py:14: in test_one_search_by_correlation_id_shows
     steps = wait_until(lambda: (lambda s: s if "load complete" in s else None)(_journey(lab, loaded)),
 cloudtest\wait.py:29: in wait_until
     raise WaitTimeout("Timed out after %.0f s waiting for %s (%s)" % (timeout, what, detail))
-E   cloudtest.wait.WaitTimeout: Timed out after 45 s waiting for log lines for corr-9953f650b5a64638ab41439bd8ff5d98 (last value: None)
+E   cloudtest.wait.WaitTimeout: Timed out after 45 s waiting for log lines for corr-81f52aa02c2f4538830369e01194de24 (last value: None)
 ______ test_every_validator_log_line_for_a_batch_has_the_correlation_id _______
 tests\test_05_logs_and_tracing.py:25: in test_every_validator_log_line_for_a_batch_has_the_correlation_id
     assert not missing, "%d line(s) without the correlation id, e.g. %r" % (len(missing), missing[:3])
@@ -119,7 +119,7 @@ tests\test_05_logs_and_tracing.py:32: in test_api_logs_the_callers_correlation_i
     lines = wait_until(lambda: json_lines(lab.log_lines(cid, ["/aws/lambda/claims-lab-api"])), timeout=30,
 cloudtest\wait.py:29: in wait_until
     raise WaitTimeout("Timed out after %.0f s waiting for %s (%s)" % (timeout, what, detail))
-E   cloudtest.wait.WaitTimeout: Timed out after 30 s waiting for API log line with api-eeed40a903a44e68a348660bc2a43904 (last value: [])
+E   cloudtest.wait.WaitTimeout: Timed out after 30 s waiting for API log line with api-a0f5b700920341c2a1d77b4a85b53787 (last value: [])
 ______________ test_duplicate_s3_event_does_not_change_the_data _______________
 tests\test_06_idempotency.py:32: in test_duplicate_s3_event_does_not_change_the_data
     _replay_and_settle(lab, batch, replays=2)
@@ -127,7 +127,7 @@ tests\test_06_idempotency.py:24: in _replay_and_settle
     wait_until(settled, timeout=60, what="duplicate event for %s to be processed" % batch.batch_id)
 cloudtest\wait.py:29: in wait_until
     raise WaitTimeout("Timed out after %.0f s waiting for %s (%s)" % (timeout, what, detail))
-E   cloudtest.wait.WaitTimeout: Timed out after 60 s waiting for duplicate event for 3942ae-duplicate-event to be processed (last value: False)
+E   cloudtest.wait.WaitTimeout: Timed out after 60 s waiting for duplicate event for bc7e51-duplicate-event to be processed (last value: False)
 ________________ test_same_file_uploaded_twice_is_loaded_once _________________
 tests\test_06_idempotency.py:46: in test_same_file_uploaded_twice_is_loaded_once
     _replay_and_settle(lab, batch, replays=1)
@@ -135,7 +135,7 @@ tests\test_06_idempotency.py:24: in _replay_and_settle
     wait_until(settled, timeout=60, what="duplicate event for %s to be processed" % batch.batch_id)
 cloudtest\wait.py:29: in wait_until
     raise WaitTimeout("Timed out after %.0f s waiting for %s (%s)" % (timeout, what, detail))
-E   cloudtest.wait.WaitTimeout: Timed out after 60 s waiting for duplicate event for 3942ae-same-file-twice to be processed (last value: False)
+E   cloudtest.wait.WaitTimeout: Timed out after 60 s waiting for duplicate event for bc7e51-same-file-twice to be processed (last value: False)
 ________ test_poison_file_was_tried_exactly_the_agreed_number_of_times ________
 tests\test_07_poison_and_dlq.py:23: in test_poison_file_was_tried_exactly_the_agreed_number_of_times
     assert _attempts(lab, batch) == list(range(1, AGREED_MAX_RECEIVES + 1))
@@ -153,12 +153,12 @@ _____________ test_file_missing_required_columns_lands_in_the_dlq _____________
 tests\test_07_poison_and_dlq.py:30: in test_file_missing_required_columns_lands_in_the_dlq
     assert any("required column(s) missing" in l.get("error", "") for l in lines)
 E   assert False
-E    +  where False = any(<generator object test_file_missing_required_columns_lands_in_the_dlq.<locals>.<genexpr> at 0x000002A7C3BE4130>)
+E    +  where False = any(<generator object test_file_missing_required_columns_lands_in_the_dlq.<locals>.<genexpr> at 0x000002C5330BDB70>)
 ____________ test_transient_failure_is_retried_and_the_file_loads _____________
 tests\test_08_retry_and_timeout.py:15: in test_transient_failure_is_retried_and_the_file_loads
     assert any(l["message"].startswith("file failed") and l["attempt"] == 1 for l in lines)
 E   assert False
-E    +  where False = any(<generator object test_transient_failure_is_retried_and_the_file_loads.<locals>.<genexpr> at 0x000002A7C3B7AA40>)
+E    +  where False = any(<generator object test_transient_failure_is_retried_and_the_file_loads.<locals>.<genexpr> at 0x000002C5330AD2A0>)
 _______________ test_no_member_name_or_date_of_birth_in_any_log _______________
 tests\test_11_phi_in_logs.py:22: in test_no_member_name_or_date_of_birth_in_any_log
     wait_until(lambda: lab.log_lines(loaded.correlation_id), timeout=30, what="logs for the e2e batch")
@@ -170,8 +170,9 @@ tests\test_11_phi_in_logs.py:32: in test_rejected_rows_are_logged_without_phi
     assert len(lines) == len(loaded.expected["invalid"])
 E   AssertionError: assert 0 == 6
 E    +  where 0 = len([])
-E    +  and   6 = len([{'claim_id': 'CLM-65631870', 'reason': 'INVALID_MEMBER_ID', 'row_number': 2}, {'claim_id': 'CLM-10615222', 'reason': 'UNKNOWN_PLACE_OF_SERVICE', 'row_number': 20}, {'claim_id': 'CLM-57164522', 'reason': 'PAID_AMOUNT_OUT_OF_RANGE', 'row_number': 19}, {'claim_id': 'CLM-44058922', 'reason': 'SERVICE_DATE_IN_FUTURE', 'row_number': 14}, {'claim_id': 'CLM-42726534', 'reason': 'INVALID_PROVIDER_ID', 'row_number': 3}, {'claim_id': 'CLM-80871325', 'reason': 'PAID_AMOUNT_MORE_THAN_2_DECIMALS', 'row_number': 8}])
+E    +  and   6 = len([{'claim_id': 'CLM-27919062', 'reason': 'INVALID_MEMBER_ID', 'row_number': 17}, {'claim_id': 'CLM-91525924', 'reason': 'UNKNOWN_PLACE_OF_SERVICE', 'row_number': 11}, {'claim_id': 'CLM-83244332', 'reason': 'PAID_AMOUNT_OUT_OF_RANGE', 'row_number': 3}, {'claim_id': 'CLM-94144695', 'reason': 'SERVICE_DATE_IN_FUTURE', 'row_number': 21}, {'claim_id': 'CLM-63369612', 'reason': 'INVALID_PROVIDER_ID', 'row_number': 22}, {'claim_id': 'CLM-92539261', 'reason': 'PAID_AMOUNT_MORE_THAN_2_DECIMALS', 'row_number': 20}])
 - generated xml file: C:\Users\kavit\OneDrive\Documents\automation\k11-tech\cloud-integration-testing-aws\results\sample\runs\D10\junit.xml -
+- Generated html report: file:///C:/Users/kavit/OneDrive/Documents/automation/k11-tech/cloud-integration-testing-aws/results/sample/runs/D10/report.html -
 =========================== short test summary info ===========================
 FAILED tests/test_05_logs_and_tracing.py::test_one_search_by_correlation_id_shows_the_whole_journey
 FAILED tests/test_05_logs_and_tracing.py::test_every_validator_log_line_for_a_batch_has_the_correlation_id
@@ -183,4 +184,4 @@ FAILED tests/test_07_poison_and_dlq.py::test_file_missing_required_columns_lands
 FAILED tests/test_08_retry_and_timeout.py::test_transient_failure_is_retried_and_the_file_loads
 FAILED tests/test_11_phi_in_logs.py::test_no_member_name_or_date_of_birth_in_any_log
 FAILED tests/test_11_phi_in_logs.py::test_rejected_rows_are_logged_without_phi
-================== 10 failed, 78 passed in 346.08s (0:05:46) ==================
+================== 10 failed, 78 passed in 363.56s (0:06:03) ==================

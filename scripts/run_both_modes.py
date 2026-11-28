@@ -35,7 +35,8 @@ def pytest_run(mode, defects=None):
     os.makedirs(folder)
     xml = os.path.join(folder, "junit.xml")
     cmd = [sys.executable, "-m", "pytest", "-p", "no:cacheprovider", "-rfE", "--tb=short", "-v",
-           "--mode", mode, "--junitxml", xml]
+           "--mode", mode, "--junitxml", xml,
+           "--html", os.path.join(folder, "report.html"), "--self-contained-html"]
     if defects:
         cmd += ["--defects", defects]
     started = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -50,6 +51,9 @@ def pytest_run(mode, defects=None):
         f.write(docker.stdout + docker.stderr)
     tests, failed = [], []
     if os.path.exists(xml):
+        from cloudtest.reporting import markdown_summary
+        with open(os.path.join(folder, "summary-by-file.md"), "w", encoding="utf-8") as f:
+            f.write(markdown_summary(xml, "Run %s: results by test file" % label))
         for case in ET.parse(xml).getroot().iter("testcase"):
             name = "%s::%s" % (case.get("classname").split(".")[-1], case.get("name"))
             tests.append(name)

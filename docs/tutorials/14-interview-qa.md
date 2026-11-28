@@ -67,6 +67,9 @@ Offline tests first, then the full suite on a LocalStack service container, then
 **15. How would this look on Azure or GCP?**
 Blob Storage or Cloud Storage, Service Bus or Pub/Sub with their dead-letter features, Functions or Cloud Run functions, Cosmos DB or Firestore, Key Vault or Secret Manager, managed identities or service accounts, and Log Analytics with KQL or Cloud Logging. My tests talk to small interfaces, so the change is four adapter classes, not the tests. One real difference: Pub/Sub needs at least 5 delivery attempts before dead-lettering.
 
+**16. How do you report results from these tests?**
+Per audience. Reviewers get a per-file table on the CI job page. Whoever fixes a failure gets an HTML or Allure report where each failed test carries its "cloud context": the files it uploaded and the CloudWatch log lines written while it ran, so the failure explains itself. Allure sorts failures into categories like "timed out waiting for the cloud" versus "data mismatch", which separates environment trouble from product bugs. And every run keeps an evidence folder (logs, messages, tables, deployed template) as a build artifact, so nobody has to re-run to investigate.
+
 ## Part 3: Quick definitions
 
 | Term | One-line answer |

@@ -6,8 +6,8 @@ These are **lab results** on LocalStack with synthetic data. They show which tes
 
 | Mode | Tests | Passed | Failed | Wall time (incl. deploy) |
 |---|---|---|---|---|
-| clean | 88 | 88 | 0 | 176 s |
-| defects | 88 | 56 | 32 | 664 s |
+| clean | 88 | 88 | 0 | 196 s |
+| defects | 88 | 56 | 32 | 670 s |
 
 ## Failing tests with every defect on
 
