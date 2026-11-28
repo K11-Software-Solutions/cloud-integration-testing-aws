@@ -1,0 +1,867 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "K11 Tech Lab - claims intake on AWS managed services (synthetic data only). S3 -> SQS -> validation Lambda -> DynamoDB (valid) / SQS rejects queue (invalid) -> SNS \"load complete\". EventBridge schedule -> nightly summary Lambda. API Gateway -> claims API Lambda. Secrets Manager for the API key. The same template deploys to LocalStack (python infra/deploy.py) and to a real AWS account (see tutorial 11). Written in plain CloudFormation, long-form intrinsics (Fn::Sub, Fn::GetAtt), so every IAM statement is visible here for the static least-privilege checks and the file loads with a plain YAML parser.",
+  "Parameters": {
+    "ArtifactBucket": {
+      "Type": "String",
+      "Description": "Bucket that holds the zipped Lambda code (uploaded by infra/deploy.py)"
+    },
+    "ArtifactKey": {
+      "Type": "String",
+      "Description": "Object key of the zipped Lambda code"
+    },
+    "AllowChaos": {
+      "Type": "String",
+      "AllowedValues": [
+        "true",
+        "false"
+      ],
+      "Default": "false",
+      "Description": "Lab only. \"true\" lets test files ask the validator to fail or time out on purpose (S3 object metadata chaos-*), so retry and timeout behaviour can be tested. Keep \"false\" anywhere real."
+    },
+    "Defects": {
+      "Type": "String",
+      "Default": "",
+      "Description": "Lab only. Comma-separated planted defect ids switched on in the function code. Empty = clean."
+    }
+  },
+  "Resources": {
+    "InboundBucket": {
+      "Type": "AWS::S3::Bucket",
+      "DependsOn": "IntakeQueuePolicy",
+      "Properties": {
+        "BucketName": {
+          "Fn::Sub": "claims-lab-inbound-${AWS::AccountId}-${AWS::Region}"
+        },
+        "PublicAccessBlockConfiguration": {
+          "BlockPublicAcls": true,
+          "BlockPublicPolicy": true,
+          "IgnorePublicAcls": true,
+          "RestrictPublicBuckets": true
+        },
+        "BucketEncryption": {
+          "ServerSideEncryptionConfiguration": [
+            {
+              "ServerSideEncryptionByDefault": {
+                "SSEAlgorithm": "AES256"
+              }
+            }
+          ]
+        },
+        "NotificationConfiguration": {
+          "QueueConfigurations": [
+            {
+              "Event": "s3:ObjectCreated:*",
+              "Queue": {
+                "Fn::GetAtt": [
+                  "IntakeQueue",
+                  "Arn"
+                ]
+              },
+              "Filter": {
+                "S3Key": {
+                  "Rules": [
+                    {
+                      "Name": "prefix",
+                      "Value": "inbound/"
+                    },
+                    {
+                      "Name": "suffix",
+                      "Value": ".csv"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "ReportsBucket": {
+      "Type": "AWS::S3::Bucket",
+      "Properties": {
+        "BucketName": {
+          "Fn::Sub": "claims-lab-reports-${AWS::AccountId}-${AWS::Region}"
+        },
+        "PublicAccessBlockConfiguration": {
+          "BlockPublicAcls": true,
+          "BlockPublicPolicy": true,
+          "IgnorePublicAcls": true,
+          "RestrictPublicBuckets": true
+        },
+        "BucketEncryption": {
+          "ServerSideEncryptionConfiguration": [
+            {
+              "ServerSideEncryptionByDefault": {
+                "SSEAlgorithm": "AES256"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "ClaimsTable": {
+      "Type": "AWS::DynamoDB::Table",
+      "Properties": {
+        "TableName": "claims-lab-claims",
+        "BillingMode": "PAY_PER_REQUEST",
+        "AttributeDefinitions": [
+          {
+            "AttributeName": "claim_id",
+            "AttributeType": "S"
+          },
+          {
+            "AttributeName": "batch_id",
+            "AttributeType": "S"
+          },
+          {
+            "AttributeName": "load_date",
+            "AttributeType": "S"
+          }
+        ],
+        "KeySchema": [
+          {
+            "AttributeName": "claim_id",
+            "KeyType": "HASH"
+          }
+        ],
+        "GlobalSecondaryIndexes": [
+          {
+            "IndexName": "batch_id-index",
+            "KeySchema": [
+              {
+                "AttributeName": "batch_id",
+                "KeyType": "HASH"
+              }
+            ],
+            "Projection": {
+              "ProjectionType": "ALL"
+            }
+          },
+          {
+            "IndexName": "load_date-index",
+            "KeySchema": [
+              {
+                "AttributeName": "load_date",
+                "KeyType": "HASH"
+              }
+            ],
+            "Projection": {
+              "ProjectionType": "ALL"
+            }
+          }
+        ]
+      }
+    },
+    "BatchesTable": {
+      "Type": "AWS::DynamoDB::Table",
+      "Properties": {
+        "TableName": "claims-lab-batches",
+        "BillingMode": "PAY_PER_REQUEST",
+        "AttributeDefinitions": [
+          {
+            "AttributeName": "batch_id",
+            "AttributeType": "S"
+          }
+        ],
+        "KeySchema": [
+          {
+            "AttributeName": "batch_id",
+            "KeyType": "HASH"
+          }
+        ]
+      }
+    },
+    "IntakeQueue": {
+      "Type": "AWS::SQS::Queue",
+      "Properties": {
+        "QueueName": "claims-lab-intake",
+        "VisibilityTimeout": 30
+      }
+    },
+    "IntakeDLQ": {
+      "Type": "AWS::SQS::Queue",
+      "Properties": {
+        "QueueName": "claims-lab-intake-dlq",
+        "MessageRetentionPeriod": 1209600
+      }
+    },
+    "RejectsQueue": {
+      "Type": "AWS::SQS::Queue",
+      "Properties": {
+        "QueueName": "claims-lab-rejects",
+        "MessageRetentionPeriod": 1209600
+      }
+    },
+    "IntakeQueuePolicy": {
+      "Type": "AWS::SQS::QueuePolicy",
+      "Properties": {
+        "Queues": [
+          {
+            "Ref": "IntakeQueue"
+          }
+        ],
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AllowInboundBucketOnly",
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "s3.amazonaws.com"
+              },
+              "Action": "sqs:SendMessage",
+              "Resource": {
+                "Fn::GetAtt": [
+                  "IntakeQueue",
+                  "Arn"
+                ]
+              },
+              "Condition": {
+                "ArnLike": {
+                  "aws:SourceArn": {
+                    "Fn::Sub": "arn:aws:s3:::claims-lab-inbound-${AWS::AccountId}-${AWS::Region}"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "LoadCompleteTopic": {
+      "Type": "AWS::SNS::Topic",
+      "Properties": {
+        "TopicName": "claims-lab-load-complete"
+      }
+    },
+    "ApiKeySecret": {
+      "Type": "AWS::SecretsManager::Secret",
+      "Properties": {
+        "Name": "claims-lab/api-key",
+        "Description": "API key the claims API expects in the x-api-key header. Generated, never in code.",
+        "SecretString": "{\"client\": \"claims-lab\", \"api_key\": \"<api-key>\"}"
+      }
+    },
+    "ValidatorLogGroup": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": "/aws/lambda/claims-lab-validator",
+        "RetentionInDays": 30
+      }
+    },
+    "ValidatorRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "RoleName": "claims-lab-validator-role",
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "validator-least-privilege",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Sid": "WriteOwnLogs",
+                  "Effect": "Allow",
+                  "Action": [
+                    "logs:CreateLogStream",
+                    "logs:PutLogEvents"
+                  ],
+                  "Resource": {
+                    "Fn::Sub": "arn:aws:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/claims-lab-validator:*"
+                  }
+                },
+                {
+                  "Sid": "ReadInboundFiles",
+                  "Effect": "Allow",
+                  "Action": [
+                    "s3:GetObject"
+                  ],
+                  "Resource": {
+                    "Fn::Sub": "arn:aws:s3:::claims-lab-inbound-${AWS::AccountId}-${AWS::Region}/inbound/*"
+                  }
+                },
+                {
+                  "Sid": "ConsumeIntakeQueue",
+                  "Effect": "Allow",
+                  "Action": [
+                    "sqs:ReceiveMessage",
+                    "sqs:DeleteMessage",
+                    "sqs:GetQueueAttributes",
+                    "sqs:ChangeMessageVisibility"
+                  ],
+                  "Resource": {
+                    "Fn::GetAtt": [
+                      "IntakeQueue",
+                      "Arn"
+                    ]
+                  }
+                },
+                {
+                  "Sid": "SendRejects",
+                  "Effect": "Allow",
+                  "Action": [
+                    "sqs:SendMessage"
+                  ],
+                  "Resource": {
+                    "Fn::GetAtt": [
+                      "RejectsQueue",
+                      "Arn"
+                    ]
+                  }
+                },
+                {
+                  "Sid": "WriteClaims",
+                  "Effect": "Allow",
+                  "Action": [
+                    "dynamodb:BatchWriteItem",
+                    "dynamodb:PutItem"
+                  ],
+                  "Resource": {
+                    "Fn::GetAtt": [
+                      "ClaimsTable",
+                      "Arn"
+                    ]
+                  }
+                },
+                {
+                  "Sid": "TrackBatches",
+                  "Effect": "Allow",
+                  "Action": [
+                    "dynamodb:PutItem",
+                    "dynamodb:UpdateItem",
+                    "dynamodb:GetItem"
+                  ],
+                  "Resource": {
+                    "Fn::GetAtt": [
+                      "BatchesTable",
+                      "Arn"
+                    ]
+                  }
+                },
+                {
+                  "Sid": "NotifyLoadComplete",
+                  "Effect": "Allow",
+                  "Action": [
+                    "sns:Publish"
+                  ],
+                  "Resource": {
+                    "Ref": "LoadCompleteTopic"
+                  }
+                },
+                {
+                  "Sid": "QuickFixForAccessDenied",
+                  "Effect": "Allow",
+                  "Action": [
+                    "dynamodb:*",
+                    "s3:*"
+                  ],
+                  "Resource": "*"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "ValidatorFunction": {
+      "Type": "AWS::Lambda::Function",
+      "DependsOn": "ValidatorLogGroup",
+      "Properties": {
+        "FunctionName": "claims-lab-validator",
+        "Runtime": "python3.12",
+        "Handler": "claims_app.handlers.validator.handler",
+        "Code": {
+          "S3Bucket": {
+            "Ref": "ArtifactBucket"
+          },
+          "S3Key": {
+            "Ref": "ArtifactKey"
+          }
+        },
+        "Role": {
+          "Fn::GetAtt": [
+            "ValidatorRole",
+            "Arn"
+          ]
+        },
+        "Timeout": 25,
+        "MemorySize": 256,
+        "Environment": {
+          "Variables": {
+            "CLAIMS_TABLE": {
+              "Ref": "ClaimsTable"
+            },
+            "BATCHES_TABLE": {
+              "Ref": "BatchesTable"
+            },
+            "REJECTS_QUEUE_URL": {
+              "Ref": "RejectsQueue"
+            },
+            "LOAD_COMPLETE_TOPIC_ARN": {
+              "Ref": "LoadCompleteTopic"
+            },
+            "ALLOW_CHAOS": {
+              "Ref": "AllowChaos"
+            },
+            "DEFECTS": {
+              "Ref": "Defects"
+            }
+          }
+        }
+      }
+    },
+    "ValidatorQueueMapping": {
+      "Type": "AWS::Lambda::EventSourceMapping",
+      "Properties": {
+        "EventSourceArn": {
+          "Fn::GetAtt": [
+            "IntakeQueue",
+            "Arn"
+          ]
+        },
+        "FunctionName": {
+          "Ref": "ValidatorFunction"
+        },
+        "BatchSize": 1,
+        "FunctionResponseTypes": [
+          "ReportBatchItemFailures"
+        ]
+      }
+    },
+    "SummaryLogGroup": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": "/aws/lambda/claims-lab-summary",
+        "RetentionInDays": 30
+      }
+    },
+    "SummaryRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "RoleName": "claims-lab-summary-role",
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "summary-least-privilege",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Sid": "WriteOwnLogs",
+                  "Effect": "Allow",
+                  "Action": [
+                    "logs:CreateLogStream",
+                    "logs:PutLogEvents"
+                  ],
+                  "Resource": {
+                    "Fn::Sub": "arn:aws:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/claims-lab-summary:*"
+                  }
+                },
+                {
+                  "Sid": "ReadClaimsByLoadDate",
+                  "Effect": "Allow",
+                  "Action": [
+                    "dynamodb:Query"
+                  ],
+                  "Resource": {
+                    "Fn::Sub": "${ClaimsTable.Arn}/index/load_date-index"
+                  }
+                },
+                {
+                  "Sid": "WriteSummaries",
+                  "Effect": "Allow",
+                  "Action": [
+                    "s3:PutObject"
+                  ],
+                  "Resource": {
+                    "Fn::Sub": "arn:aws:s3:::claims-lab-reports-${AWS::AccountId}-${AWS::Region}/summaries/*"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "SummaryFunction": {
+      "Type": "AWS::Lambda::Function",
+      "DependsOn": "SummaryLogGroup",
+      "Properties": {
+        "FunctionName": "claims-lab-summary",
+        "Runtime": "python3.12",
+        "Handler": "claims_app.handlers.summary.handler",
+        "Code": {
+          "S3Bucket": {
+            "Ref": "ArtifactBucket"
+          },
+          "S3Key": {
+            "Ref": "ArtifactKey"
+          }
+        },
+        "Role": {
+          "Fn::GetAtt": [
+            "SummaryRole",
+            "Arn"
+          ]
+        },
+        "Timeout": 30,
+        "MemorySize": 256,
+        "Environment": {
+          "Variables": {
+            "CLAIMS_TABLE": {
+              "Ref": "ClaimsTable"
+            },
+            "REPORTS_BUCKET": {
+              "Ref": "ReportsBucket"
+            },
+            "DEFECTS": {
+              "Ref": "Defects"
+            }
+          }
+        }
+      }
+    },
+    "NightlySummaryRule": {
+      "Type": "AWS::Events::Rule",
+      "Properties": {
+        "Name": "claims-lab-nightly-summary",
+        "Description": "Nightly claims summary at 06:00 UTC (01:00 US Eastern in winter)",
+        "ScheduleExpression": "cron(0 6 * * ? *)",
+        "State": "ENABLED",
+        "Targets": [
+          {
+            "Id": "summary",
+            "Arn": {
+              "Fn::GetAtt": [
+                "SummaryFunction",
+                "Arn"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "SummaryInvokePermission": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "FunctionName": {
+          "Ref": "SummaryFunction"
+        },
+        "Action": "lambda:InvokeFunction",
+        "Principal": "events.amazonaws.com",
+        "SourceArn": {
+          "Fn::GetAtt": [
+            "NightlySummaryRule",
+            "Arn"
+          ]
+        }
+      }
+    },
+    "ApiLogGroup": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": "/aws/lambda/claims-lab-api",
+        "RetentionInDays": 30
+      }
+    },
+    "ApiRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "RoleName": "claims-lab-api-role",
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "api-least-privilege",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Sid": "WriteOwnLogs",
+                  "Effect": "Allow",
+                  "Action": [
+                    "logs:CreateLogStream",
+                    "logs:PutLogEvents"
+                  ],
+                  "Resource": {
+                    "Fn::Sub": "arn:aws:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/claims-lab-api:*"
+                  }
+                },
+                {
+                  "Sid": "ReadClaims",
+                  "Effect": "Allow",
+                  "Action": [
+                    "dynamodb:GetItem"
+                  ],
+                  "Resource": {
+                    "Fn::GetAtt": [
+                      "ClaimsTable",
+                      "Arn"
+                    ]
+                  }
+                },
+                {
+                  "Sid": "ReadClaimsByBatch",
+                  "Effect": "Allow",
+                  "Action": [
+                    "dynamodb:Query"
+                  ],
+                  "Resource": {
+                    "Fn::Sub": "${ClaimsTable.Arn}/index/batch_id-index"
+                  }
+                },
+                {
+                  "Sid": "ReadBatches",
+                  "Effect": "Allow",
+                  "Action": [
+                    "dynamodb:GetItem"
+                  ],
+                  "Resource": {
+                    "Fn::GetAtt": [
+                      "BatchesTable",
+                      "Arn"
+                    ]
+                  }
+                },
+                {
+                  "Sid": "ReadApiKey",
+                  "Effect": "Allow",
+                  "Action": [
+                    "secretsmanager:GetSecretValue"
+                  ],
+                  "Resource": {
+                    "Ref": "ApiKeySecret"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "ApiFunction": {
+      "Type": "AWS::Lambda::Function",
+      "DependsOn": "ApiLogGroup",
+      "Properties": {
+        "FunctionName": "claims-lab-api",
+        "Runtime": "python3.12",
+        "Handler": "claims_app.handlers.api.handler",
+        "Code": {
+          "S3Bucket": {
+            "Ref": "ArtifactBucket"
+          },
+          "S3Key": {
+            "Ref": "ArtifactKey"
+          }
+        },
+        "Role": {
+          "Fn::GetAtt": [
+            "ApiRole",
+            "Arn"
+          ]
+        },
+        "Timeout": 10,
+        "MemorySize": 256,
+        "Environment": {
+          "Variables": {
+            "CLAIMS_TABLE": {
+              "Ref": "ClaimsTable"
+            },
+            "BATCHES_TABLE": {
+              "Ref": "BatchesTable"
+            },
+            "API_KEY_SECRET_ID": {
+              "Ref": "ApiKeySecret"
+            },
+            "DEFECTS": {
+              "Ref": "Defects"
+            },
+            "API_KEY": "<api-key>"
+          }
+        }
+      }
+    },
+    "ClaimsApi": {
+      "Type": "AWS::ApiGateway::RestApi",
+      "Properties": {
+        "Name": "claims-lab-api",
+        "EndpointConfiguration": {
+          "Types": [
+            "REGIONAL"
+          ]
+        }
+      }
+    },
+    "ClaimsApiProxy": {
+      "Type": "AWS::ApiGateway::Resource",
+      "Properties": {
+        "RestApiId": {
+          "Ref": "ClaimsApi"
+        },
+        "ParentId": {
+          "Fn::GetAtt": [
+            "ClaimsApi",
+            "RootResourceId"
+          ]
+        },
+        "PathPart": "{proxy+}"
+      }
+    },
+    "ClaimsApiProxyAny": {
+      "Type": "AWS::ApiGateway::Method",
+      "Properties": {
+        "RestApiId": {
+          "Ref": "ClaimsApi"
+        },
+        "ResourceId": {
+          "Ref": "ClaimsApiProxy"
+        },
+        "HttpMethod": "ANY",
+        "AuthorizationType": "NONE",
+        "Integration": {
+          "Type": "AWS_PROXY",
+          "IntegrationHttpMethod": "POST",
+          "Uri": {
+            "Fn::Sub": "arn:aws:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${ApiFunction.Arn}/invocations"
+          }
+        }
+      }
+    },
+    "ClaimsApiDeployment": {
+      "Type": "AWS::ApiGateway::Deployment",
+      "DependsOn": "ClaimsApiProxyAny",
+      "Properties": {
+        "RestApiId": {
+          "Ref": "ClaimsApi"
+        }
+      }
+    },
+    "ClaimsApiStage": {
+      "Type": "AWS::ApiGateway::Stage",
+      "Properties": {
+        "RestApiId": {
+          "Ref": "ClaimsApi"
+        },
+        "DeploymentId": {
+          "Ref": "ClaimsApiDeployment"
+        },
+        "StageName": "lab",
+        "MethodSettings": [
+          {
+            "ResourcePath": "/*",
+            "HttpMethod": "*",
+            "ThrottlingBurstLimit": 20,
+            "ThrottlingRateLimit": 10
+          }
+        ]
+      }
+    },
+    "ApiInvokePermission": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "FunctionName": {
+          "Ref": "ApiFunction"
+        },
+        "Action": "lambda:InvokeFunction",
+        "Principal": "apigateway.amazonaws.com",
+        "SourceArn": {
+          "Fn::Sub": "arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${ClaimsApi}/*/*/*"
+        }
+      }
+    }
+  },
+  "Outputs": {
+    "InboundBucketName": {
+      "Value": {
+        "Ref": "InboundBucket"
+      }
+    },
+    "ReportsBucketName": {
+      "Value": {
+        "Ref": "ReportsBucket"
+      }
+    },
+    "ClaimsTableName": {
+      "Value": {
+        "Ref": "ClaimsTable"
+      }
+    },
+    "BatchesTableName": {
+      "Value": {
+        "Ref": "BatchesTable"
+      }
+    },
+    "IntakeQueueUrl": {
+      "Value": {
+        "Ref": "IntakeQueue"
+      }
+    },
+    "IntakeDLQUrl": {
+      "Value": {
+        "Ref": "IntakeDLQ"
+      }
+    },
+    "RejectsQueueUrl": {
+      "Value": {
+        "Ref": "RejectsQueue"
+      }
+    },
+    "LoadCompleteTopicArn": {
+      "Value": {
+        "Ref": "LoadCompleteTopic"
+      }
+    },
+    "ApiKeySecretArn": {
+      "Value": {
+        "Ref": "ApiKeySecret"
+      }
+    },
+    "ApiId": {
+      "Value": {
+        "Ref": "ClaimsApi"
+      }
+    },
+    "ApiStage": {
+      "Value": "lab"
+    },
+    "NightlySummaryRuleName": {
+      "Value": {
+        "Ref": "NightlySummaryRule"
+      }
+    }
+  }
+}

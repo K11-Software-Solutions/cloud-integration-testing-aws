@@ -1,0 +1,110 @@
+[
+  {
+    "id": "b85e34cd-4fe5-4cb2-ad4d-bb9266dda1f9",
+    "body": {
+      "batch_id": "76ead4-e2e",
+      "correlation_id": "corr-10f3055d42914fd6860aaf7d10258725",
+      "row_number": 2,
+      "claim_id": "CLM-53645683",
+      "reasons": [
+        "SERVICE_DATE_IN_FUTURE"
+      ]
+    }
+  },
+  {
+    "id": "9eb3e520-3b05-4f80-b5d7-c067d315c584",
+    "body": {
+      "batch_id": "76ead4-e2e",
+      "correlation_id": "corr-10f3055d42914fd6860aaf7d10258725",
+      "row_number": 5,
+      "claim_id": "CLM-01289689",
+      "reasons": [
+        "PAID_AMOUNT_OUT_OF_RANGE"
+      ]
+    }
+  },
+  {
+    "id": "58e0bd2a-58c3-4c6c-9eaa-1f1e7cff7ccb",
+    "body": {
+      "batch_id": "76ead4-e2e",
+      "correlation_id": "corr-10f3055d42914fd6860aaf7d10258725",
+      "row_number": 7,
+      "claim_id": "CLM-26327941",
+      "reasons": [
+        "INVALID_PROVIDER_ID"
+      ]
+    }
+  },
+  {
+    "id": "ffbfff28-1451-483d-9cac-59820717cbeb",
+    "body": {
+      "batch_id": "76ead4-e2e",
+      "correlation_id": "corr-10f3055d42914fd6860aaf7d10258725",
+      "row_number": 11,
+      "claim_id": "CLM-91739357",
+      "reasons": [
+        "INVALID_MEMBER_ID"
+      ]
+    }
+  },
+  {
+    "id": "c588d72d-530e-4b0a-adf6-08b39822431e",
+    "body": {
+      "batch_id": "76ead4-e2e",
+      "correlation_id": "corr-10f3055d42914fd6860aaf7d10258725",
+      "row_number": 15,
+      "claim_id": "CLM-88823487",
+      "reasons": [
+        "UNKNOWN_PLACE_OF_SERVICE"
+      ]
+    }
+  },
+  {
+    "id": "3d0958a1-7936-481e-9e65-34169049aca9",
+    "body": {
+      "batch_id": "76ead4-e2e",
+      "correlation_id": "corr-10f3055d42914fd6860aaf7d10258725",
+      "row_number": 21,
+      "claim_id": "CLM-45877038",
+      "reasons": [
+        "PAID_AMOUNT_MORE_THAN_2_DECIMALS"
+      ]
+    }
+  },
+  {
+    "id": "8d13cb13-57c3-49b7-9974-c04651923296",
+    "body": {
+      "batch_id": "76ead4-duplicate-event",
+      "correlation_id": "corr-5195648470b340c8824e2af4063a537f",
+      "row_number": 3,
+      "claim_id": "CLM-80987222",
+      "reasons": [
+        "UNKNOWN_PLACE_OF_SERVICE"
+      ]
+    }
+  },
+  {
+    "id": "2005afc8-f11a-4f7c-a77d-c0b0f59ea27e",
+    "body": {
+      "batch_id": "76ead4-duplicate-event",
+      "correlation_id": "corr-5195648470b340c8824e2af4063a537f",
+      "row_number": 5,
+      "claim_id": "CLM-73360513",
+      "reasons": [
+        "INVALID_MEMBER_ID"
+      ]
+    }
+  },
+  {
+    "id": "1da90349-0efc-4ab8-b417-c8be57414e14",
+    "body": {
+      "batch_id": "76ead4-same-file-twice",
+      "correlation_id": "corr-11eb2425fe944b66a8fdeb9eedb3881d",
+      "row_number": 3,
+      "claim_id": "CLM-77083865",
+      "reasons": [
+        "INVALID_MEMBER_ID"
+      ]
+    }
+  }
+]

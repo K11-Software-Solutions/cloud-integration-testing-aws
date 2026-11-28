@@ -1,0 +1,1 @@
+[{"values":["localstack"],"name":"Target"},{"values":["clean"],"name":"Mode"},{"values":["none"],"name":"Defects"},{"values":["localstack/localstack:4.14.0"],"name":"LocalStack_image"},{"values":["3.11.18"],"name":"Python"}]
