@@ -208,6 +208,15 @@ Real runs on Windows 11, Docker 28.1, Python 3.11, boto3 1.44.13, LocalStack 4.1
 - Wall times are laptop timings, dominated by deliberate waits (the 30-second SQS visibility timeout between retries).
 - **Not run:** anything on a real AWS account ([tutorial 11](docs/tutorials/11-non-functional-on-real-aws.md) is an outline): performance, autoscaling, real throttling, IAM enforcement, X-Ray, CloudWatch alarms. IAM is covered by static policy checks only, because the free LocalStack image does not enforce IAM. Nothing was run on a real Azure subscription or on Google Cloud: the Azure version runs on local emulators ([Azure version](#azure-version)), its real-Azure chapter is an outline, and the GCP adapters are sketches.
 
+## Pro edition
+
+This repository is free (MIT) and stays that way. A paid **Pro edition** adds:
+
+- the **Google Cloud** version of the claims lab (Pub/Sub push and dead-letter topics, Cloud Run functions, Firestore, Secret Manager, Terraform), on local emulators, with 70 tests and its own PDF manual;
+- a **graded hidden-defect challenge**: you get a feature as a written spec, write the tests, and a grader runs them against ten builds that each hide a defect. Catch 7 of 10 with no false alarms to earn a certificate with a verification id.
+
+Coming next: a Kubernetes edition (Kafka or Redpanda, MinIO and Postgres, fully local). To get access, or for team workshops, contact [K11 Software Solutions](https://github.com/K11-Software-Solutions).
+
 ## About
 
 Created by **Kavita Jadhav**, Founder & CEO of [K11 Software Solutions](https://github.com/K11-Software-Solutions) (K11 Tech Lab). Companion repos: [etl-elt-data-pipeline-testing](https://github.com/K11-Software-Solutions/etl-elt-data-pipeline-testing), [responsible-ai-bedrock-testing](https://github.com/K11-Software-Solutions/responsible-ai-bedrock-testing), [jmeter-performance-and-load-testing](https://github.com/K11-Software-Solutions/jmeter-performance-and-load-testing) and [k6-performance-and-load-testing](https://github.com/K11-Software-Solutions/k6-performance-and-load-testing).
