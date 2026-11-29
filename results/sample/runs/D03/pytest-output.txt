@@ -1,11 +1,11 @@
-$ python -m pytest -p no:cacheprovider -rfE --tb=short -v --mode defects --junitxml C:\Users\kavit\OneDrive\Documents\automation\k11-tech\cloud-integration-testing-aws\results\sample\runs\D03\junit.xml --html C:\Users\kavit\OneDrive\Documents\automation\k11-tech\cloud-integration-testing-aws\results\sample\runs\D03\report.html --self-contained-html --defects D03
+$ python -m pytest -p no:cacheprovider -rfE --tb=short -v --mode defects --junitxml results\sample\runs\D03\junit.xml --html results\sample\runs\D03\report.html --self-contained-html --defects D03
 # started 2026-11-28T18:42:36Z, exit code 1, 208 s
 
 ============================= test session starts =============================
-platform win32 -- Python 3.11.0, pytest-8.4.2, pluggy-1.6.0 -- C:\Users\kavit\AppData\Local\Programs\Python\Python311\python.exe
+platform win32 -- Python 3.11.0, pytest-8.4.2, pluggy-1.6.0 -- ~\AppData\Local\Programs\Python\Python311\python.exe
 metadata: {'Python': '3.11.0', 'Platform': 'Windows-10-10.0.26300-SP0', 'Packages': {'pytest': '8.4.2', 'pluggy': '1.6.0'}, 'Plugins': {'allure-pytest': '2.15.3', 'anyio': '4.11.0', 'deepeval': '3.7.8', 'langsmith': '0.8.9', 'asyncio': '1.3.0', 'base-url': '2.1.0', 'html': '4.1.1', 'json-report': '1.5.0', 'metadata': '3.1.1', 'repeat': '0.9.4', 'rerunfailures': '12.0', 'timeout': '2.4.0', 'respx': '0.23.1'}, 'JAVA_HOME': 'C:\\Program Files\\Java\\jdk-21', 'Target': 'localstack', 'Mode': 'defects', 'Defects': 'D03', 'LocalStack image': 'localstack/localstack:4.14.0', 'Base URL': ''}
 cloud lab: target=localstack mode=defects defects=D03
-rootdir: C:\Users\kavit\OneDrive\Documents\automation\k11-tech\cloud-integration-testing-aws
+rootdir: .
 configfile: pytest.ini
 testpaths: tests
 plugins: allure-pytest-2.15.3, anyio-4.11.0, deepeval-3.7.8, langsmith-0.8.9, asyncio-1.3.0, base-url-2.1.0, html-4.1.1, json-report-1.5.0, metadata-3.1.1, repeat-0.9.4, rerunfailures-12.0, timeout-2.4.0, respx-0.23.1
@@ -120,8 +120,8 @@ E     ?                                                                         
 E       {"ts": "2026-11-28T18:43:36.607+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "correlation_id": "corr-bf1897916bbb4fe4bd7d3e81ad75bc36", "batch_id": "641968-e2e", "attempt": 1, "record": {"claim_id": "CLM-82866478", "member_id": "M9450720"...
 E     
 E     ...Full output truncated (2 lines hidden), use '-vv' to show)
-- generated xml file: C:\Users\kavit\OneDrive\Documents\automation\k11-tech\cloud-integration-testing-aws\results\sample\runs\D03\junit.xml -
-- Generated html report: file:///C:/Users/kavit/OneDrive/Documents/automation/k11-tech/cloud-integration-testing-aws/results/sample/runs/D03/report.html -
+- generated xml file: results\sample\runs\D03\junit.xml -
+- Generated html report: results/sample/runs/D03/report.html -
 =========================== short test summary info ===========================
 FAILED tests/test_11_phi_in_logs.py::test_no_member_name_or_date_of_birth_in_any_log
 FAILED tests/test_11_phi_in_logs.py::test_rejected_rows_are_logged_without_phi

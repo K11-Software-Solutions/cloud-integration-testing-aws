@@ -2,7 +2,7 @@
 
 > **Goal:** explain the same system and the same tests on Azure and on Google Cloud, so the skills transfer and an interviewer on a different cloud hears that you know the equivalents.
 >
-> **Status:** this chapter is a mapping. The Azure and GCP adapters in `cloudtest/azure` and `cloudtest/gcp` are sketches that raise `NotImplementedError`; nothing in this repository was run on Azure or Google Cloud.
+> **Status:** this chapter is a mapping. **Azure has since been built**: the Azure version of the lab runs on local emulators with its own suite (`azure_tests/`) and its own manual (`docs/azure/`, and the PDF `docs/Cloud_Integration_Testing_Azure_Manual.pdf`). The GCP adapters in `cloudtest/gcp` are still sketches that raise `NotImplementedError`. Nothing in this repository was run on a real Azure or Google Cloud account.
 
 ## Services
 
@@ -41,7 +41,7 @@
 
 ## How the test layer carries over
 
-Because the tests use the five ports from `cloudtest/ports.py`, an Azure run needs four adapter classes, sketched in `cloudtest/azure/__init__.py`:
+Because the tests use the five ports from `cloudtest/ports.py`, an Azure run needs four adapter classes. They are now implemented in `cloudtest/azure/__init__.py`:
 
 ```python
 class BlobStore:            # ObjectStore    -> azure-storage-blob: upload_blob / download_blob
@@ -50,7 +50,9 @@ class CosmosTable:          # KeyValueTable  -> azure-cosmos: read_item / query_
 class LogAnalyticsSearch:   # LogSearch      -> azure-monitor-query: LogsQueryClient.query_workspace (KQL)
 ```
 
-and the same for GCP (`GcsStore`, `PubSubSubscription`, `FirestoreTable`, `CloudLoggingSearch`). The test files, the waits and the oracle would stay the same. The deployment (Bicep or Terraform) and the function code would be new.
+and the same for GCP (`GcsStore`, `PubSubSubscription`, `FirestoreTable`, `CloudLoggingSearch`). The deployment (Bicep or Terraform) and the function code are new.
+
+What building the Azure version actually showed: the waits, the oracle and most assertions carried over unchanged, but the test files did not carry over untouched. Event and message shapes differ (an Event Grid event is not an S3 event; a Service Bus message is not an SNS envelope), settings tests are per cloud, and IAM checks became RBAC checks. Three behaviour differences even changed the application code: Azure blob ETags change on every write, Service Bus redelivers at once instead of after a visibility timeout, and Cosmos DB has no cross-partition batch write. The Azure manual's chapter 00 has the full list.
 
 Two cloud differences that change test **design**, not just adapters:
 

@@ -1,0 +1,267 @@
+WEBSITES_INCLUDE_CLOUD_CERTS is not set to true.
+
+MS_FUNCTION_LOGS 4,,mesh-placeholder,,RuntimeVersionInventory,Functions.Linux.RuntimeInventory,"runtime=python;actualVersion=3.12.16;probeStatus=success","Runtime version inventory.",4.1055.300.9,2026-11-29T01:41:42.901Z,,"",,,,,,
+info: Function.validator[1]
+      Executing 'Functions.validator' (Reason='(null)', Id=91448682-536b-45e3-a511-c4c916885cc1)
+info: Function.validator[1]
+      Executing 'Functions.validator' (Reason='(null)', Id=de0da188-526b-4354-8bbc-31a660964525)
+info: Function.validator[1]
+      Executing 'Functions.validator' (Reason='(null)', Id=f60e0bef-7a6e-4dba-8890-b57dc04eefa8)
+info: Function.validator[1]
+      Executing 'Functions.validator' (Reason='(null)', Id=916c5e32-6811-40d6-b812-0f9848aabe85)
+info: Function.validator[0]
+      Trigger Details: MessageId: 12502727-fd0f-489b-ab86-ab1f06859416, SequenceNumber: 3, DeliveryCount: 1, EnqueuedTimeUtc: 2026-11-29T01:41:48.2420000+00:00, LockedUntilUtc: 2026-11-29T01:42:18.2530000+00:00, SessionId: (null)
+info: Function.validator[0]
+      Trigger Details: MessageId: 69cc4d50-851a-469c-846d-24b7eddf0e59, SequenceNumber: 1, DeliveryCount: 1, EnqueuedTimeUtc: 2026-11-29T01:41:48.1100000+00:00, LockedUntilUtc: 2026-11-29T01:42:18.2380000+00:00, SessionId: (null)
+info: Function.validator[0]
+      Trigger Details: MessageId: fbe52fdc-c6f0-45b4-92e5-41d227ba64ba, SequenceNumber: 4, DeliveryCount: 1, EnqueuedTimeUtc: 2026-11-29T01:41:48.2500000+00:00, LockedUntilUtc: 2026-11-29T01:42:18.2570000+00:00, SessionId: (null)
+info: Function.validator[0]
+      Trigger Details: MessageId: 94e57eb6-90c8-4a75-aff6-4d68a940b4d5, SequenceNumber: 2, DeliveryCount: 1, EnqueuedTimeUtc: 2026-11-29T01:41:48.2330000+00:00, LockedUntilUtc: 2026-11-29T01:42:18.2530000+00:00, SessionId: (null)
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T01:41:48.657+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "e22977-poison-not-utf8", "attempt": 1, "container": "inbound", "blob": "e22977-poison-not-utf8.csv", "size_bytes": 33}
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T01:41:48.656+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "e22977-e2e", "attempt": 1, "container": "inbound", "blob": "e22977-e2e.csv", "size_bytes": 2282}
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T01:41:48.659+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "e22977-poison-missing-columns", "attempt": 1, "container": "inbound", "blob": "e22977-poison-missing-columns.csv", "size_bytes": 37}
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T01:41:48.661+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "e22977-timeout-first-attempt", "attempt": 1, "container": "inbound", "blob": "e22977-timeout-first-attempt.csv", "size_bytes": 448}
+warn: Function.validator.User[0]
+      {"ts": "2026-11-29T01:41:48.748+00:00", "level": "WARNING", "function": "validator", "message": "chaos: sleeping past the function timeout on purpose", "batch_id": "e22977-timeout-first-attempt", "attempt": 1}
+fail: Function.validator.User[0]
+      {"ts": "2026-11-29T01:41:48.754+00:00", "level": "ERROR", "function": "validator", "message": "file failed, Service Bus will retry it", "batch_id": "e22977-poison-missing-columns", "attempt": 1, "error_type": "PoisonFile", "error": "required column(s) missing: claim_id, member_name, member_dob, provider_id, service_date, place_of_service, procedure_code"}
+fail: Function.validator.User[0]
+      {"ts": "2026-11-29T01:41:48.755+00:00", "level": "ERROR", "function": "validator", "message": "file failed, Service Bus will retry it", "batch_id": "e22977-poison-not-utf8", "attempt": 1, "error_type": "PoisonFile", "error": "file is not UTF-8 text (invalid start byte at byte 0)"}
+info: Function.validator[2]
+      Executed 'Functions.validator' (Succeeded, Id=91448682-536b-45e3-a511-c4c916885cc1, Duration=462ms)
+info: Function.validator[2]
+      Executed 'Functions.validator' (Succeeded, Id=916c5e32-6811-40d6-b812-0f9848aabe85, Duration=462ms)
+info: Function.validator[1]
+      Executing 'Functions.validator' (Reason='(null)', Id=d028af93-ab73-4c2d-9d92-3562af69a471)
+info: Function.validator[0]
+      Trigger Details: MessageId: c2affb68-2bda-42a3-86b5-73e3cafeb532, SequenceNumber: 5, DeliveryCount: 1, EnqueuedTimeUtc: 2026-11-29T01:41:48.2580000+00:00, LockedUntilUtc: 2026-11-29T01:42:18.9200000+00:00, SessionId: (null)
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T01:41:48.928+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "e22977-transient-failure", "attempt": 1, "container": "inbound", "blob": "e22977-transient-failure.csv", "size_bytes": 445}
+warn: Function.validator.User[0]
+      {"ts": "2026-11-29T01:41:48.933+00:00", "level": "WARNING", "function": "validator", "message": "chaos: failing the first attempt on purpose", "batch_id": "e22977-transient-failure", "attempt": 1}
+fail: Function.validator.User[0]
+      {"ts": "2026-11-29T01:41:48.933+00:00", "level": "ERROR", "function": "validator", "message": "file failed, Service Bus will retry it", "batch_id": "e22977-transient-failure", "attempt": 1, "error_type": "RuntimeError", "error": "chaos: simulated downstream failure on attempt 1"}
+info: Function.validator[2]
+      Executed 'Functions.validator' (Succeeded, Id=d028af93-ab73-4c2d-9d92-3562af69a471, Duration=14ms)
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T01:41:48.951+00:00", "level": "INFO", "function": "validator", "message": "claims written", "batch_id": "e22977-e2e", "attempt": 1, "loaded": 20}
+warn: Function.validator.User[0]
+      {"ts": "2026-11-29T01:41:49.471+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "batch_id": "e22977-e2e", "attempt": 1, "record": {"claim_id": "CLM-52054626", "member_id": "M6995453", "member_name": "Taylor Stubbins", "member_dob": "1976-12-04", "provider_id": "P23707", "service_date": "2026-12-28", "place_of_service": "11", "procedure_code": "47763", "paid_amount": "126.99"}, "reasons": ["SERVICE_DATE_IN_FUTURE"]}
+warn: Function.validator.User[0]
+      {"ts": "2026-11-29T01:41:49.479+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "batch_id": "e22977-e2e", "attempt": 1, "record": {"claim_id": "CLM-38839150", "member_id": "M7251853", "member_name": "Riley Testwell", "member_dob": "2014-02-07", "provider_id": "P85198", "service_date": "2026-08-25", "place_of_service": "99", "procedure_code": "15710", "paid_amount": "2444.26"}, "reasons": ["UNKNOWN_PLACE_OF_SERVICE"]}
+warn: Function.validator.User[0]
+      {"ts": "2026-11-29T01:41:49.485+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "batch_id": "e22977-e2e", "attempt": 1, "record": {"claim_id": "CLM-43465332", "member_id": "M7562256", "member_name": "Jordan Labfield", "member_dob": "1978-10-04", "provider_id": "", "service_date": "2026-10-07", "place_of_service": "22", "procedure_code": "33534", "paid_amount": "1411.79"}, "reasons": ["INVALID_PROVIDER_ID"]}
+warn: Function.validator.User[0]
+      {"ts": "2026-11-29T01:41:49.492+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "batch_id": "e22977-e2e", "attempt": 1, "record": {"claim_id": "CLM-76058696", "member_id": "X9065449", "member_name": "Morgan Fakeworth", "member_dob": "1993-03-15", "provider_id": "P41030", "service_date": "2026-09-06", "place_of_service": "22", "procedure_code": "82652", "paid_amount": "1731.03"}, "reasons": ["INVALID_MEMBER_ID"]}
+warn: Function.validator.User[0]
+      {"ts": "2026-11-29T01:41:49.500+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "batch_id": "e22977-e2e", "attempt": 1, "record": {"claim_id": "CLM-01582975", "member_id": "M4673000", "member_name": "Riley Labfield", "member_dob": "1975-07-15", "provider_id": "P48118", "service_date": "2026-08-29", "place_of_service": "22", "procedure_code": "79788", "paid_amount": "10.005"}, "reasons": ["PAID_AMOUNT_MORE_THAN_2_DECIMALS"]}
+warn: Function.validator.User[0]
+      {"ts": "2026-11-29T01:41:49.506+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "batch_id": "e22977-e2e", "attempt": 1, "record": {"claim_id": "CLM-44322302", "member_id": "M3542049", "member_name": "Reese Fakeworth", "member_dob": "1983-03-18", "provider_id": "P59497", "service_date": "2026-11-09", "place_of_service": "23", "procedure_code": "26788", "paid_amount": "-12.50"}, "reasons": ["PAID_AMOUNT_OUT_OF_RANGE"]}
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T01:41:51.022+00:00", "level": "INFO", "function": "validator", "message": "load complete", "batch_id": "e22977-e2e", "attempt": 1, "received": 26, "loaded": 26, "rejected": 6}
+info: Function.validator[2]
+      Executed 'Functions.validator' (Succeeded, Id=de0da188-526b-4354-8bbc-31a660964525, Duration=2711ms)
+info: Function.claims_api[1]
+      Executing 'Functions.claims_api' (Reason='This function was programmatically called via the host APIs.', Id=e4666cd0-fd5b-4dff-b568-55fce04fb38d)
+info: Function.claims_api.User[0]
+      {"ts": "2026-11-29T01:41:54.387+00:00", "level": "INFO", "function": "api", "message": "claim returned", "claim_id": "CLM-17852450"}
+info: Function.claims_api[2]
+      Executed 'Functions.claims_api' (Succeeded, Id=e4666cd0-fd5b-4dff-b568-55fce04fb38d, Duration=20ms)
+info: Function.claims_api[1]
+      Executing 'Functions.claims_api' (Reason='This function was programmatically called via the host APIs.', Id=baf56534-c0ed-4968-88b9-88fabac25c54)
+info: Function.claims_api.User[0]
+      {"ts": "2026-11-29T01:41:54.420+00:00", "level": "INFO", "function": "api", "message": "claim returned", "claim_id": "CLM-07493870"}
+info: Function.claims_api[2]
+      Executed 'Functions.claims_api' (Succeeded, Id=baf56534-c0ed-4968-88b9-88fabac25c54, Duration=8ms)
+info: Function.claims_api[1]
+      Executing 'Functions.claims_api' (Reason='This function was programmatically called via the host APIs.', Id=d931392e-44c6-4d51-b7d3-25c9b0e2bf64)
+warn: Function.claims_api.User[0]
+      {"ts": "2026-11-29T01:41:54.612+00:00", "level": "WARNING", "function": "api", "message": "request rejected: missing or wrong API key", "path": "/claims/CLM-17852450"}
+info: Function.claims_api[2]
+      Executed 'Functions.claims_api' (Succeeded, Id=d931392e-44c6-4d51-b7d3-25c9b0e2bf64, Duration=3ms)
+info: Function.claims_api[1]
+      Executing 'Functions.claims_api' (Reason='This function was programmatically called via the host APIs.', Id=1128e9ef-d1a4-45e3-8187-433b1cd06b03)
+warn: Function.claims_api.User[0]
+      {"ts": "2026-11-29T01:41:54.621+00:00", "level": "WARNING", "function": "api", "message": "request rejected: missing or wrong API key", "path": "/claims/CLM-17852450"}
+info: Function.claims_api[2]
+      Executed 'Functions.claims_api' (Succeeded, Id=1128e9ef-d1a4-45e3-8187-433b1cd06b03, Duration=2ms)
+info: Function.claims_api[1]
+      Executing 'Functions.claims_api' (Reason='This function was programmatically called via the host APIs.', Id=aa96c79d-7ced-4aa5-8450-18c8506d93db)
+info: Function.claims_api.User[0]
+      {"ts": "2026-11-29T01:41:54.634+00:00", "level": "INFO", "function": "api", "message": "claim not found", "claim_id": "CLM-00000000"}
+info: Function.claims_api[2]
+      Executed 'Functions.claims_api' (Succeeded, Id=aa96c79d-7ced-4aa5-8450-18c8506d93db, Duration=7ms)
+info: Function.claims_api[1]
+      Executing 'Functions.claims_api' (Reason='This function was programmatically called via the host APIs.', Id=e58057b7-d45a-47ff-a9ac-70eee6abcacf)
+info: Function.claims_api.User[0]
+      {"ts": "2026-11-29T01:41:54.648+00:00", "level": "INFO", "function": "api", "message": "claim not found", "claim_id": "CLM-76058696"}
+info: Function.claims_api[2]
+      Executed 'Functions.claims_api' (Succeeded, Id=e58057b7-d45a-47ff-a9ac-70eee6abcacf, Duration=8ms)
+info: Function.claims_api[1]
+      Executing 'Functions.claims_api' (Reason='This function was programmatically called via the host APIs.', Id=88dfdf37-bc3c-4149-812c-a7de827cf0a2)
+info: Function.claims_api.User[0]
+      {"ts": "2026-11-29T01:41:54.671+00:00", "level": "INFO", "function": "api", "message": "batch returned", "batch_id": "e22977-e2e"}
+info: Function.claims_api[2]
+      Executed 'Functions.claims_api' (Succeeded, Id=88dfdf37-bc3c-4149-812c-a7de827cf0a2, Duration=16ms)
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T01:42:28.782+00:00", "level": "INFO", "function": "validator", "message": "claims written", "batch_id": "e22977-timeout-first-attempt", "attempt": 1, "loaded": 4}
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T01:42:29.797+00:00", "level": "INFO", "function": "validator", "message": "load complete", "batch_id": "e22977-timeout-first-attempt", "attempt": 1, "received": 4, "loaded": 4, "rejected": 0}
+info: Function.validator[2]
+      Executed 'Functions.validator' (Succeeded, Id=f60e0bef-7a6e-4dba-8890-b57dc04eefa8, Duration=41486ms)
+fail: Azure.Messaging.ServiceBus[18]
+      intake-62845bae-0b6e-48ab-87d6-e4826c8cf502-Receiver: CompleteAsync Exception: Azure.Messaging.ServiceBus.ServiceBusException: The lock supplied is invalid. Either the lock expired, or the message has already been removed from the queue. For more information please see https://aka.ms/ServiceBusExceptions . Reference:37c9f318-47b8-4278-9c59-24727d0585c5, TrackingId:04fa4799000000010000001e6b0b82db_G0_B0, SystemTracker:gi::G0:24:amqp://servicebus/-f160948c;0:5:6:source(address:/intake,filter:[]), bi::in-connection25(G0-26)::session28::link30, Timestamp:2026-11-29T01:42:30 (MessageLockLost). For troubleshooting information, see https://aka.ms/azsdk/net/servicebus/exceptions/troubleshoot.
+         at Azure.Messaging.ServiceBus.Amqp.AmqpReceiver.DisposeMessageAsync(Guid lockToken, Outcome outcome, DispositionStatus disposition, TimeSpan timeout, IDictionary`2 propertiesToModify, String deadLetterReason, String deadLetterDescription)
+         at Azure.Messaging.ServiceBus.Amqp.AmqpReceiver.CompleteInternalAsync(Guid lockToken, TimeSpan timeout)
+         at Azure.Messaging.ServiceBus.Amqp.AmqpReceiver.<>c.<<CompleteAsync>b__47_0>d.MoveNext()
+      --- End of stack trace from previous location ---
+         at Azure.Messaging.ServiceBus.ServiceBusRetryPolicy.<>c__23`1.<<RunOperation>b__23_0>d.MoveNext()
+      --- End of stack trace from previous location ---
+         at Azure.Messaging.ServiceBus.ServiceBusRetryPolicy.RunOperation[T1,TResult](Func`4 operation, T1 t1, TransportConnectionScope scope, CancellationToken cancellationToken, Boolean logTimeoutRetriesAsVerbose)
+         at Azure.Messaging.ServiceBus.ServiceBusRetryPolicy.RunOperation[T1,TResult](Func`4 operation, T1 t1, TransportConnectionScope scope, CancellationToken cancellationToken, Boolean logTimeoutRetriesAsVerbose)
+         at Azure.Messaging.ServiceBus.ServiceBusRetryPolicy.RunOperation[T1](Func`4 operation, T1 t1, TransportConnectionScope scope, CancellationToken cancellationToken)
+         at Azure.Messaging.ServiceBus.Amqp.AmqpReceiver.CompleteAsync(Guid lockToken, CancellationToken cancellationToken)
+         at Azure.Messaging.ServiceBus.ServiceBusReceiver.CompleteMessageAsync(ServiceBusReceivedMessage message, CancellationToken cancellationToken). LockToken = c715dde6-db6a-4fda-9ee8-3dd084babbbb
+fail: Microsoft.Azure.WebJobs.ServiceBus.Listeners.ServiceBusListener[0]
+      Message processing error (Action=Complete, EntityPath=intake, Endpoint=servicebus)
+      Azure.Messaging.ServiceBus.ServiceBusException: The lock supplied is invalid. Either the lock expired, or the message has already been removed from the queue. For more information please see https://aka.ms/ServiceBusExceptions . Reference:37c9f318-47b8-4278-9c59-24727d0585c5, TrackingId:04fa4799000000010000001e6b0b82db_G0_B0, SystemTracker:gi::G0:24:amqp://servicebus/-f160948c;0:5:6:source(address:/intake,filter:[]), bi::in-connection25(G0-26)::session28::link30, Timestamp:2026-11-29T01:42:30 (MessageLockLost). For troubleshooting information, see https://aka.ms/azsdk/net/servicebus/exceptions/troubleshoot.
+         at Azure.Messaging.ServiceBus.Amqp.AmqpReceiver.DisposeMessageAsync(Guid lockToken, Outcome outcome, DispositionStatus disposition, TimeSpan timeout, IDictionary`2 propertiesToModify, String deadLetterReason, String deadLetterDescription)
+         at Azure.Messaging.ServiceBus.Amqp.AmqpReceiver.CompleteInternalAsync(Guid lockToken, TimeSpan timeout)
+         at Azure.Messaging.ServiceBus.Amqp.AmqpReceiver.<>c.<<CompleteAsync>b__47_0>d.MoveNext()
+      --- End of stack trace from previous location ---
+         at Azure.Messaging.ServiceBus.ServiceBusRetryPolicy.<>c__23`1.<<RunOperation>b__23_0>d.MoveNext()
+      --- End of stack trace from previous location ---
+         at Azure.Messaging.ServiceBus.ServiceBusRetryPolicy.RunOperation[T1,TResult](Func`4 operation, T1 t1, TransportConnectionScope scope, CancellationToken cancellationToken, Boolean logTimeoutRetriesAsVerbose)
+         at Azure.Messaging.ServiceBus.ServiceBusRetryPolicy.RunOperation[T1,TResult](Func`4 operation, T1 t1, TransportConnectionScope scope, CancellationToken cancellationToken, Boolean logTimeoutRetriesAsVerbose)
+         at Azure.Messaging.ServiceBus.ServiceBusRetryPolicy.RunOperation[T1](Func`4 operation, T1 t1, TransportConnectionScope scope, CancellationToken cancellationToken)
+         at Azure.Messaging.ServiceBus.Amqp.AmqpReceiver.CompleteAsync(Guid lockToken, CancellationToken cancellationToken)
+         at Azure.Messaging.ServiceBus.ServiceBusReceiver.CompleteMessageAsync(ServiceBusReceivedMessage message, CancellationToken cancellationToken)
+         at Azure.Messaging.ServiceBus.ReceiverManager.ProcessOneMessage(ServiceBusReceivedMessage triggerMessage, CancellationToken cancellationToken)
+info: Function.claims_api[1]
+      Executing 'Functions.claims_api' (Reason='This function was programmatically called via the host APIs.', Id=8b2095dc-a532-433b-b88e-10db046c72bb)
+info: Function.claims_api.User[0]
+      {"ts": "2026-11-29T01:42:56.903+00:00", "level": "INFO", "function": "api", "message": "claim returned", "claim_id": "CLM-17852450"}
+info: Function.claims_api[2]
+      Executed 'Functions.claims_api' (Succeeded, Id=8b2095dc-a532-433b-b88e-10db046c72bb, Duration=7ms)
+info: Function.validator[1]
+      Executing 'Functions.validator' (Reason='(null)', Id=218da2ad-9c11-4622-a713-636de41cda90)
+info: Function.validator[0]
+      Trigger Details: MessageId: e354d264-b00f-4555-aa62-fb3efeb94e16, SequenceNumber: 6, DeliveryCount: 1, EnqueuedTimeUtc: 2026-11-29T01:43:27.8420000+00:00, LockedUntilUtc: 2026-11-29T01:43:57.8710000+00:00, SessionId: (null)
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T01:43:27.885+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "e22977-duplicate-event", "attempt": 1, "container": "inbound", "blob": "e22977-duplicate-event.csv", "size_bytes": 782}
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T01:43:27.932+00:00", "level": "INFO", "function": "validator", "message": "claims written", "batch_id": "e22977-duplicate-event", "attempt": 1, "loaded": 6}
+warn: Function.validator.User[0]
+      {"ts": "2026-11-29T01:43:28.404+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "batch_id": "e22977-duplicate-event", "attempt": 1, "record": {"claim_id": "CLM-40307546", "member_id": "X5335216", "member_name": "Jordan Synthby", "member_dob": "2007-04-07", "provider_id": "P40834", "service_date": "2026-09-07", "place_of_service": "11", "procedure_code": "64442", "paid_amount": "1392.66"}, "reasons": ["INVALID_MEMBER_ID"]}
+warn: Function.validator.User[0]
+      {"ts": "2026-11-29T01:43:28.412+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "batch_id": "e22977-duplicate-event", "attempt": 1, "record": {"claim_id": "CLM-31336377", "member_id": "M6981477", "member_name": "Rowan Samplesson", "member_dob": "1972-07-21", "provider_id": "P77073", "service_date": "2026-09-07", "place_of_service": "99", "procedure_code": "53646", "paid_amount": "3067.36"}, "reasons": ["UNKNOWN_PLACE_OF_SERVICE"]}
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T01:43:29.948+00:00", "level": "INFO", "function": "validator", "message": "load complete", "batch_id": "e22977-duplicate-event", "attempt": 1, "received": 8, "loaded": 8, "rejected": 2}
+info: Function.validator[2]
+      Executed 'Functions.validator' (Succeeded, Id=218da2ad-9c11-4622-a713-636de41cda90, Duration=2077ms)
+info: Function.validator[1]
+      Executing 'Functions.validator' (Reason='(null)', Id=54889cd8-32a3-4e0a-9f38-296cd41dc5a1)
+info: Function.validator[0]
+      Trigger Details: MessageId: 2649b63f-5d51-4d1c-b3ef-bb9450d77078, SequenceNumber: 7, DeliveryCount: 1, EnqueuedTimeUtc: 2026-11-29T01:43:32.0380000+00:00, LockedUntilUtc: 2026-11-29T01:44:02.0650000+00:00, SessionId: (null)
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T01:43:32.074+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "e22977-duplicate-event", "attempt": 1, "container": "inbound", "blob": "e22977-duplicate-event.csv", "size_bytes": 782}
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T01:43:32.121+00:00", "level": "INFO", "function": "validator", "message": "claims written", "batch_id": "e22977-duplicate-event", "attempt": 1, "loaded": 6}
+warn: Function.validator.User[0]
+      {"ts": "2026-11-29T01:43:32.609+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "batch_id": "e22977-duplicate-event", "attempt": 1, "record": {"claim_id": "CLM-40307546", "member_id": "X5335216", "member_name": "Jordan Synthby", "member_dob": "2007-04-07", "provider_id": "P40834", "service_date": "2026-09-07", "place_of_service": "11", "procedure_code": "64442", "paid_amount": "1392.66"}, "reasons": ["INVALID_MEMBER_ID"]}
+warn: Function.validator.User[0]
+      {"ts": "2026-11-29T01:43:32.617+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "batch_id": "e22977-duplicate-event", "attempt": 1, "record": {"claim_id": "CLM-31336377", "member_id": "M6981477", "member_name": "Rowan Samplesson", "member_dob": "1972-07-21", "provider_id": "P77073", "service_date": "2026-09-07", "place_of_service": "99", "procedure_code": "53646", "paid_amount": "3067.36"}, "reasons": ["UNKNOWN_PLACE_OF_SERVICE"]}
+info: Function.validator[1]
+      Executing 'Functions.validator' (Reason='(null)', Id=0430edc3-a829-453d-b222-a5c3b6632ad6)
+info: Function.validator[0]
+      Trigger Details: MessageId: 1801e533-01ae-4ada-aed1-ee773164fc8c, SequenceNumber: 8, DeliveryCount: 1, EnqueuedTimeUtc: 2026-11-29T01:43:33.0640000+00:00, LockedUntilUtc: 2026-11-29T01:44:03.0890000+00:00, SessionId: (null)
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T01:43:33.097+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "e22977-duplicate-event", "attempt": 1, "container": "inbound", "blob": "e22977-duplicate-event.csv", "size_bytes": 782}
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T01:43:33.149+00:00", "level": "INFO", "function": "validator", "message": "claims written", "batch_id": "e22977-duplicate-event", "attempt": 1, "loaded": 6}
+warn: Function.validator.User[0]
+      {"ts": "2026-11-29T01:43:33.616+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "batch_id": "e22977-duplicate-event", "attempt": 1, "record": {"claim_id": "CLM-40307546", "member_id": "X5335216", "member_name": "Jordan Synthby", "member_dob": "2007-04-07", "provider_id": "P40834", "service_date": "2026-09-07", "place_of_service": "11", "procedure_code": "64442", "paid_amount": "1392.66"}, "reasons": ["INVALID_MEMBER_ID"]}
+warn: Function.validator.User[0]
+      {"ts": "2026-11-29T01:43:33.624+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "batch_id": "e22977-duplicate-event", "attempt": 1, "record": {"claim_id": "CLM-31336377", "member_id": "M6981477", "member_name": "Rowan Samplesson", "member_dob": "1972-07-21", "provider_id": "P77073", "service_date": "2026-09-07", "place_of_service": "99", "procedure_code": "53646", "paid_amount": "3067.36"}, "reasons": ["UNKNOWN_PLACE_OF_SERVICE"]}
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T01:43:34.142+00:00", "level": "INFO", "function": "validator", "message": "load complete", "batch_id": "e22977-duplicate-event", "attempt": 1, "received": 8, "loaded": 8, "rejected": 2}
+info: Function.validator[2]
+      Executed 'Functions.validator' (Succeeded, Id=54889cd8-32a3-4e0a-9f38-296cd41dc5a1, Duration=2076ms)
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T01:43:35.168+00:00", "level": "INFO", "function": "validator", "message": "load complete", "batch_id": "e22977-duplicate-event", "attempt": 1, "received": 8, "loaded": 8, "rejected": 2}
+info: Function.validator[2]
+      Executed 'Functions.validator' (Succeeded, Id=0430edc3-a829-453d-b222-a5c3b6632ad6, Duration=2079ms)
+info: Function.validator[1]
+      Executing 'Functions.validator' (Reason='(null)', Id=bb3ed740-3e04-4694-809e-a82a8f2ccadd)
+info: Function.validator[0]
+      Trigger Details: MessageId: a88e1958-813a-4560-aede-595725e43281, SequenceNumber: 9, DeliveryCount: 1, EnqueuedTimeUtc: 2026-11-29T01:43:38.9400000+00:00, LockedUntilUtc: 2026-11-29T01:44:08.9670000+00:00, SessionId: (null)
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T01:43:38.974+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "e22977-same-file-twice", "attempt": 1, "container": "inbound", "blob": "e22977-same-file-twice.csv", "size_bytes": 613}
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T01:43:39.023+00:00", "level": "INFO", "function": "validator", "message": "claims written", "batch_id": "e22977-same-file-twice", "attempt": 1, "loaded": 5}
+warn: Function.validator.User[0]
+      {"ts": "2026-11-29T01:43:39.511+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "batch_id": "e22977-same-file-twice", "attempt": 1, "record": {"claim_id": "CLM-93283385", "member_id": "X8377001", "member_name": "Hayden Demoford", "member_dob": "1953-05-03", "provider_id": "P56360", "service_date": "2026-11-20", "place_of_service": "22", "procedure_code": "37810", "paid_amount": "3008.80"}, "reasons": ["INVALID_MEMBER_ID"]}
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T01:43:41.041+00:00", "level": "INFO", "function": "validator", "message": "load complete", "batch_id": "e22977-same-file-twice", "attempt": 1, "received": 6, "loaded": 6, "rejected": 1}
+info: Function.validator[2]
+      Executed 'Functions.validator' (Succeeded, Id=bb3ed740-3e04-4694-809e-a82a8f2ccadd, Duration=2075ms)
+info: Function.validator[1]
+      Executing 'Functions.validator' (Reason='(null)', Id=a04d9d07-8bab-4b7d-9c83-e2a7b551ab1c)
+info: Function.validator[0]
+      Trigger Details: MessageId: a486c64a-b7f2-4573-98fc-4eec83be0280, SequenceNumber: 10, DeliveryCount: 1, EnqueuedTimeUtc: 2026-11-29T01:43:42.9920000+00:00, LockedUntilUtc: 2026-11-29T01:44:13.0040000+00:00, SessionId: (null)
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T01:43:43.011+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "e22977-same-file-twice", "attempt": 1, "container": "inbound", "blob": "e22977-same-file-twice.csv", "size_bytes": 613}
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T01:43:43.059+00:00", "level": "INFO", "function": "validator", "message": "claims written", "batch_id": "e22977-same-file-twice", "attempt": 1, "loaded": 5}
+warn: Function.validator.User[0]
+      {"ts": "2026-11-29T01:43:43.527+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "batch_id": "e22977-same-file-twice", "attempt": 1, "record": {"claim_id": "CLM-93283385", "member_id": "X8377001", "member_name": "Hayden Demoford", "member_dob": "1953-05-03", "provider_id": "P56360", "service_date": "2026-11-20", "place_of_service": "22", "procedure_code": "37810", "paid_amount": "3008.80"}, "reasons": ["INVALID_MEMBER_ID"]}
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T01:43:45.079+00:00", "level": "INFO", "function": "validator", "message": "load complete", "batch_id": "e22977-same-file-twice", "attempt": 1, "received": 6, "loaded": 6, "rejected": 1}
+info: Function.validator[2]
+      Executed 'Functions.validator' (Succeeded, Id=a04d9d07-8bab-4b7d-9c83-e2a7b551ab1c, Duration=2074ms)
+info: Function.validator[1]
+      Executing 'Functions.validator' (Reason='(null)', Id=91b9350e-fee2-4b8b-97df-6ea282fde72f)
+info: Function.validator[0]
+      Trigger Details: MessageId: 1e34e600-72f8-4fd4-96ba-325fe4551d6b, SequenceNumber: 11, DeliveryCount: 1, EnqueuedTimeUtc: 2026-11-29T01:43:50.0500000+00:00, LockedUntilUtc: 2026-11-29T01:44:20.0560000+00:00, SessionId: (null)
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T01:43:50.065+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "e22977-correction", "attempt": 1, "container": "inbound", "blob": "e22977-correction.csv", "size_bytes": 444}
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T01:43:50.100+00:00", "level": "INFO", "function": "validator", "message": "claims written", "batch_id": "e22977-correction", "attempt": 1, "loaded": 4}
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T01:43:51.120+00:00", "level": "INFO", "function": "validator", "message": "load complete", "batch_id": "e22977-correction", "attempt": 1, "received": 4, "loaded": 4, "rejected": 0}
+info: Function.validator[2]
+      Executed 'Functions.validator' (Succeeded, Id=91b9350e-fee2-4b8b-97df-6ea282fde72f, Duration=1063ms)
+info: Function.validator[1]
+      Executing 'Functions.validator' (Reason='(null)', Id=a1ec7016-fc93-4df9-bad6-239494168a07)
+info: Function.validator[0]
+      Trigger Details: MessageId: ede29cc4-30f5-4f09-89ff-bebc2b1d4d23, SequenceNumber: 12, DeliveryCount: 1, EnqueuedTimeUtc: 2026-11-29T01:43:52.0710000+00:00, LockedUntilUtc: 2026-11-29T01:44:22.0780000+00:00, SessionId: (null)
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T01:43:52.086+00:00", "level": "INFO", "function": "validator", "message": "file received", "batch_id": "e22977-correction", "attempt": 1, "container": "inbound", "blob": "e22977-correction.csv", "size_bytes": 432}
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T01:43:52.120+00:00", "level": "INFO", "function": "validator", "message": "claims written", "batch_id": "e22977-correction", "attempt": 1, "loaded": 4}
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T01:43:53.138+00:00", "level": "INFO", "function": "validator", "message": "load complete", "batch_id": "e22977-correction", "attempt": 1, "received": 4, "loaded": 4, "rejected": 0}
+info: Function.validator[2]
+      Executed 'Functions.validator' (Succeeded, Id=a1ec7016-fc93-4df9-bad6-239494168a07, Duration=1059ms)
+info: Function.claims_api[1]
+      Executing 'Functions.claims_api' (Reason='This function was programmatically called via the host APIs.', Id=d4176bf2-8c41-4f7b-a03b-5c07e697cd75)
+info: Function.claims_api.User[0]
+      {"ts": "2026-11-29T01:50:37.945+00:00", "level": "INFO", "function": "api", "message": "claim returned", "claim_id": "CLM-17852450"}
+info: Function.claims_api[2]
+      Executed 'Functions.claims_api' (Succeeded, Id=d4176bf2-8c41-4f7b-a03b-5c07e697cd75, Duration=119ms)
+info: Function.claims_api[1]
+      Executing 'Functions.claims_api' (Reason='This function was programmatically called via the host APIs.', Id=f0ce2166-8fc6-40d4-b436-52e6a2607729)
+warn: Function.claims_api.User[0]
+      {"ts": "2026-11-29T01:50:37.966+00:00", "level": "WARNING", "function": "api", "message": "request rejected: missing or wrong API key", "path": "/claims/CLM-17852450"}
+info: Function.claims_api[2]
+      Executed 'Functions.claims_api' (Succeeded, Id=f0ce2166-8fc6-40d4-b436-52e6a2607729, Duration=5ms)
+info: Function.summary_rerun[1]
+      Executing 'Functions.summary_rerun' (Reason='This function was programmatically called via the host APIs.', Id=249b690f-1c82-49a3-9c2e-af5625c624fa)
+info: Function.summary_rerun.User[0]
+      {"ts": "2026-11-29T01:51:11.902+00:00", "level": "INFO", "function": "summary", "message": "summary written", "load_date": "2026-11-29", "key": "summaries/2026-11-29.json", "claims_loaded": 39, "batches": 5}
+info: Function.summary_rerun[2]
+      Executed 'Functions.summary_rerun' (Succeeded, Id=249b690f-1c82-49a3-9c2e-af5625c624fa, Duration=111ms)

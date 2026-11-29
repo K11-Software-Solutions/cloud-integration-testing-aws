@@ -1,0 +1,116 @@
+[
+  {
+    "body": {
+      "batch_id": "a827a2-e2e",
+      "correlation_id": "corr-6c31aa5f616b4796b59cd45d80018d73",
+      "received": 26,
+      "loaded": 20,
+      "rejected": 6,
+      "load_date": "2026-11-29"
+    },
+    "attributes": {
+      "subject": "claims load complete",
+      "correlation_id": "corr-6c31aa5f616b4796b59cd45d80018d73",
+      "delivery_count": 0,
+      "application_properties": {
+        "batch_id": "a827a2-e2e"
+      },
+      "dead_letter_reason": null
+    }
+  },
+  {
+    "body": {
+      "batch_id": "a827a2-duplicate-event",
+      "correlation_id": "corr-f0c5d577161f400dba159f4314df82f3",
+      "received": 8,
+      "loaded": 6,
+      "rejected": 2,
+      "load_date": "2026-11-29"
+    },
+    "attributes": {
+      "subject": "claims load complete",
+      "correlation_id": "corr-f0c5d577161f400dba159f4314df82f3",
+      "delivery_count": 0,
+      "application_properties": {
+        "batch_id": "a827a2-duplicate-event"
+      },
+      "dead_letter_reason": null
+    }
+  },
+  {
+    "body": {
+      "batch_id": "a827a2-timeout-first-attempt",
+      "correlation_id": "corr-3b518f0bcfde441f826be3e1b983ecd3",
+      "received": 4,
+      "loaded": 4,
+      "rejected": 0,
+      "load_date": "2026-11-29"
+    },
+    "attributes": {
+      "subject": "claims load complete",
+      "correlation_id": "corr-3b518f0bcfde441f826be3e1b983ecd3",
+      "delivery_count": 0,
+      "application_properties": {
+        "batch_id": "a827a2-timeout-first-attempt"
+      },
+      "dead_letter_reason": null
+    }
+  },
+  {
+    "body": {
+      "batch_id": "a827a2-same-file-twice",
+      "correlation_id": "corr-3d6f6815ee594aba857faf06e24a347d",
+      "received": 6,
+      "loaded": 5,
+      "rejected": 1,
+      "load_date": "2026-11-29"
+    },
+    "attributes": {
+      "subject": "claims load complete",
+      "correlation_id": "corr-3d6f6815ee594aba857faf06e24a347d",
+      "delivery_count": 0,
+      "application_properties": {
+        "batch_id": "a827a2-same-file-twice"
+      },
+      "dead_letter_reason": null
+    }
+  },
+  {
+    "body": {
+      "batch_id": "a827a2-correction",
+      "correlation_id": "corr-b4dca1f57b5f4846bd6b7ae7811c52dd",
+      "received": 4,
+      "loaded": 4,
+      "rejected": 0,
+      "load_date": "2026-11-29"
+    },
+    "attributes": {
+      "subject": "claims load complete",
+      "correlation_id": "corr-b4dca1f57b5f4846bd6b7ae7811c52dd",
+      "delivery_count": 0,
+      "application_properties": {
+        "batch_id": "a827a2-correction"
+      },
+      "dead_letter_reason": null
+    }
+  },
+  {
+    "body": {
+      "batch_id": "a827a2-correction",
+      "correlation_id": "corr-b4dca1f57b5f4846bd6b7ae7811c52dd",
+      "received": 4,
+      "loaded": 4,
+      "rejected": 0,
+      "load_date": "2026-11-29"
+    },
+    "attributes": {
+      "subject": "claims load complete",
+      "correlation_id": "corr-b4dca1f57b5f4846bd6b7ae7811c52dd",
+      "delivery_count": 0,
+      "application_properties": {
+        "batch_id": "a827a2-correction"
+      },
+      "dead_letter_reason": null
+    }
+  }
+]

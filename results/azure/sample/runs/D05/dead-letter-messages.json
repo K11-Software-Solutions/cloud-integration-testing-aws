@@ -1,0 +1,122 @@
+[
+  {
+    "body": {
+      "id": "94907c4b-a395-43f3-89ca-a5123eea7d4a",
+      "topic": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/local/providers/Microsoft.Storage/storageAccounts/devstoreaccount1",
+      "subject": "/blobServices/default/containers/inbound/blobs/fb87b8-poison-missing-columns.csv",
+      "eventType": "Microsoft.Storage.BlobCreated",
+      "eventTime": "2026-11-29T02:08:13.611456+00:00",
+      "data": {
+        "api": "PutBlob",
+        "contentType": "application/octet-stream",
+        "contentLength": 37,
+        "blobType": "BlockBlob",
+        "eTag": "0x202DA2B911323C0",
+        "url": "http://azurite:10000/devstoreaccount1/inbound/fb87b8-poison-missing-columns.csv",
+        "sequencer": "000000000000000000066160c403f1d3"
+      },
+      "dataVersion": "",
+      "metadataVersion": "1"
+    },
+    "attributes": {
+      "subject": null,
+      "correlation_id": null,
+      "delivery_count": 1,
+      "application_properties": {
+        "DeadLetterReason": "MaxDeliveryCountExceeded",
+        "DeadLetterErrorDescription": "Message could not be consumed after 1 delivery attempts."
+      },
+      "dead_letter_reason": "MaxDeliveryCountExceeded"
+    }
+  },
+  {
+    "body": {
+      "id": "d9f60fd3-f6bb-4682-a1b4-55097c3f2fdc",
+      "topic": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/local/providers/Microsoft.Storage/storageAccounts/devstoreaccount1",
+      "subject": "/blobServices/default/containers/inbound/blobs/fb87b8-poison-not-utf8.csv",
+      "eventType": "Microsoft.Storage.BlobCreated",
+      "eventTime": "2026-11-29T02:08:13.620452+00:00",
+      "data": {
+        "api": "PutBlob",
+        "contentType": "application/octet-stream",
+        "contentLength": 33,
+        "blobType": "BlockBlob",
+        "eTag": "0x1CF205FF3C10AE0",
+        "url": "http://azurite:10000/devstoreaccount1/inbound/fb87b8-poison-not-utf8.csv",
+        "sequencer": "000000000000000000066160c40414f5"
+      },
+      "dataVersion": "",
+      "metadataVersion": "1"
+    },
+    "attributes": {
+      "subject": null,
+      "correlation_id": null,
+      "delivery_count": 1,
+      "application_properties": {
+        "DeadLetterReason": "MaxDeliveryCountExceeded",
+        "DeadLetterErrorDescription": "Message could not be consumed after 1 delivery attempts."
+      },
+      "dead_letter_reason": "MaxDeliveryCountExceeded"
+    }
+  },
+  {
+    "body": {
+      "id": "6c8b23b2-a713-4cfa-8a55-07ae226a02ec",
+      "topic": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/local/providers/Microsoft.Storage/storageAccounts/devstoreaccount1",
+      "subject": "/blobServices/default/containers/inbound/blobs/fb87b8-timeout-first-attempt.csv",
+      "eventType": "Microsoft.Storage.BlobCreated",
+      "eventTime": "2026-11-29T02:08:13.628249+00:00",
+      "data": {
+        "api": "PutBlob",
+        "contentType": "application/octet-stream",
+        "contentLength": 448,
+        "blobType": "BlockBlob",
+        "eTag": "0x269318D9B4608E0",
+        "url": "http://azurite:10000/devstoreaccount1/inbound/fb87b8-timeout-first-attempt.csv",
+        "sequencer": "000000000000000000066160c404336b"
+      },
+      "dataVersion": "",
+      "metadataVersion": "1"
+    },
+    "attributes": {
+      "subject": null,
+      "correlation_id": null,
+      "delivery_count": 1,
+      "application_properties": {
+        "DeadLetterReason": "MaxDeliveryCountExceeded",
+        "DeadLetterErrorDescription": "Message could not be consumed after 1 delivery attempts."
+      },
+      "dead_letter_reason": "MaxDeliveryCountExceeded"
+    }
+  },
+  {
+    "body": {
+      "id": "eed258dd-e2e3-40df-aed4-4804a424fd16",
+      "topic": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/local/providers/Microsoft.Storage/storageAccounts/devstoreaccount1",
+      "subject": "/blobServices/default/containers/inbound/blobs/fb87b8-transient-failure.csv",
+      "eventType": "Microsoft.Storage.BlobCreated",
+      "eventTime": "2026-11-29T02:08:13.637161+00:00",
+      "data": {
+        "api": "PutBlob",
+        "contentType": "application/octet-stream",
+        "contentLength": 447,
+        "blobType": "BlockBlob",
+        "eTag": "0x1F0F7CFC9FE5470",
+        "url": "http://azurite:10000/devstoreaccount1/inbound/fb87b8-transient-failure.csv",
+        "sequencer": "000000000000000000066160c4045642"
+      },
+      "dataVersion": "",
+      "metadataVersion": "1"
+    },
+    "attributes": {
+      "subject": null,
+      "correlation_id": null,
+      "delivery_count": 1,
+      "application_properties": {
+        "DeadLetterReason": "MaxDeliveryCountExceeded",
+        "DeadLetterErrorDescription": "Message could not be consumed after 1 delivery attempts."
+      },
+      "dead_letter_reason": "MaxDeliveryCountExceeded"
+    }
+  }
+]

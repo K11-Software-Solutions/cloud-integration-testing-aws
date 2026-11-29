@@ -4,3 +4,8 @@ requests>=2.31
 PyYAML>=6
 pytest-html>=4.1
 allure-pytest>=2.15
+# Azure version of the lab (azure_tests/, cloudtest/azure/)
+azure-storage-blob>=12.20
+azure-servicebus>=7.12
+azure-cosmos>=4.7
+azure-identity>=1.15

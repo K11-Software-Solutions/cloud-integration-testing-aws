@@ -6,6 +6,11 @@ name: Cloud integration tests
 #
 # LocalStack runs as a service container, pinned to 4.14.0, the last community image that starts without an
 # auth token (see tutorial 01). It needs the Docker socket to start a container per Lambda function.
+#
+# The Azure jobs do the same for the Azure version of the lab (docs/azure): offline and static checks (including
+# compiling main.bicep), clean mode on the Azure emulators, and defects mode, which must fail. The emulators start
+# with docker compose (infra/azure/deploy_local.py), which accepts the Service Bus emulator and SQL Server licence
+# terms (ACCEPT_EULA=Y; see docker-compose.azure.yml).
 
 on:
   push:
@@ -91,6 +96,8 @@ jobs:
           path: |
             results/
             !results/sample/
+            !results/azure/
+            !results/ci/
           retention-days: 14
 
   defects-are-caught:
@@ -148,5 +155,120 @@ jobs:
           path: |
             results/
             !results/sample/
+            !results/azure/
+            !results/ci/
             defects.txt
+          retention-days: 14
+
+  azure-offline:
+    name: Azure offline and static checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Compile main.bicep and check the committed main.json is current
+        run: |
+          az bicep install --version v0.49.2
+          az bicep build --file infra/azure/main.bicep --outfile /tmp/main.json
+          if ! diff -q /tmp/main.json infra/azure/main.json; then
+            echo "infra/azure/main.json is out of date: run az bicep build --file infra/azure/main.bicep"; exit 1
+          fi
+      - run: python -m pytest azure_tests -m offline -q -p no:cacheprovider
+
+  azure-clean:
+    name: Clean mode on the Azure emulators
+    needs: azure-offline
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run every Azure test (deploys to the emulators first)
+        env:
+          LAB_EVIDENCE_DIR: results/evidence-azure-clean
+        run: |
+          mkdir -p results
+          python -m pytest azure_tests --mode clean -p no:cacheprovider -rfE --junitxml results/junit-azure-clean.xml --html results/report-azure-clean.html --self-contained-html --alluredir results/allure-results-azure
+      - name: Add a per-file summary to the job page
+        if: always()
+        run: |
+          if [ -f results/junit-azure-clean.xml ]; then
+            python -m cloudtest.reporting results/junit-azure-clean.xml "Clean mode on the Azure emulators" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Build the Allure report
+        if: always()
+        run: |
+          if [ -d results/allure-results-azure ]; then
+            npx -y allure-commandline@2.36.0 generate results/allure-results-azure -o results/allure-report-azure --clean
+          fi
+      - name: Emulator and Functions host logs (on failure)
+        if: failure()
+        run: |
+          for c in claims-lab-functions claims-lab-servicebus claims-lab-eventgrid-shim claims-lab-cosmos; do
+            echo "== $c"; docker logs "$c" 2>&1 | tail -80
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results-azure-clean
+          path: |
+            results/
+            !results/sample/
+            !results/azure/
+            !results/ci/
+          retention-days: 14
+
+  azure-defects-are-caught:
+    name: Azure defects mode must fail
+    needs: azure-offline
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run the Azure tests with every defect switched on (failures expected)
+        env:
+          LAB_EVIDENCE_DIR: results/evidence-azure-defects
+        run: |
+          set +e
+          mkdir -p results
+          python -m pytest azure_tests --mode defects -q -rfE -p no:cacheprovider --junitxml results/junit-azure-defects.xml --html results/report-azure-defects.html --self-contained-html | tee azure-defects.txt
+          code=${PIPESTATUS[0]}
+          if [ -f results/junit-azure-defects.xml ]; then
+            python -m cloudtest.reporting results/junit-azure-defects.xml "Defects mode on the Azure emulators (failures expected)" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ "$code" -eq 0 ]; then
+            echo "Defects mode passed, so the tests did NOT catch the planted defects."; exit 1
+          fi
+          if [ "$code" -ne 1 ]; then
+            echo "pytest exit code $code means an error, not test failures."; exit 1
+          fi
+          failed=$(grep -oE '[0-9]+ failed' azure-defects.txt | tail -1 | cut -d' ' -f1)
+          if [ "${failed:-0}" -lt 10 ]; then
+            echo "Only ${failed:-0} tests failed; expected many more with ten defects on."; exit 1
+          fi
+          echo "The tests failed as expected (pytest exit code $code, $failed failed)."
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results-azure-defects
+          path: |
+            results/
+            !results/sample/
+            !results/azure/
+            !results/ci/
+            azure-defects.txt
           retention-days: 14

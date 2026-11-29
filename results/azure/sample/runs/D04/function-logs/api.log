@@ -1,0 +1,10 @@
+{"ts": "2026-11-29T02:06:00.646+00:00", "level": "INFO", "function": "api", "message": "claim returned", "correlation_id": "660bf2e4-c2fe-4978-a73e-e123622f4fb3", "claim_id": "CLM-01063084"}
+{"ts": "2026-11-29T02:06:00.670+00:00", "level": "INFO", "function": "api", "message": "claim returned", "correlation_id": "d173dd48-0aa7-4f56-b293-89475ce01de2", "claim_id": "CLM-22944887"}
+{"ts": "2026-11-29T02:06:00.680+00:00", "level": "WARNING", "function": "api", "message": "request rejected: missing or wrong API key", "correlation_id": "ec427ee3-0032-4446-a934-1daa8a5fe3a9", "path": "/claims/CLM-01063084"}
+{"ts": "2026-11-29T02:06:00.689+00:00", "level": "WARNING", "function": "api", "message": "request rejected: missing or wrong API key", "correlation_id": "4b210d80-1d7a-4c2b-947c-8f2c7043197e", "path": "/claims/CLM-01063084"}
+{"ts": "2026-11-29T02:06:00.704+00:00", "level": "INFO", "function": "api", "message": "claim not found", "correlation_id": "99d0d47e-c3d6-4692-8b92-760e2879a980", "claim_id": "CLM-00000000"}
+{"ts": "2026-11-29T02:06:00.718+00:00", "level": "INFO", "function": "api", "message": "claim not found", "correlation_id": "ac4ba125-da1b-48e8-91ba-749dc5de2a67", "claim_id": "CLM-88234296"}
+{"ts": "2026-11-29T02:06:00.747+00:00", "level": "INFO", "function": "api", "message": "batch returned", "correlation_id": "3916b3c4-7390-474d-a8b5-3566a0ccbda1", "batch_id": "e4a856-e2e"}
+{"ts": "2026-11-29T02:06:17.414+00:00", "level": "INFO", "function": "api", "message": "claim returned", "correlation_id": "api-8d54f3bf0eec45a9816e2e4cea62c81a", "claim_id": "CLM-01063084"}
+{"ts": "2026-11-29T02:07:00.116+00:00", "level": "INFO", "function": "api", "message": "claim returned", "correlation_id": "047b84f3-2ba7-489c-ab3f-68cd923f0843", "claim_id": "CLM-01063084"}
+{"ts": "2026-11-29T02:07:00.124+00:00", "level": "WARNING", "function": "api", "message": "request rejected: missing or wrong API key", "correlation_id": "854b5a6b-2b65-44a9-83da-b54197fabcc1", "path": "/claims/CLM-01063084"}

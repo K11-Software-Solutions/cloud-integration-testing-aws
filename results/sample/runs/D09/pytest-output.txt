@@ -1,11 +1,11 @@
-$ python -m pytest -p no:cacheprovider -rfE --tb=short -v --mode defects --junitxml C:\Users\kavit\OneDrive\Documents\automation\k11-tech\cloud-integration-testing-aws\results\sample\runs\D09\junit.xml --html C:\Users\kavit\OneDrive\Documents\automation\k11-tech\cloud-integration-testing-aws\results\sample\runs\D09\report.html --self-contained-html --defects D09
+$ python -m pytest -p no:cacheprovider -rfE --tb=short -v --mode defects --junitxml results\sample\runs\D09\junit.xml --html results\sample\runs\D09\report.html --self-contained-html --defects D09
 # started 2026-11-28T19:01:09Z, exit code 1, 189 s
 
 ============================= test session starts =============================
-platform win32 -- Python 3.11.0, pytest-8.4.2, pluggy-1.6.0 -- C:\Users\kavit\AppData\Local\Programs\Python\Python311\python.exe
+platform win32 -- Python 3.11.0, pytest-8.4.2, pluggy-1.6.0 -- ~\AppData\Local\Programs\Python\Python311\python.exe
 metadata: {'Python': '3.11.0', 'Platform': 'Windows-10-10.0.26300-SP0', 'Packages': {'pytest': '8.4.2', 'pluggy': '1.6.0'}, 'Plugins': {'allure-pytest': '2.15.3', 'anyio': '4.11.0', 'deepeval': '3.7.8', 'langsmith': '0.8.9', 'asyncio': '1.3.0', 'base-url': '2.1.0', 'html': '4.1.1', 'json-report': '1.5.0', 'metadata': '3.1.1', 'repeat': '0.9.4', 'rerunfailures': '12.0', 'timeout': '2.4.0', 'respx': '0.23.1'}, 'JAVA_HOME': 'C:\\Program Files\\Java\\jdk-21', 'Target': 'localstack', 'Mode': 'defects', 'Defects': 'D09', 'LocalStack image': 'localstack/localstack:4.14.0', 'Base URL': ''}
 cloud lab: target=localstack mode=defects defects=D09
-rootdir: C:\Users\kavit\OneDrive\Documents\automation\k11-tech\cloud-integration-testing-aws
+rootdir: .
 configfile: pytest.ini
 testpaths: tests
 plugins: allure-pytest-2.15.3, anyio-4.11.0, deepeval-3.7.8, langsmith-0.8.9, asyncio-1.3.0, base-url-2.1.0, html-4.1.1, json-report-1.5.0, metadata-3.1.1, repeat-0.9.4, rerunfailures-12.0, timeout-2.4.0, respx-0.23.1
@@ -109,8 +109,8 @@ tests\test_03_api.py:23: in test_get_claim_returns_only_public_fields_no_phi
 E   AssertionError: PHI fields returned: ['member_dob', 'member_name']
 E   assert not ({'member_dob', 'member_name'} & {'batch_id', 'claim_id', 'correlation_id', 'load_date', 'member_dob', 'member_id', ...})
 E    +  where {'batch_id', 'claim_id', 'correlation_id', 'load_date', 'member_dob', 'member_id', ...} = set({'batch_id': '46065c-e2e', 'claim_id': 'CLM-13707928', 'correlation_id': 'corr-4d45a313b7614f3792da61157e9ded48', 'load_date': '2026-11-28', ...})
-- generated xml file: C:\Users\kavit\OneDrive\Documents\automation\k11-tech\cloud-integration-testing-aws\results\sample\runs\D09\junit.xml -
-- Generated html report: file:///C:/Users/kavit/OneDrive/Documents/automation/k11-tech/cloud-integration-testing-aws/results/sample/runs/D09/report.html -
+- generated xml file: results\sample\runs\D09\junit.xml -
+- Generated html report: results/sample/runs/D09/report.html -
 =========================== short test summary info ===========================
 FAILED tests/test_03_api.py::test_get_claim_returns_only_public_fields_no_phi
 ================== 1 failed, 87 passed in 177.03s (0:02:57) ===================

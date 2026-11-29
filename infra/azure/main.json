@@ -1,0 +1,692 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "4579149941710560089"
+    }
+  },
+  "parameters": {
+    "prefix": {
+      "type": "string",
+      "defaultValue": "claimslab",
+      "minLength": 3,
+      "maxLength": 11,
+      "metadata": {
+        "description": "Short prefix for resource names (lower case letters and digits)."
+      }
+    },
+    "location": {
+      "type": "string",
+      "defaultValue": "[resourceGroup().location]"
+    },
+    "maxDeliveryCount": {
+      "type": "int",
+      "defaultValue": 3,
+      "minValue": 1,
+      "metadata": {
+        "description": "Service Bus deliveries before a message is dead-lettered (the agreed retry policy is 3)."
+      }
+    },
+    "lockDuration": {
+      "type": "string",
+      "defaultValue": "PT30S",
+      "metadata": {
+        "description": "Service Bus peek-lock duration on the intake queue (ISO 8601)."
+      }
+    },
+    "functionTimeout": {
+      "type": "string",
+      "defaultValue": "00:00:10",
+      "metadata": {
+        "description": "host.json functionTimeout, set through an app setting."
+      }
+    },
+    "maxAutoLockRenewalDuration": {
+      "type": "string",
+      "defaultValue": "00:05:00",
+      "metadata": {
+        "description": "How long the Functions host keeps renewing a message lock."
+      }
+    },
+    "grantBroadAccess": {
+      "type": "bool",
+      "defaultValue": false,
+      "metadata": {
+        "description": "LAB DEFECT D04 only. Never true in a real deployment."
+      }
+    },
+    "apiKeyLiteral": {
+      "type": "securestring",
+      "defaultValue": "",
+      "metadata": {
+        "description": "LAB DEFECT D06 only. Empty = the API key is a Key Vault reference."
+      }
+    },
+    "apiKeyValue": {
+      "type": "securestring",
+      "defaultValue": "[newGuid()]",
+      "metadata": {
+        "description": "The API key stored in Key Vault. A new random value on each deployment unless you pass one."
+      }
+    }
+  },
+  "variables": {
+    "suffix": "[uniqueString(resourceGroup().id)]",
+    "storageName": "[take(format('{0}{1}', parameters('prefix'), variables('suffix')), 24)]",
+    "appName": "[format('{0}-func-{1}', parameters('prefix'), variables('suffix'))]",
+    "roles": {
+      "storageBlobDataReader": "2a2b9908-6ea1-4ae2-8e65-a410df84e7d1",
+      "storageBlobDataContributor": "ba92f5b4-2d11-453d-a403-e96b0029c9fe",
+      "serviceBusDataReceiver": "4f6d3b9b-027b-4f4c-9142-0e5a2a2247e0",
+      "serviceBusDataSender": "69a216fc-b8fb-44d8-bc22-1f3c2cd27a39",
+      "keyVaultReader": "4633458b-17de-408a-b874-0445c86b69e6",
+      "contributor": "b24988ac-6180-42a0-ab88-20f7382dd24c"
+    },
+    "cosmosDataContributor": "00000000-0000-0000-0000-000000000002"
+  },
+  "resources": [
+    {
+      "type": "Microsoft.OperationalInsights/workspaces",
+      "apiVersion": "2023-09-01",
+      "name": "[format('{0}-logs-{1}', parameters('prefix'), variables('suffix'))]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "sku": {
+          "name": "PerGB2018"
+        },
+        "retentionInDays": 30
+      }
+    },
+    {
+      "type": "Microsoft.Insights/components",
+      "apiVersion": "2020-02-02",
+      "name": "[format('{0}-ai-{1}', parameters('prefix'), variables('suffix'))]",
+      "location": "[parameters('location')]",
+      "kind": "web",
+      "properties": {
+        "Application_Type": "web",
+        "WorkspaceResourceId": "[resourceId('Microsoft.OperationalInsights/workspaces', format('{0}-logs-{1}', parameters('prefix'), variables('suffix')))]",
+        "DisableLocalAuth": true
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.OperationalInsights/workspaces', format('{0}-logs-{1}', parameters('prefix'), variables('suffix')))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Storage/storageAccounts",
+      "apiVersion": "2023-05-01",
+      "name": "[variables('storageName')]",
+      "location": "[parameters('location')]",
+      "sku": {
+        "name": "Standard_LRS"
+      },
+      "kind": "StorageV2",
+      "properties": {
+        "allowBlobPublicAccess": false,
+        "allowSharedKeyAccess": false,
+        "minimumTlsVersion": "TLS1_2",
+        "supportsHttpsTrafficOnly": true
+      }
+    },
+    {
+      "type": "Microsoft.Storage/storageAccounts/blobServices",
+      "apiVersion": "2023-05-01",
+      "name": "[format('{0}/{1}', variables('storageName'), 'default')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts', variables('storageName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Storage/storageAccounts/blobServices/containers",
+      "apiVersion": "2023-05-01",
+      "name": "[format('{0}/{1}/{2}', variables('storageName'), 'default', 'inbound')]",
+      "properties": {
+        "publicAccess": "None"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts/blobServices', variables('storageName'), 'default')]"
+      ]
+    },
+    {
+      "type": "Microsoft.Storage/storageAccounts/blobServices/containers",
+      "apiVersion": "2023-05-01",
+      "name": "[format('{0}/{1}/{2}', variables('storageName'), 'default', 'reports')]",
+      "properties": {
+        "publicAccess": "None"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts/blobServices', variables('storageName'), 'default')]"
+      ]
+    },
+    {
+      "type": "Microsoft.ServiceBus/namespaces",
+      "apiVersion": "2022-10-01-preview",
+      "name": "[format('{0}-sb-{1}', parameters('prefix'), variables('suffix'))]",
+      "location": "[parameters('location')]",
+      "sku": {
+        "name": "Standard",
+        "tier": "Standard"
+      },
+      "properties": {
+        "disableLocalAuth": true,
+        "minimumTlsVersion": "1.2"
+      }
+    },
+    {
+      "type": "Microsoft.ServiceBus/namespaces/queues",
+      "apiVersion": "2022-10-01-preview",
+      "name": "[format('{0}/{1}', format('{0}-sb-{1}', parameters('prefix'), variables('suffix')), 'intake')]",
+      "properties": {
+        "maxDeliveryCount": "[parameters('maxDeliveryCount')]",
+        "lockDuration": "[parameters('lockDuration')]",
+        "defaultMessageTimeToLive": "P14D",
+        "deadLetteringOnMessageExpiration": true
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.ServiceBus/namespaces', format('{0}-sb-{1}', parameters('prefix'), variables('suffix')))]"
+      ]
+    },
+    {
+      "type": "Microsoft.ServiceBus/namespaces/queues",
+      "apiVersion": "2022-10-01-preview",
+      "name": "[format('{0}/{1}', format('{0}-sb-{1}', parameters('prefix'), variables('suffix')), 'rejects')]",
+      "properties": {
+        "maxDeliveryCount": 10,
+        "lockDuration": "PT30S",
+        "defaultMessageTimeToLive": "P14D"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.ServiceBus/namespaces', format('{0}-sb-{1}', parameters('prefix'), variables('suffix')))]"
+      ]
+    },
+    {
+      "type": "Microsoft.ServiceBus/namespaces/topics",
+      "apiVersion": "2022-10-01-preview",
+      "name": "[format('{0}/{1}', format('{0}-sb-{1}', parameters('prefix'), variables('suffix')), 'load-complete')]",
+      "properties": {
+        "defaultMessageTimeToLive": "P14D"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.ServiceBus/namespaces', format('{0}-sb-{1}', parameters('prefix'), variables('suffix')))]"
+      ]
+    },
+    {
+      "type": "Microsoft.ServiceBus/namespaces/topics/subscriptions",
+      "apiVersion": "2022-10-01-preview",
+      "name": "[format('{0}/{1}/{2}', format('{0}-sb-{1}', parameters('prefix'), variables('suffix')), 'load-complete', 'operations')]",
+      "properties": {
+        "maxDeliveryCount": 10,
+        "lockDuration": "PT30S",
+        "deadLetteringOnMessageExpiration": true
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.ServiceBus/namespaces/topics', format('{0}-sb-{1}', parameters('prefix'), variables('suffix')), 'load-complete')]"
+      ]
+    },
+    {
+      "type": "Microsoft.EventGrid/systemTopics",
+      "apiVersion": "2023-12-15-preview",
+      "name": "[format('{0}-events-{1}', parameters('prefix'), variables('suffix'))]",
+      "location": "[parameters('location')]",
+      "identity": {
+        "type": "SystemAssigned"
+      },
+      "properties": {
+        "source": "[resourceId('Microsoft.Storage/storageAccounts', variables('storageName'))]",
+        "topicType": "Microsoft.Storage.StorageAccounts"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts', variables('storageName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Authorization/roleAssignments",
+      "apiVersion": "2022-04-01",
+      "scope": "[resourceId('Microsoft.ServiceBus/namespaces/queues', format('{0}-sb-{1}', parameters('prefix'), variables('suffix')), 'intake')]",
+      "name": "[guid(resourceId('Microsoft.ServiceBus/namespaces/queues', format('{0}-sb-{1}', parameters('prefix'), variables('suffix')), 'intake'), resourceId('Microsoft.EventGrid/systemTopics', format('{0}-events-{1}', parameters('prefix'), variables('suffix'))), variables('roles').serviceBusDataSender)]",
+      "properties": {
+        "roleDefinitionId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', variables('roles').serviceBusDataSender)]",
+        "principalId": "[reference(resourceId('Microsoft.EventGrid/systemTopics', format('{0}-events-{1}', parameters('prefix'), variables('suffix'))), '2023-12-15-preview', 'full').identity.principalId]",
+        "principalType": "ServicePrincipal"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.ServiceBus/namespaces/queues', format('{0}-sb-{1}', parameters('prefix'), variables('suffix')), 'intake')]",
+        "[resourceId('Microsoft.EventGrid/systemTopics', format('{0}-events-{1}', parameters('prefix'), variables('suffix')))]"
+      ]
+    },
+    {
+      "type": "Microsoft.EventGrid/systemTopics/eventSubscriptions",
+      "apiVersion": "2023-12-15-preview",
+      "name": "[format('{0}/{1}', format('{0}-events-{1}', parameters('prefix'), variables('suffix')), 'inbound-csv-to-intake')]",
+      "properties": {
+        "eventDeliverySchema": "EventGridSchema",
+        "deliveryWithResourceIdentity": {
+          "identity": {
+            "type": "SystemAssigned"
+          },
+          "destination": {
+            "endpointType": "ServiceBusQueue",
+            "properties": {
+              "resourceId": "[resourceId('Microsoft.ServiceBus/namespaces/queues', format('{0}-sb-{1}', parameters('prefix'), variables('suffix')), 'intake')]"
+            }
+          }
+        },
+        "filter": {
+          "includedEventTypes": [
+            "Microsoft.Storage.BlobCreated"
+          ],
+          "subjectBeginsWith": "/blobServices/default/containers/inbound/blobs/",
+          "subjectEndsWith": ".csv"
+        },
+        "retryPolicy": {
+          "maxDeliveryAttempts": 30,
+          "eventTimeToLiveInMinutes": 1440
+        }
+      },
+      "dependsOn": [
+        "[extensionResourceId(resourceId('Microsoft.ServiceBus/namespaces/queues', format('{0}-sb-{1}', parameters('prefix'), variables('suffix')), 'intake'), 'Microsoft.Authorization/roleAssignments', guid(resourceId('Microsoft.ServiceBus/namespaces/queues', format('{0}-sb-{1}', parameters('prefix'), variables('suffix')), 'intake'), resourceId('Microsoft.EventGrid/systemTopics', format('{0}-events-{1}', parameters('prefix'), variables('suffix'))), variables('roles').serviceBusDataSender))]",
+        "[resourceId('Microsoft.ServiceBus/namespaces/queues', format('{0}-sb-{1}', parameters('prefix'), variables('suffix')), 'intake')]",
+        "[resourceId('Microsoft.EventGrid/systemTopics', format('{0}-events-{1}', parameters('prefix'), variables('suffix')))]"
+      ]
+    },
+    {
+      "type": "Microsoft.DocumentDB/databaseAccounts",
+      "apiVersion": "2024-05-15",
+      "name": "[format('{0}-cosmos-{1}', parameters('prefix'), variables('suffix'))]",
+      "location": "[parameters('location')]",
+      "kind": "GlobalDocumentDB",
+      "properties": {
+        "databaseAccountOfferType": "Standard",
+        "disableLocalAuth": true,
+        "locations": [
+          {
+            "locationName": "[parameters('location')]",
+            "failoverPriority": 0
+          }
+        ],
+        "capabilities": [
+          {
+            "name": "EnableServerless"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.DocumentDB/databaseAccounts/sqlDatabases",
+      "apiVersion": "2024-05-15",
+      "name": "[format('{0}/{1}', format('{0}-cosmos-{1}', parameters('prefix'), variables('suffix')), 'claimslab')]",
+      "properties": {
+        "resource": {
+          "id": "claimslab"
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.DocumentDB/databaseAccounts', format('{0}-cosmos-{1}', parameters('prefix'), variables('suffix')))]"
+      ]
+    },
+    {
+      "type": "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers",
+      "apiVersion": "2024-05-15",
+      "name": "[format('{0}/{1}/{2}', format('{0}-cosmos-{1}', parameters('prefix'), variables('suffix')), 'claimslab', 'claims')]",
+      "properties": {
+        "resource": {
+          "id": "claims",
+          "partitionKey": {
+            "paths": [
+              "/claim_id"
+            ],
+            "kind": "Hash"
+          }
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.DocumentDB/databaseAccounts/sqlDatabases', format('{0}-cosmos-{1}', parameters('prefix'), variables('suffix')), 'claimslab')]"
+      ]
+    },
+    {
+      "type": "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers",
+      "apiVersion": "2024-05-15",
+      "name": "[format('{0}/{1}/{2}', format('{0}-cosmos-{1}', parameters('prefix'), variables('suffix')), 'claimslab', 'batches')]",
+      "properties": {
+        "resource": {
+          "id": "batches",
+          "partitionKey": {
+            "paths": [
+              "/batch_id"
+            ],
+            "kind": "Hash"
+          }
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.DocumentDB/databaseAccounts/sqlDatabases', format('{0}-cosmos-{1}', parameters('prefix'), variables('suffix')), 'claimslab')]"
+      ]
+    },
+    {
+      "type": "Microsoft.KeyVault/vaults",
+      "apiVersion": "2023-07-01",
+      "name": "[take(format('{0}kv{1}', parameters('prefix'), variables('suffix')), 24)]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "tenantId": "[subscription().tenantId]",
+        "sku": {
+          "family": "A",
+          "name": "standard"
+        },
+        "enableRbacAuthorization": true,
+        "enableSoftDelete": true,
+        "softDeleteRetentionInDays": 7
+      }
+    },
+    {
+      "type": "Microsoft.KeyVault/vaults/secrets",
+      "apiVersion": "2023-07-01",
+      "name": "[format('{0}/{1}', take(format('{0}kv{1}', parameters('prefix'), variables('suffix')), 24), 'claims-api-key')]",
+      "properties": {
+        "value": "[parameters('apiKeyValue')]"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.KeyVault/vaults', take(format('{0}kv{1}', parameters('prefix'), variables('suffix')), 24))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Web/serverfarms",
+      "apiVersion": "2023-12-01",
+      "name": "[format('{0}-plan-{1}', parameters('prefix'), variables('suffix'))]",
+      "location": "[parameters('location')]",
+      "sku": {
+        "name": "Y1",
+        "tier": "Dynamic"
+      },
+      "kind": "functionapp",
+      "properties": {
+        "reserved": true
+      }
+    },
+    {
+      "type": "Microsoft.Web/sites",
+      "apiVersion": "2023-12-01",
+      "name": "[variables('appName')]",
+      "location": "[parameters('location')]",
+      "kind": "functionapp,linux",
+      "identity": {
+        "type": "SystemAssigned"
+      },
+      "properties": {
+        "serverFarmId": "[resourceId('Microsoft.Web/serverfarms', format('{0}-plan-{1}', parameters('prefix'), variables('suffix')))]",
+        "httpsOnly": true,
+        "keyVaultReferenceIdentity": "SystemAssigned",
+        "siteConfig": {
+          "linuxFxVersion": "Python|3.12",
+          "ftpsState": "Disabled",
+          "minTlsVersion": "1.2",
+          "appSettings": [
+            {
+              "name": "FUNCTIONS_EXTENSION_VERSION",
+              "value": "~4"
+            },
+            {
+              "name": "FUNCTIONS_WORKER_RUNTIME",
+              "value": "python"
+            },
+            {
+              "name": "AzureWebJobsStorage__accountName",
+              "value": "[variables('storageName')]"
+            },
+            {
+              "name": "APPLICATIONINSIGHTS_CONNECTION_STRING",
+              "value": "[reference(resourceId('Microsoft.Insights/components', format('{0}-ai-{1}', parameters('prefix'), variables('suffix'))), '2020-02-02').ConnectionString]"
+            },
+            {
+              "name": "APPLICATIONINSIGHTS_AUTHENTICATION_STRING",
+              "value": "Authorization=AAD"
+            },
+            {
+              "name": "ServiceBusConnection__fullyQualifiedNamespace",
+              "value": "[format('{0}.servicebus.windows.net', format('{0}-sb-{1}', parameters('prefix'), variables('suffix')))]"
+            },
+            {
+              "name": "SERVICEBUS_NAMESPACE",
+              "value": "[format('{0}.servicebus.windows.net', format('{0}-sb-{1}', parameters('prefix'), variables('suffix')))]"
+            },
+            {
+              "name": "STORAGE_ACCOUNT_URL",
+              "value": "[reference(resourceId('Microsoft.Storage/storageAccounts', variables('storageName')), '2023-05-01').primaryEndpoints.blob]"
+            },
+            {
+              "name": "COSMOS_ENDPOINT",
+              "value": "[reference(resourceId('Microsoft.DocumentDB/databaseAccounts', format('{0}-cosmos-{1}', parameters('prefix'), variables('suffix'))), '2024-05-15').documentEndpoint]"
+            },
+            {
+              "name": "COSMOS_DATABASE",
+              "value": "claimslab"
+            },
+            {
+              "name": "CLAIMS_CONTAINER",
+              "value": "claims"
+            },
+            {
+              "name": "BATCHES_CONTAINER",
+              "value": "batches"
+            },
+            {
+              "name": "INBOUND_CONTAINER",
+              "value": "inbound"
+            },
+            {
+              "name": "REPORTS_CONTAINER",
+              "value": "reports"
+            },
+            {
+              "name": "INTAKE_QUEUE",
+              "value": "intake"
+            },
+            {
+              "name": "REJECTS_QUEUE",
+              "value": "rejects"
+            },
+            {
+              "name": "LOAD_COMPLETE_TOPIC",
+              "value": "load-complete"
+            },
+            {
+              "name": "API_KEY",
+              "value": "[if(empty(parameters('apiKeyLiteral')), format('@Microsoft.KeyVault(SecretUri={0})', reference(resourceId('Microsoft.KeyVault/vaults/secrets', take(format('{0}kv{1}', parameters('prefix'), variables('suffix')), 24), 'claims-api-key'), '2023-07-01').secretUri), parameters('apiKeyLiteral'))]"
+            },
+            {
+              "name": "ALLOW_CHAOS",
+              "value": "false"
+            },
+            {
+              "name": "AzureFunctionsJobHost__functionTimeout",
+              "value": "[parameters('functionTimeout')]"
+            },
+            {
+              "name": "AzureFunctionsJobHost__extensions__serviceBus__maxAutoLockRenewalDuration",
+              "value": "[parameters('maxAutoLockRenewalDuration')]"
+            }
+          ]
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.KeyVault/vaults/secrets', take(format('{0}kv{1}', parameters('prefix'), variables('suffix')), 24), 'claims-api-key')]",
+        "[resourceId('Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers', format('{0}-cosmos-{1}', parameters('prefix'), variables('suffix')), 'claimslab', 'batches')]",
+        "[resourceId('Microsoft.ServiceBus/namespaces', format('{0}-sb-{1}', parameters('prefix'), variables('suffix')))]",
+        "[resourceId('Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers', format('{0}-cosmos-{1}', parameters('prefix'), variables('suffix')), 'claimslab', 'claims')]",
+        "[resourceId('Microsoft.DocumentDB/databaseAccounts', format('{0}-cosmos-{1}', parameters('prefix'), variables('suffix')))]",
+        "[resourceId('Microsoft.DocumentDB/databaseAccounts/sqlDatabases', format('{0}-cosmos-{1}', parameters('prefix'), variables('suffix')), 'claimslab')]",
+        "[resourceId('Microsoft.Storage/storageAccounts/blobServices/containers', variables('storageName'), 'default', 'inbound')]",
+        "[resourceId('Microsoft.Insights/components', format('{0}-ai-{1}', parameters('prefix'), variables('suffix')))]",
+        "[resourceId('Microsoft.ServiceBus/namespaces/queues', format('{0}-sb-{1}', parameters('prefix'), variables('suffix')), 'intake')]",
+        "[resourceId('Microsoft.ServiceBus/namespaces/topics', format('{0}-sb-{1}', parameters('prefix'), variables('suffix')), 'load-complete')]",
+        "[resourceId('Microsoft.Web/serverfarms', format('{0}-plan-{1}', parameters('prefix'), variables('suffix')))]",
+        "[resourceId('Microsoft.ServiceBus/namespaces/queues', format('{0}-sb-{1}', parameters('prefix'), variables('suffix')), 'rejects')]",
+        "[resourceId('Microsoft.Storage/storageAccounts/blobServices/containers', variables('storageName'), 'default', 'reports')]",
+        "[resourceId('Microsoft.Storage/storageAccounts', variables('storageName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Authorization/roleAssignments",
+      "apiVersion": "2022-04-01",
+      "scope": "[resourceId('Microsoft.Storage/storageAccounts/blobServices/containers', variables('storageName'), 'default', 'inbound')]",
+      "name": "[guid(resourceId('Microsoft.Storage/storageAccounts/blobServices/containers', variables('storageName'), 'default', 'inbound'), resourceId('Microsoft.Web/sites', variables('appName')), variables('roles').storageBlobDataReader)]",
+      "properties": {
+        "roleDefinitionId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', variables('roles').storageBlobDataReader)]",
+        "principalId": "[reference(resourceId('Microsoft.Web/sites', variables('appName')), '2023-12-01', 'full').identity.principalId]",
+        "principalType": "ServicePrincipal"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Web/sites', variables('appName'))]",
+        "[resourceId('Microsoft.Storage/storageAccounts/blobServices/containers', variables('storageName'), 'default', 'inbound')]"
+      ]
+    },
+    {
+      "type": "Microsoft.Authorization/roleAssignments",
+      "apiVersion": "2022-04-01",
+      "scope": "[resourceId('Microsoft.Storage/storageAccounts/blobServices/containers', variables('storageName'), 'default', 'reports')]",
+      "name": "[guid(resourceId('Microsoft.Storage/storageAccounts/blobServices/containers', variables('storageName'), 'default', 'reports'), resourceId('Microsoft.Web/sites', variables('appName')), variables('roles').storageBlobDataContributor)]",
+      "properties": {
+        "roleDefinitionId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', variables('roles').storageBlobDataContributor)]",
+        "principalId": "[reference(resourceId('Microsoft.Web/sites', variables('appName')), '2023-12-01', 'full').identity.principalId]",
+        "principalType": "ServicePrincipal"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Web/sites', variables('appName'))]",
+        "[resourceId('Microsoft.Storage/storageAccounts/blobServices/containers', variables('storageName'), 'default', 'reports')]"
+      ]
+    },
+    {
+      "type": "Microsoft.Authorization/roleAssignments",
+      "apiVersion": "2022-04-01",
+      "scope": "[resourceId('Microsoft.Storage/storageAccounts', variables('storageName'))]",
+      "name": "[guid(resourceId('Microsoft.Storage/storageAccounts', variables('storageName')), resourceId('Microsoft.Web/sites', variables('appName')), variables('roles').storageBlobDataContributor)]",
+      "properties": {
+        "roleDefinitionId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', variables('roles').storageBlobDataContributor)]",
+        "principalId": "[reference(resourceId('Microsoft.Web/sites', variables('appName')), '2023-12-01', 'full').identity.principalId]",
+        "principalType": "ServicePrincipal"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Web/sites', variables('appName'))]",
+        "[resourceId('Microsoft.Storage/storageAccounts', variables('storageName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Authorization/roleAssignments",
+      "apiVersion": "2022-04-01",
+      "scope": "[resourceId('Microsoft.ServiceBus/namespaces/queues', format('{0}-sb-{1}', parameters('prefix'), variables('suffix')), 'intake')]",
+      "name": "[guid(resourceId('Microsoft.ServiceBus/namespaces/queues', format('{0}-sb-{1}', parameters('prefix'), variables('suffix')), 'intake'), resourceId('Microsoft.Web/sites', variables('appName')), variables('roles').serviceBusDataReceiver)]",
+      "properties": {
+        "roleDefinitionId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', variables('roles').serviceBusDataReceiver)]",
+        "principalId": "[reference(resourceId('Microsoft.Web/sites', variables('appName')), '2023-12-01', 'full').identity.principalId]",
+        "principalType": "ServicePrincipal"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Web/sites', variables('appName'))]",
+        "[resourceId('Microsoft.ServiceBus/namespaces/queues', format('{0}-sb-{1}', parameters('prefix'), variables('suffix')), 'intake')]"
+      ]
+    },
+    {
+      "type": "Microsoft.Authorization/roleAssignments",
+      "apiVersion": "2022-04-01",
+      "scope": "[resourceId('Microsoft.ServiceBus/namespaces/queues', format('{0}-sb-{1}', parameters('prefix'), variables('suffix')), 'rejects')]",
+      "name": "[guid(resourceId('Microsoft.ServiceBus/namespaces/queues', format('{0}-sb-{1}', parameters('prefix'), variables('suffix')), 'rejects'), resourceId('Microsoft.Web/sites', variables('appName')), variables('roles').serviceBusDataSender)]",
+      "properties": {
+        "roleDefinitionId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', variables('roles').serviceBusDataSender)]",
+        "principalId": "[reference(resourceId('Microsoft.Web/sites', variables('appName')), '2023-12-01', 'full').identity.principalId]",
+        "principalType": "ServicePrincipal"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Web/sites', variables('appName'))]",
+        "[resourceId('Microsoft.ServiceBus/namespaces/queues', format('{0}-sb-{1}', parameters('prefix'), variables('suffix')), 'rejects')]"
+      ]
+    },
+    {
+      "type": "Microsoft.Authorization/roleAssignments",
+      "apiVersion": "2022-04-01",
+      "scope": "[resourceId('Microsoft.ServiceBus/namespaces/topics', format('{0}-sb-{1}', parameters('prefix'), variables('suffix')), 'load-complete')]",
+      "name": "[guid(resourceId('Microsoft.ServiceBus/namespaces/topics', format('{0}-sb-{1}', parameters('prefix'), variables('suffix')), 'load-complete'), resourceId('Microsoft.Web/sites', variables('appName')), variables('roles').serviceBusDataSender)]",
+      "properties": {
+        "roleDefinitionId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', variables('roles').serviceBusDataSender)]",
+        "principalId": "[reference(resourceId('Microsoft.Web/sites', variables('appName')), '2023-12-01', 'full').identity.principalId]",
+        "principalType": "ServicePrincipal"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Web/sites', variables('appName'))]",
+        "[resourceId('Microsoft.ServiceBus/namespaces/topics', format('{0}-sb-{1}', parameters('prefix'), variables('suffix')), 'load-complete')]"
+      ]
+    },
+    {
+      "type": "Microsoft.Authorization/roleAssignments",
+      "apiVersion": "2022-04-01",
+      "scope": "[resourceId('Microsoft.KeyVault/vaults/secrets', take(format('{0}kv{1}', parameters('prefix'), variables('suffix')), 24), 'claims-api-key')]",
+      "name": "[guid(resourceId('Microsoft.KeyVault/vaults/secrets', take(format('{0}kv{1}', parameters('prefix'), variables('suffix')), 24), 'claims-api-key'), resourceId('Microsoft.Web/sites', variables('appName')), variables('roles').keyVaultReader)]",
+      "properties": {
+        "roleDefinitionId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', variables('roles').keyVaultReader)]",
+        "principalId": "[reference(resourceId('Microsoft.Web/sites', variables('appName')), '2023-12-01', 'full').identity.principalId]",
+        "principalType": "ServicePrincipal"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.KeyVault/vaults/secrets', take(format('{0}kv{1}', parameters('prefix'), variables('suffix')), 24), 'claims-api-key')]",
+        "[resourceId('Microsoft.Web/sites', variables('appName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.DocumentDB/databaseAccounts/sqlRoleAssignments",
+      "apiVersion": "2024-05-15",
+      "name": "[format('{0}/{1}', format('{0}-cosmos-{1}', parameters('prefix'), variables('suffix')), guid(resourceId('Microsoft.DocumentDB/databaseAccounts/sqlDatabases', format('{0}-cosmos-{1}', parameters('prefix'), variables('suffix')), 'claimslab'), resourceId('Microsoft.Web/sites', variables('appName')), variables('cosmosDataContributor')))]",
+      "properties": {
+        "roleDefinitionId": "[format('{0}/sqlRoleDefinitions/{1}', resourceId('Microsoft.DocumentDB/databaseAccounts', format('{0}-cosmos-{1}', parameters('prefix'), variables('suffix'))), variables('cosmosDataContributor'))]",
+        "principalId": "[reference(resourceId('Microsoft.Web/sites', variables('appName')), '2023-12-01', 'full').identity.principalId]",
+        "scope": "[format('{0}/dbs/{1}', resourceId('Microsoft.DocumentDB/databaseAccounts', format('{0}-cosmos-{1}', parameters('prefix'), variables('suffix'))), 'claimslab')]"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Web/sites', variables('appName'))]",
+        "[resourceId('Microsoft.DocumentDB/databaseAccounts', format('{0}-cosmos-{1}', parameters('prefix'), variables('suffix')))]",
+        "[resourceId('Microsoft.DocumentDB/databaseAccounts/sqlDatabases', format('{0}-cosmos-{1}', parameters('prefix'), variables('suffix')), 'claimslab')]"
+      ]
+    },
+    {
+      "condition": "[parameters('grantBroadAccess')]",
+      "type": "Microsoft.Authorization/roleAssignments",
+      "apiVersion": "2022-04-01",
+      "name": "[guid(resourceGroup().id, resourceId('Microsoft.Web/sites', variables('appName')), variables('roles').contributor)]",
+      "properties": {
+        "roleDefinitionId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', variables('roles').contributor)]",
+        "principalId": "[reference(resourceId('Microsoft.Web/sites', variables('appName')), '2023-12-01', 'full').identity.principalId]",
+        "principalType": "ServicePrincipal"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Web/sites', variables('appName'))]"
+      ]
+    }
+  ],
+  "outputs": {
+    "functionAppName": {
+      "type": "string",
+      "value": "[variables('appName')]"
+    },
+    "storageAccountName": {
+      "type": "string",
+      "value": "[variables('storageName')]"
+    },
+    "serviceBusNamespace": {
+      "type": "string",
+      "value": "[format('{0}.servicebus.windows.net', format('{0}-sb-{1}', parameters('prefix'), variables('suffix')))]"
+    },
+    "cosmosEndpoint": {
+      "type": "string",
+      "value": "[reference(resourceId('Microsoft.DocumentDB/databaseAccounts', format('{0}-cosmos-{1}', parameters('prefix'), variables('suffix'))), '2024-05-15').documentEndpoint]"
+    },
+    "keyVaultName": {
+      "type": "string",
+      "value": "[take(format('{0}kv{1}', parameters('prefix'), variables('suffix')), 24)]"
+    },
+    "logAnalyticsWorkspaceId": {
+      "type": "string",
+      "value": "[reference(resourceId('Microsoft.OperationalInsights/workspaces', format('{0}-logs-{1}', parameters('prefix'), variables('suffix'))), '2023-09-01').customerId]"
+    }
+  }
+}

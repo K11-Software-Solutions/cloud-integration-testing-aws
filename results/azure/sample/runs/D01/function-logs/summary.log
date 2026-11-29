@@ -1,0 +1,1 @@
+{"ts": "2026-11-29T01:53:34.442+00:00", "level": "INFO", "function": "summary", "message": "summary written", "correlation_id": "summary-rerun-8206b265-14dd-4368-9b1f-bf90c440e5d1", "load_date": "2026-11-29", "key": "summaries/2026-11-29.json", "claims_loaded": 43, "batches": 6}

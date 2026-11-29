@@ -1,9 +1,12 @@
 """The small interfaces ("ports") the tests are written against.
 
 Tests never call boto3 directly for the things they check. They talk to an ObjectStore, a MessageQueue, a
-KeyValueTable, a LogSearch and a NotificationSink. cloudtest/aws/ implements these with boto3. An Azure or
-GCP adapter only has to implement the same five classes (see cloudtest/azure and cloudtest/gcp, and
-tutorial 13 for the service mapping); the test files would not change.
+KeyValueTable, a LogSearch and a NotificationSink. cloudtest/aws/ implements these with boto3 and
+cloudtest/azure/ with the Azure SDK (azure_tests/ uses them). cloudtest/gcp is still a sketch.
+
+What carried over to Azure: the waits, the oracle and most assertions. What did not: event and message shapes,
+settings checks, and IAM (RBAC on Azure), so azure_tests/ mirrors tests/ file by file instead of reusing it.
+See docs/azure/00-what-changes-on-azure.md.
 """
 from dataclasses import dataclass, field
 from typing import Any, Dict, Iterable, List, Optional, Protocol

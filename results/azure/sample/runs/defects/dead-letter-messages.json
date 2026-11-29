@@ -1,0 +1,32 @@
+[
+  {
+    "body": {
+      "id": "fbe52fdc-c6f0-45b4-92e5-41d227ba64ba",
+      "topic": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/local/providers/Microsoft.Storage/storageAccounts/devstoreaccount1",
+      "subject": "/blobServices/default/containers/inbound/blobs/e22977-timeout-first-attempt.csv",
+      "eventType": "Microsoft.Storage.BlobCreated",
+      "eventTime": "2026-11-29T01:41:48.250019+00:00",
+      "data": {
+        "api": "PutBlob",
+        "contentType": "application/octet-stream",
+        "contentLength": 448,
+        "blobType": "BlockBlob",
+        "eTag": "0x1D30987AC3BD830",
+        "url": "http://azurite:10000/devstoreaccount1/inbound/e22977-timeout-first-attempt.csv",
+        "sequencer": "00000000000000000006616065853fb5"
+      },
+      "dataVersion": "",
+      "metadataVersion": "1"
+    },
+    "attributes": {
+      "subject": null,
+      "correlation_id": null,
+      "delivery_count": 1,
+      "application_properties": {
+        "DeadLetterReason": "MaxDeliveryCountExceeded",
+        "DeadLetterErrorDescription": "Message could not be consumed after 1 delivery attempts."
+      },
+      "dead_letter_reason": "MaxDeliveryCountExceeded"
+    }
+  }
+]

@@ -97,12 +97,42 @@ def allure_environment(folder, info):
     categories = [
         {"name": "Timed out waiting for the cloud", "matchedStatuses": ["failed", "broken"], "traceRegex": "(?s).*WaitTimeout.*"},
         {"name": "PHI or secret exposure", "matchedStatuses": ["failed"], "messageRegex": "(?s).*(PHI|secret|API key|env var).*"},
-        {"name": "Least-privilege violation (static check)", "matchedStatuses": ["failed"], "messageRegex": "(?s).*(wildcard|Resource \"\\*\"|unexpected actions).*"},
+        {"name": "Least-privilege violation (static check)", "matchedStatuses": ["failed"], "messageRegex": "(?s).*(wildcard|Resource \"\\*\"|unexpected actions|role\\(s\\) granted|allow list|resource-group scope).*"},
         {"name": "Data or contract mismatch", "matchedStatuses": ["failed"]},
         {"name": "Unexpected exception (product or environment)", "matchedStatuses": ["broken"]},
     ]
     with open(folder + "/categories.json", "w", encoding="utf-8") as f:
         json.dump(categories, f, indent=2)
+
+
+def scrub_local_details(folder, root):
+    """Remove this machine's details from a run's published outputs: the repository's local path, the user's home
+    folder (pytest -v prints the interpreter path, tracebacks print site-packages paths) and the JUnit hostname."""
+    import os
+    import re
+    home = os.path.expanduser("~")
+    swaps = []
+    for path, to in ((root, "."), (home, "~")):
+        for variant in (path, path.replace("\\", "/"), path.replace("\\", "\\\\")):
+            swaps += [("file:///" + variant + "/", ""), (variant, to)]
+    for d, _, files in os.walk(folder):
+        for f in files:
+            if not f.endswith((".txt", ".xml", ".md", ".json", ".html", ".log")):
+                continue
+            p = os.path.join(d, f)
+            with open(p, encoding="utf-8", errors="surrogateescape", newline="") as fh:
+                text = fh.read()
+            new = text
+            for old, to in swaps:
+                new = new.replace(old, to)
+            new = re.sub(r'hostname="[^"]*"', 'hostname="lab-laptop"', new)
+            # The Service Bus emulator logs its SQL connection string, password included; mask it. Lock tokens are
+            # harmless, but they look like secrets to scanners, so they are masked as well.
+            new = re.sub(r"(?i)(password=)[^;\"'\s]+", r"\1<masked>", new)
+            new = re.sub(r"(?i)(LockToken: )[0-9a-f-]{36}", r"\1<lock-token>", new)
+            if new != text:
+                with open(p, "w", encoding="utf-8", errors="surrogateescape", newline="") as fh:
+                    fh.write(new)
 
 
 if __name__ == "__main__":

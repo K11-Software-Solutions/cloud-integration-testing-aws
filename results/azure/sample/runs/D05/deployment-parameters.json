@@ -1,0 +1,8 @@
+{
+  "maxDeliveryCount": 1,
+  "lockDuration": "PT30S",
+  "functionTimeout": "00:01:00",
+  "maxAutoLockRenewalDuration": "00:00:00",
+  "grantBroadAccess": false,
+  "apiKeyLiteral": ""
+}

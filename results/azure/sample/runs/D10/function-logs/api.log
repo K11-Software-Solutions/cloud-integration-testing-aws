@@ -1,0 +1,10 @@
+{"ts": "2026-11-29T02:19:41.744+00:00", "level": "INFO", "function": "api", "message": "claim returned", "claim_id": "CLM-62299563"}
+{"ts": "2026-11-29T02:19:41.768+00:00", "level": "INFO", "function": "api", "message": "claim returned", "claim_id": "CLM-79973473"}
+{"ts": "2026-11-29T02:19:41.778+00:00", "level": "WARNING", "function": "api", "message": "request rejected: missing or wrong API key", "path": "/claims/CLM-62299563"}
+{"ts": "2026-11-29T02:19:41.803+00:00", "level": "WARNING", "function": "api", "message": "request rejected: missing or wrong API key", "path": "/claims/CLM-62299563"}
+{"ts": "2026-11-29T02:19:41.840+00:00", "level": "INFO", "function": "api", "message": "claim not found", "claim_id": "CLM-00000000"}
+{"ts": "2026-11-29T02:19:41.870+00:00", "level": "INFO", "function": "api", "message": "claim not found", "claim_id": "CLM-81622280"}
+{"ts": "2026-11-29T02:19:41.890+00:00", "level": "INFO", "function": "api", "message": "batch returned", "batch_id": "8eee3b-e2e"}
+{"ts": "2026-11-29T02:20:45.567+00:00", "level": "INFO", "function": "api", "message": "claim returned", "claim_id": "CLM-62299563"}
+{"ts": "2026-11-29T02:23:51.683+00:00", "level": "INFO", "function": "api", "message": "claim returned", "claim_id": "CLM-62299563"}
+{"ts": "2026-11-29T02:23:51.692+00:00", "level": "WARNING", "function": "api", "message": "request rejected: missing or wrong API key", "path": "/claims/CLM-62299563"}
