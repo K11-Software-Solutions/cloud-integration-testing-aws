@@ -1,0 +1,80 @@
+[
+  {
+    "id": "b91535-correction",
+    "batch_id": "b91535-correction",
+    "fingerprint": "e1d82aa396b436f17135227498abf0a527b16fce08f8c45a58e9887c9bb214fd",
+    "status": "COMPLETE",
+    "correlation_id": "corr-8d39be528d57401db3a5279ce34caf11",
+    "blob_etag": "0x2545FC3A18F7200",
+    "lease_until": 0,
+    "owner": "3ca96895-6c7a-4fe2-95f6-1f7408d45f31",
+    "received": 8,
+    "loaded": 8,
+    "rejected": 0
+  },
+  {
+    "id": "b91535-duplicate-event",
+    "batch_id": "b91535-duplicate-event",
+    "fingerprint": "ca73e29597a43dbd8036c0b2ba1ec9324583794f9988ff7841c58cc777f36ec2",
+    "status": "COMPLETE",
+    "correlation_id": "corr-265ec819308c4200b78cfd1d028ae78f",
+    "blob_etag": "0x213BF48F23374E0",
+    "lease_until": 0,
+    "owner": "e85a997d-c32a-4b8c-b872-c4817b6e39cd",
+    "received": 24,
+    "loaded": 18,
+    "rejected": 6
+  },
+  {
+    "id": "b91535-e2e",
+    "batch_id": "b91535-e2e",
+    "fingerprint": "e47145a755236f6ec9497516df8a036e2b6f240b88417bdb446c61ff4697fe7c",
+    "status": "COMPLETE",
+    "correlation_id": "corr-24d805880ede418ea790427f453e6f6d",
+    "blob_etag": "0x21BE51B1C9F7CC0",
+    "lease_until": 0,
+    "owner": "24a05a47-6f13-4af8-a778-a4228b307914",
+    "received": 26,
+    "loaded": 20,
+    "rejected": 6
+  },
+  {
+    "id": "b91535-same-file-twice",
+    "batch_id": "b91535-same-file-twice",
+    "fingerprint": "351771b5367e677c5408821acfddf7fa52be9ae47095ea61390a5afb4202f9ee",
+    "status": "COMPLETE",
+    "correlation_id": "corr-a404898cb97341febd572770fb28ae7a",
+    "blob_etag": "0x259E6449981A480",
+    "lease_until": 0,
+    "owner": "88a004a0-eb78-462b-8e54-8cf8ae0ef90c",
+    "received": 12,
+    "loaded": 10,
+    "rejected": 2
+  },
+  {
+    "id": "b91535-timeout-first-attempt",
+    "batch_id": "b91535-timeout-first-attempt",
+    "fingerprint": "9862cfc491fdb9969e5d3ce7f6b22e43098a55bad480452cecf6389552afbda8",
+    "status": "COMPLETE",
+    "correlation_id": "corr-fa8a4bc9dc1b41899b9fabec033727cf",
+    "blob_etag": "0x236909F4F550980",
+    "lease_until": 0,
+    "owner": "55719786-e010-466e-8a3e-443520c06d8b",
+    "received": 4,
+    "loaded": 4,
+    "rejected": 0
+  },
+  {
+    "id": "b91535-transient-failure",
+    "batch_id": "b91535-transient-failure",
+    "fingerprint": "23166dde0a9db6852f4916a436cfdb31968159f14cb4d461b404b8d4d8da18fa",
+    "status": "COMPLETE",
+    "correlation_id": "corr-7f1b77116dd34d59a00ea7a08ad579c6",
+    "blob_etag": "0x26E9DD7234A4880",
+    "lease_until": 0,
+    "owner": "0f271333-085b-4fbd-a5df-c49f97f086de",
+    "received": 4,
+    "loaded": 4,
+    "rejected": 0
+  }
+]

@@ -1,11 +1,11 @@
-$ python -m pytest -p no:cacheprovider -rfE --tb=short -v --mode defects --junitxml C:\Users\kavit\OneDrive\Documents\automation\k11-tech\cloud-integration-testing-aws\results\sample\runs\D07\junit.xml --html C:\Users\kavit\OneDrive\Documents\automation\k11-tech\cloud-integration-testing-aws\results\sample\runs\D07\report.html --self-contained-html --defects D07
+$ python -m pytest -p no:cacheprovider -rfE --tb=short -v --mode defects --junitxml results\sample\runs\D07\junit.xml --html results\sample\runs\D07\report.html --self-contained-html --defects D07
 # started 2026-11-28T18:54:56Z, exit code 1, 183 s
 
 ============================= test session starts =============================
-platform win32 -- Python 3.11.0, pytest-8.4.2, pluggy-1.6.0 -- C:\Users\kavit\AppData\Local\Programs\Python\Python311\python.exe
+platform win32 -- Python 3.11.0, pytest-8.4.2, pluggy-1.6.0 -- ~\AppData\Local\Programs\Python\Python311\python.exe
 metadata: {'Python': '3.11.0', 'Platform': 'Windows-10-10.0.26300-SP0', 'Packages': {'pytest': '8.4.2', 'pluggy': '1.6.0'}, 'Plugins': {'allure-pytest': '2.15.3', 'anyio': '4.11.0', 'deepeval': '3.7.8', 'langsmith': '0.8.9', 'asyncio': '1.3.0', 'base-url': '2.1.0', 'html': '4.1.1', 'json-report': '1.5.0', 'metadata': '3.1.1', 'repeat': '0.9.4', 'rerunfailures': '12.0', 'timeout': '2.4.0', 'respx': '0.23.1'}, 'JAVA_HOME': 'C:\\Program Files\\Java\\jdk-21', 'Target': 'localstack', 'Mode': 'defects', 'Defects': 'D07', 'LocalStack image': 'localstack/localstack:4.14.0', 'Base URL': ''}
 cloud lab: target=localstack mode=defects defects=D07
-rootdir: C:\Users\kavit\OneDrive\Documents\automation\k11-tech\cloud-integration-testing-aws
+rootdir: .
 configfile: pytest.ini
 testpaths: tests
 plugins: allure-pytest-2.15.3, anyio-4.11.0, deepeval-3.7.8, langsmith-0.8.9, asyncio-1.3.0, base-url-2.1.0, html-4.1.1, json-report-1.5.0, metadata-3.1.1, repeat-0.9.4, rerunfailures-12.0, timeout-2.4.0, respx-0.23.1
@@ -107,7 +107,7 @@ ____________________ test_unprocessed_items_are_sent_again ____________________
 tests\test_09_throttling.py:41: in test_unprocessed_items_are_sent_again
     stub.assert_no_pending_responses()  # both calls were made: nothing was dropped
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-C:\Users\kavit\AppData\Local\Programs\Python\Python311\Lib\site-packages\botocore\stub.py:359: in assert_no_pending_responses
+~\AppData\Local\Programs\Python\Python311\Lib\site-packages\botocore\stub.py:359: in assert_no_pending_responses
     raise AssertionError(f"{remaining} responses remaining in queue.")
 E   AssertionError: 1 responses remaining in queue.
 ______________________ test_throttling_error_is_retried _______________________
@@ -116,13 +116,13 @@ tests\test_09_throttling.py:50: in test_throttling_error_is_retried
 app\claims_app\writer.py:38: in write_items
     response = ddb.batch_write_item(RequestItems=request)
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-C:\Users\kavit\AppData\Local\Programs\Python\Python311\Lib\site-packages\botocore\client.py:606: in _api_call
+~\AppData\Local\Programs\Python\Python311\Lib\site-packages\botocore\client.py:606: in _api_call
     return self._make_api_call(operation_name, kwargs)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-C:\Users\kavit\AppData\Local\Programs\Python\Python311\Lib\site-packages\botocore\context.py:123: in wrapper
+~\AppData\Local\Programs\Python\Python311\Lib\site-packages\botocore\context.py:123: in wrapper
     return func(*args, **kwargs)
            ^^^^^^^^^^^^^^^^^^^^^
-C:\Users\kavit\AppData\Local\Programs\Python\Python311\Lib\site-packages\botocore\client.py:1094: in _make_api_call
+~\AppData\Local\Programs\Python\Python311\Lib\site-packages\botocore\client.py:1094: in _make_api_call
     raise error_class(parsed_response, operation_name)
 E   botocore.errorfactory.ProvisionedThroughputExceededException: An error occurred (ProvisionedThroughputExceededException) when calling the BatchWriteItem operation:
 ____________ test_writer_fails_loudly_when_throttling_never_stops _____________
@@ -140,8 +140,8 @@ tests\test_09_throttling.py:80: in test_sdk_retries_are_switched_on
 E   AssertionError: assert 1 >= 3
 E    +  where 1 = <built-in method get of dict object at 0x0000022E70DE12C0>('total_max_attempts', 0)
 E    +    where <built-in method get of dict object at 0x0000022E70DE12C0> = {'mode': 'standard', 'total_max_attempts': 1}.get
-- generated xml file: C:\Users\kavit\OneDrive\Documents\automation\k11-tech\cloud-integration-testing-aws\results\sample\runs\D07\junit.xml -
-- Generated html report: file:///C:/Users/kavit/OneDrive/Documents/automation/k11-tech/cloud-integration-testing-aws/results/sample/runs/D07/report.html -
+- generated xml file: results\sample\runs\D07\junit.xml -
+- Generated html report: results/sample/runs/D07/report.html -
 =========================== short test summary info ===========================
 FAILED tests/test_09_throttling.py::test_unprocessed_items_are_sent_again - A...
 FAILED tests/test_09_throttling.py::test_throttling_error_is_retried - botoco...

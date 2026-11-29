@@ -1,0 +1,11 @@
+eventgrid shim: watching container 'inbound', sending to queue 'intake'
+sent BlobCreated for e4a856-e2e.csv (etag 0x23A389CFECCD0E0)
+sent BlobCreated for e4a856-poison-missing-columns.csv (etag 0x26B85B95A21AB40)
+sent BlobCreated for e4a856-poison-not-utf8.csv (etag 0x205797A7B330140)
+sent BlobCreated for e4a856-timeout-first-attempt.csv (etag 0x2256BCD29CC8940)
+sent BlobCreated for e4a856-transient-failure.csv (etag 0x1E4CCF34CDF5100)
+sent BlobCreated for e4a856-duplicate-event.csv (etag 0x24579E4C350E340)
+sent BlobCreated for e4a856-same-file-twice.csv (etag 0x204861B8E6343E0)
+sent BlobCreated for e4a856-same-file-twice.csv (etag 0x279BCE4A8FBFEE0)
+sent BlobCreated for e4a856-correction.csv (etag 0x1BF0DE3BEF13970)
+sent BlobCreated for e4a856-correction.csv (etag 0x2231AE3849C4380)

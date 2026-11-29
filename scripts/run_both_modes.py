@@ -13,7 +13,6 @@ import datetime as dt
 import json
 import os
 import platform
-import shutil
 import subprocess
 import sys
 import time
@@ -26,17 +25,38 @@ from infra.defects import DEFECTS  # noqa: E402
 OUT = os.path.join(ROOT, "results", "sample")
 
 
+def empty_folder(folder):
+    """Empty the folder but keep it. (On a OneDrive-synced folder Windows can refuse to delete a folder itself.)"""
+    os.makedirs(folder, exist_ok=True)
+    for name in os.listdir(folder):
+        path = os.path.join(folder, name)
+        if os.path.isdir(path):
+            empty_folder(path)
+            try:
+                os.rmdir(path)
+            except OSError:
+                pass  # an empty folder left behind is harmless
+        else:
+            for attempt in range(5):
+                try:
+                    os.remove(path)
+                    break
+                except PermissionError:
+                    if attempt == 4:
+                        raise
+                    time.sleep(1)
+
+
 def pytest_run(mode, defects=None):
     """One pytest session. Everything it produced is kept in results/sample/runs/<label>/ as evidence."""
     label = defects or mode
     folder = os.path.join(OUT, "runs", label)
-    if os.path.isdir(folder):
-        shutil.rmtree(folder)
-    os.makedirs(folder)
+    empty_folder(folder)
     xml = os.path.join(folder, "junit.xml")
+    rel = os.path.relpath(folder, ROOT)  # relative paths keep the local folder name out of the published outputs
     cmd = [sys.executable, "-m", "pytest", "-p", "no:cacheprovider", "-rfE", "--tb=short", "-v",
-           "--mode", mode, "--junitxml", xml,
-           "--html", os.path.join(folder, "report.html"), "--self-contained-html"]
+           "--mode", mode, "--junitxml", os.path.join(rel, "junit.xml"),
+           "--html", os.path.join(rel, "report.html"), "--self-contained-html"]
     if defects:
         cmd += ["--defects", defects]
     started = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -45,10 +65,12 @@ def pytest_run(mode, defects=None):
     seconds = time.perf_counter() - t0
     with open(os.path.join(folder, "pytest-output.txt"), "w", encoding="utf-8") as f:
         f.write("$ python %s\n# started %s, exit code %d, %.0f s\n\n" % (" ".join(cmd[1:]), started, proc.returncode, seconds))
-        f.write(proc.stdout + proc.stderr)
+        f.write((proc.stdout + proc.stderr).replace(os.path.expanduser("~"), "~"))  # no local user folder in outputs
     docker = subprocess.run(["docker", "logs", "--since", started, "claims-lab-localstack"], capture_output=True, text=True)
     with open(os.path.join(folder, "localstack-container.log"), "w", encoding="utf-8") as f:
         f.write(docker.stdout + docker.stderr)
+    from cloudtest.reporting import scrub_local_details
+    scrub_local_details(folder, ROOT)  # no local paths, home folder or machine name in published outputs
     tests, failed = [], []
     if os.path.exists(xml):
         from cloudtest.reporting import markdown_summary

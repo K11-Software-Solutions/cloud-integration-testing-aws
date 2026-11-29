@@ -5,6 +5,10 @@ __pycache__/
 .stack-outputs.json
 /results/*
 !/results/sample/
+!/results/azure/
 !/results/ci/
 docs/pdf/guide.html
 data/sample_claims.csv
+.azure-lab/
+.azure-stack.json
+docs/pdf/azure_manual.html

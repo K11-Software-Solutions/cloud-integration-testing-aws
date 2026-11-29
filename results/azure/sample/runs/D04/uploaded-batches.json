@@ -1,0 +1,58 @@
+[
+  {
+    "batch_id": "e4a856-poison-not-utf8",
+    "blob": "e4a856-poison-not-utf8.csv",
+    "correlation_id": "corr-83806b3ad68e4e3c91356dfddcac326d",
+    "rows": 0,
+    "settled": "dlq"
+  },
+  {
+    "batch_id": "e4a856-poison-missing-columns",
+    "blob": "e4a856-poison-missing-columns.csv",
+    "correlation_id": "corr-0403e16dac8748da9d8f3c03148ee3ef",
+    "rows": 0,
+    "settled": "dlq"
+  },
+  {
+    "batch_id": "e4a856-transient-failure",
+    "blob": "e4a856-transient-failure.csv",
+    "correlation_id": "corr-4f67a4088841435cb4d0c3cace9568bb",
+    "rows": 4,
+    "settled": "complete"
+  },
+  {
+    "batch_id": "e4a856-timeout-first-attempt",
+    "blob": "e4a856-timeout-first-attempt.csv",
+    "correlation_id": "corr-a3e7fb8f3817457ba23acd0099746a3f",
+    "rows": 4,
+    "settled": "complete"
+  },
+  {
+    "batch_id": "e4a856-e2e",
+    "blob": "e4a856-e2e.csv",
+    "correlation_id": "corr-148233b11e694f2f8631a53a4cafcf8a",
+    "rows": 26,
+    "settled": "complete"
+  },
+  {
+    "batch_id": "e4a856-duplicate-event",
+    "blob": "e4a856-duplicate-event.csv",
+    "correlation_id": "corr-ccc319fdd9da4890a2d32990323416e0",
+    "rows": 8,
+    "settled": "complete"
+  },
+  {
+    "batch_id": "e4a856-same-file-twice",
+    "blob": "e4a856-same-file-twice.csv",
+    "correlation_id": "corr-780634cb10304a2da5fae0cff4a75ddf",
+    "rows": 6,
+    "settled": "complete"
+  },
+  {
+    "batch_id": "e4a856-correction",
+    "blob": "e4a856-correction.csv",
+    "correlation_id": "corr-6c7b74cbfe514cea9680b57bf462a965",
+    "rows": 4,
+    "settled": "complete"
+  }
+]

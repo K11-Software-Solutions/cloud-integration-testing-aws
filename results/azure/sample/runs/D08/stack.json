@@ -1,0 +1,34 @@
+{
+  "target": "azure-emulators",
+  "mode": "defects",
+  "defects": [
+    "D08"
+  ],
+  "parameters": {
+    "maxDeliveryCount": 3,
+    "lockDuration": "PT30S",
+    "functionTimeout": "00:00:10",
+    "maxAutoLockRenewalDuration": "00:05:00",
+    "grantBroadAccess": false,
+    "apiKeyLiteral": ""
+  },
+  "names": {
+    "inbound_container": "inbound",
+    "reports_container": "reports",
+    "database": "claimslab",
+    "claims_container": "claims",
+    "batches_container": "batches",
+    "intake_queue": "intake",
+    "rejects_queue": "rejects",
+    "load_complete_topic": "load-complete",
+    "test_subscription": "lab-tests"
+  },
+  "functions": [
+    "validator",
+    "claims_api",
+    "summary",
+    "summary_rerun"
+  ],
+  "functions_url": "http://127.0.0.1:7071",
+  "deploy_seconds": 48.8
+}

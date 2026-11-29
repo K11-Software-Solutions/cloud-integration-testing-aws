@@ -150,7 +150,7 @@ python -m pytest --mode defects       # ten planted defects: tests fail on purpo
   <tr><td>3</td><td>11–14</td><td>You can plan real-AWS non-functional tests, run the suite in CI, map it to Azure and GCP, and answer interview questions.</td></tr></table>
   <h2>A note on numbers and on what was run</h2>
   <p>All results in this guide are <b>lab results</b> on LocalStack 4.14.0 (community image) with synthetic data, on a Windows 11 laptop with Python 3.11. They are real outputs of this repository and show which tests catch which bugs. They are <b>not</b> measurements of AWS, and the timings are laptop timings. There is no real patient data anywhere in the repository.</p>
-  <p>Run and checked: the full suite in clean mode and in defects mode, each defect on its own, and a k6 functional smoke test against the local API. <b>Not run:</b> anything on a real AWS account (chapter 11 is an outline), IAM enforcement and X-Ray (not available in the free LocalStack image), and anything on Azure or Google Cloud (chapter 13 is a mapping).</p>
+  <p>Run and checked: the full suite in clean mode and in defects mode, each defect on its own, and a k6 functional smoke test against the local API. <b>Not run:</b> anything on a real AWS account (chapter 11 is an outline), IAM enforcement and X-Ray (not available in the free LocalStack image), and anything on a real Azure subscription or on Google Cloud (chapter 13 is a mapping; the Azure version of the lab runs on local emulators and has its own manual).</p>
 </section>
 
 <section class="toc"><h1 class="front-title">Contents</h1><table class="toc-table">{toc}</table></section>

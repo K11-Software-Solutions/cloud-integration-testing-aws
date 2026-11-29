@@ -1,0 +1,701 @@
+WEBSITES_INCLUDE_CLOUD_CERTS is not set to true.
+
+MS_FUNCTION_LOGS 4,,mesh-placeholder,,RuntimeVersionInventory,Functions.Linux.RuntimeInventory,"runtime=python;actualVersion=3.12.16;probeStatus=success","Runtime version inventory.",4.1055.300.9,2026-11-29T02:08:06.345Z,,"",,,,,,
+info: Function.validator[1]
+      Executing 'Functions.validator' (Reason='(null)', Id=543dc9e9-dbce-4386-931c-00a6c3551004)
+info: Function.validator[1]
+      Executing 'Functions.validator' (Reason='(null)', Id=5cfa7bf0-364d-4189-b18c-b84e2938a8e0)
+info: Function.validator[1]
+      Executing 'Functions.validator' (Reason='(null)', Id=7dea2fca-b02e-4df7-b929-79aa0d04219e)
+info: Function.validator[1]
+      Executing 'Functions.validator' (Reason='(null)', Id=be6c63e7-1aeb-4235-885a-18903d3740d3)
+info: Function.validator[0]
+      Trigger Details: MessageId: c4b80ab6-c57e-4f10-98f8-5953ee106cd8, SequenceNumber: 1, DeliveryCount: 1, EnqueuedTimeUtc: 2026-11-29T02:08:13.5020000+00:00, LockedUntilUtc: 2026-11-29T02:08:43.6170000+00:00, SessionId: (null)
+info: Function.validator[0]
+      Trigger Details: MessageId: d9f60fd3-f6bb-4682-a1b4-55097c3f2fdc, SequenceNumber: 3, DeliveryCount: 1, EnqueuedTimeUtc: 2026-11-29T02:08:13.6210000+00:00, LockedUntilUtc: 2026-11-29T02:08:43.6300000+00:00, SessionId: (null)
+info: Function.validator[0]
+      Trigger Details: MessageId: 94907c4b-a395-43f3-89ca-a5123eea7d4a, SequenceNumber: 2, DeliveryCount: 1, EnqueuedTimeUtc: 2026-11-29T02:08:13.6120000+00:00, LockedUntilUtc: 2026-11-29T02:08:43.6300000+00:00, SessionId: (null)
+info: Function.validator[0]
+      Trigger Details: MessageId: 6c8b23b2-a713-4cfa-8a55-07ae226a02ec, SequenceNumber: 4, DeliveryCount: 1, EnqueuedTimeUtc: 2026-11-29T02:08:13.6290000+00:00, LockedUntilUtc: 2026-11-29T02:08:43.6360000+00:00, SessionId: (null)
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T02:08:14.040+00:00", "level": "INFO", "function": "validator", "message": "file received", "correlation_id": "corr-b387d4cfa7fc471583b6b1250fc6448a", "batch_id": "fb87b8-timeout-first-attempt", "attempt": 1, "container": "inbound", "blob": "fb87b8-timeout-first-attempt.csv", "size_bytes": 448}
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T02:08:14.042+00:00", "level": "INFO", "function": "validator", "message": "file received", "correlation_id": "corr-96e6fd50bb464eefb5d68f2d6be38f0f", "batch_id": "fb87b8-poison-missing-columns", "attempt": 1, "container": "inbound", "blob": "fb87b8-poison-missing-columns.csv", "size_bytes": 37}
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T02:08:14.044+00:00", "level": "INFO", "function": "validator", "message": "file received", "correlation_id": "corr-5817429da3cd45d183e241923b0a0559", "batch_id": "fb87b8-e2e", "attempt": 1, "container": "inbound", "blob": "fb87b8-e2e.csv", "size_bytes": 2282}
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T02:08:14.050+00:00", "level": "INFO", "function": "validator", "message": "file received", "correlation_id": "corr-d6703eb9bc244492903f740818cab9fa", "batch_id": "fb87b8-poison-not-utf8", "attempt": 1, "container": "inbound", "blob": "fb87b8-poison-not-utf8.csv", "size_bytes": 33}
+fail: Function.validator.User[0]
+      {"ts": "2026-11-29T02:08:14.162+00:00", "level": "ERROR", "function": "validator", "message": "file failed, Service Bus will retry it", "correlation_id": "corr-96e6fd50bb464eefb5d68f2d6be38f0f", "batch_id": "fb87b8-poison-missing-columns", "attempt": 1, "error_type": "PoisonFile", "error": "required column(s) missing: claim_id, member_name, member_dob, provider_id, service_date, place_of_service, procedure_code"}
+fail: Function.validator.User[0]
+      {"ts": "2026-11-29T02:08:14.166+00:00", "level": "ERROR", "function": "validator", "message": "file failed, Service Bus will retry it", "correlation_id": "corr-d6703eb9bc244492903f740818cab9fa", "batch_id": "fb87b8-poison-not-utf8", "attempt": 1, "error_type": "PoisonFile", "error": "file is not UTF-8 text (invalid start byte at byte 0)"}
+warn: Function.validator.User[0]
+      {"ts": "2026-11-29T02:08:14.172+00:00", "level": "WARNING", "function": "validator", "message": "chaos: sleeping past the function timeout on purpose", "correlation_id": "corr-b387d4cfa7fc471583b6b1250fc6448a", "batch_id": "fb87b8-timeout-first-attempt", "attempt": 1}
+fail: Function.validator[3]
+      Executed 'Functions.validator' (Failed, Id=be6c63e7-1aeb-4235-885a-18903d3740d3, Duration=506ms)
+      Microsoft.Azure.WebJobs.Host.FunctionInvocationException: Exception while executing function: Functions.validator
+       ---> Microsoft.Azure.WebJobs.Script.Workers.Rpc.RpcException: Result: Failure
+      Type: 
+      Exception: PoisonFile: file is not UTF-8 text (invalid start byte at byte 0)
+      Stack: Traceback (most recent call last):
+        File "/azure-functions-host/workers/python/3.12/LINUX/X64/azure_functions_worker/dispatcher.py", line 685, in _handle__invocation_request
+          call_result = await self._loop.run_in_executor(
+        File "/opt/python/3/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+          result = self.fn(*self.args, **self.kwargs)
+        File "/azure-functions-host/workers/python/3.12/LINUX/X64/azure_functions_worker/dispatcher.py", line 1019, in _run_sync_func
+          return ExtensionManager.get_sync_invocation_wrapper(context,
+        File "/azure-functions-host/workers/python/3.12/LINUX/X64/azure_functions_worker/extension.py", line 211, in _raw_invocation_wrapper
+          result = function(**args)
+        File "/home/site/wwwroot/function_app.py", line 23, in validator_fn
+          validator.handle(msg.get_body().decode("utf-8", "replace"), msg.delivery_count, msg.message_id)
+        File "/home/site/wwwroot/claims_azure/validator.py", line 173, in handle
+          return process_file(container_name, blob_name, attempt, message_id)
+        File "/home/site/wwwroot/claims_azure/validator.py", line 95, in process_file
+          return _load(container_name, blob_name, batch_id, attempt, owner, ctx)
+        File "/home/site/wwwroot/claims_azure/validator.py", line 117, in _load
+          rows = validation.parse_csv(body)
+        File "/home/site/wwwroot/claims_app/validation.py", line 31, in parse_csv
+          raise PoisonFile("file is not UTF-8 text (%s at byte %d)" % (e.reason, e.start)) from None
+      claims_app.validation.PoisonFile: file is not UTF-8 text (invalid start byte at byte 0)
+      
+         at Microsoft.Azure.WebJobs.Script.Description.WorkerFunctionInvoker.InvokeCore(Object[] parameters, FunctionInvocationContext context) in /src/azure-functions-host/src/WebJobs.Script.Grpc/WorkerFunctionInvoker.cs:line 103
+         at Microsoft.Azure.WebJobs.Script.Description.FunctionInvokerBase.Invoke(Object[] parameters) in /src/azure-functions-host/src/WebJobs.Script/Description/FunctionInvokerBase.cs:line 82
+         at Microsoft.Azure.WebJobs.Host.Executors.VoidTaskMethodInvoker`2.InvokeAsync(TReflected instance, Object[] arguments) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/VoidTaskMethodInvoker.cs:line 20
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionInvoker`2.InvokeAsync(Object instance, Object[] arguments) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionInvoker.cs:line 53
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.InvokeWithTimeoutAsync(IFunctionInvoker invoker, ParameterHelper parameterHelper, CancellationTokenSource timeoutTokenSource, CancellationTokenSource functionCancellationTokenSource, Boolean throwOnTimeout, TimeSpan timerInterval, IFunctionInstance instance) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 590
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.ExecuteWithWatchersAsync(IFunctionInstanceEx instance, ParameterHelper parameterHelper, ILogger logger, CancellationTokenSource functionCancellationTokenSource) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 532
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.ExecuteWithLoggingAsync(IFunctionInstanceEx instance, FunctionStartedMessage message, FunctionInstanceLogEntry instanceLogEntry, ParameterHelper parameterHelper, ILogger logger, CancellationToken cancellationToken) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 315
+         --- End of inner exception stack trace ---
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.ExecuteWithLoggingAsync(IFunctionInstanceEx instance, FunctionStartedMessage message, FunctionInstanceLogEntry instanceLogEntry, ParameterHelper parameterHelper, ILogger logger, CancellationToken cancellationToken) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 361
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.TryExecuteAsync(IFunctionInstance functionInstance, CancellationToken cancellationToken) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 113
+fail: Function.validator[3]
+      Executed 'Functions.validator' (Failed, Id=7dea2fca-b02e-4df7-b929-79aa0d04219e, Duration=506ms)
+      Microsoft.Azure.WebJobs.Host.FunctionInvocationException: Exception while executing function: Functions.validator
+       ---> Microsoft.Azure.WebJobs.Script.Workers.Rpc.RpcException: Result: Failure
+      Type: 
+      Exception: PoisonFile: required column(s) missing: claim_id, member_name, member_dob, provider_id, service_date, place_of_service, procedure_code
+      Stack: Traceback (most recent call last):
+        File "/azure-functions-host/workers/python/3.12/LINUX/X64/azure_functions_worker/dispatcher.py", line 685, in _handle__invocation_request
+          call_result = await self._loop.run_in_executor(
+        File "/opt/python/3/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+          result = self.fn(*self.args, **self.kwargs)
+        File "/azure-functions-host/workers/python/3.12/LINUX/X64/azure_functions_worker/dispatcher.py", line 1019, in _run_sync_func
+          return ExtensionManager.get_sync_invocation_wrapper(context,
+        File "/azure-functions-host/workers/python/3.12/LINUX/X64/azure_functions_worker/extension.py", line 211, in _raw_invocation_wrapper
+          result = function(**args)
+        File "/home/site/wwwroot/function_app.py", line 23, in validator_fn
+          validator.handle(msg.get_body().decode("utf-8", "replace"), msg.delivery_count, msg.message_id)
+        File "/home/site/wwwroot/claims_azure/validator.py", line 173, in handle
+          return process_file(container_name, blob_name, attempt, message_id)
+        File "/home/site/wwwroot/claims_azure/validator.py", line 95, in process_file
+          return _load(container_name, blob_name, batch_id, attempt, owner, ctx)
+        File "/home/site/wwwroot/claims_azure/validator.py", line 117, in _load
+          rows = validation.parse_csv(body)
+        File "/home/site/wwwroot/claims_app/validation.py", line 35, in parse_csv
+          raise PoisonFile("required column(s) missing: %s" % ", ".join(missing))
+      claims_app.validation.PoisonFile: required column(s) missing: claim_id, member_name, member_dob, provider_id, service_date, place_of_service, procedure_code
+      
+         at Microsoft.Azure.WebJobs.Script.Description.WorkerFunctionInvoker.InvokeCore(Object[] parameters, FunctionInvocationContext context) in /src/azure-functions-host/src/WebJobs.Script.Grpc/WorkerFunctionInvoker.cs:line 103
+         at Microsoft.Azure.WebJobs.Script.Description.FunctionInvokerBase.Invoke(Object[] parameters) in /src/azure-functions-host/src/WebJobs.Script/Description/FunctionInvokerBase.cs:line 82
+         at Microsoft.Azure.WebJobs.Host.Executors.VoidTaskMethodInvoker`2.InvokeAsync(TReflected instance, Object[] arguments) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/VoidTaskMethodInvoker.cs:line 20
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionInvoker`2.InvokeAsync(Object instance, Object[] arguments) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionInvoker.cs:line 53
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.InvokeWithTimeoutAsync(IFunctionInvoker invoker, ParameterHelper parameterHelper, CancellationTokenSource timeoutTokenSource, CancellationTokenSource functionCancellationTokenSource, Boolean throwOnTimeout, TimeSpan timerInterval, IFunctionInstance instance) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 590
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.ExecuteWithWatchersAsync(IFunctionInstanceEx instance, ParameterHelper parameterHelper, ILogger logger, CancellationTokenSource functionCancellationTokenSource) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 532
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.ExecuteWithLoggingAsync(IFunctionInstanceEx instance, FunctionStartedMessage message, FunctionInstanceLogEntry instanceLogEntry, ParameterHelper parameterHelper, ILogger logger, CancellationToken cancellationToken) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 315
+         --- End of inner exception stack trace ---
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.ExecuteWithLoggingAsync(IFunctionInstanceEx instance, FunctionStartedMessage message, FunctionInstanceLogEntry instanceLogEntry, ParameterHelper parameterHelper, ILogger logger, CancellationToken cancellationToken) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 361
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.TryExecuteAsync(IFunctionInstance functionInstance, CancellationToken cancellationToken) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 113
+fail: Host.Results[0]
+      Microsoft.Azure.WebJobs.Host.FunctionInvocationException: Exception while executing function: Functions.validator
+       ---> Microsoft.Azure.WebJobs.Script.Workers.Rpc.RpcException: Result: Failure
+      Type: 
+      Exception: PoisonFile: file is not UTF-8 text (invalid start byte at byte 0)
+      Stack: Traceback (most recent call last):
+        File "/azure-functions-host/workers/python/3.12/LINUX/X64/azure_functions_worker/dispatcher.py", line 685, in _handle__invocation_request
+          call_result = await self._loop.run_in_executor(
+        File "/opt/python/3/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+          result = self.fn(*self.args, **self.kwargs)
+        File "/azure-functions-host/workers/python/3.12/LINUX/X64/azure_functions_worker/dispatcher.py", line 1019, in _run_sync_func
+          return ExtensionManager.get_sync_invocation_wrapper(context,
+        File "/azure-functions-host/workers/python/3.12/LINUX/X64/azure_functions_worker/extension.py", line 211, in _raw_invocation_wrapper
+          result = function(**args)
+        File "/home/site/wwwroot/function_app.py", line 23, in validator_fn
+          validator.handle(msg.get_body().decode("utf-8", "replace"), msg.delivery_count, msg.message_id)
+        File "/home/site/wwwroot/claims_azure/validator.py", line 173, in handle
+          return process_file(container_name, blob_name, attempt, message_id)
+        File "/home/site/wwwroot/claims_azure/validator.py", line 95, in process_file
+          return _load(container_name, blob_name, batch_id, attempt, owner, ctx)
+        File "/home/site/wwwroot/claims_azure/validator.py", line 117, in _load
+          rows = validation.parse_csv(body)
+        File "/home/site/wwwroot/claims_app/validation.py", line 31, in parse_csv
+          raise PoisonFile("file is not UTF-8 text (%s at byte %d)" % (e.reason, e.start)) from None
+      claims_app.validation.PoisonFile: file is not UTF-8 text (invalid start byte at byte 0)
+      
+         at Microsoft.Azure.WebJobs.Script.Description.WorkerFunctionInvoker.InvokeCore(Object[] parameters, FunctionInvocationContext context) in /src/azure-functions-host/src/WebJobs.Script.Grpc/WorkerFunctionInvoker.cs:line 103
+         at Microsoft.Azure.WebJobs.Script.Description.FunctionInvokerBase.Invoke(Object[] parameters) in /src/azure-functions-host/src/WebJobs.Script/Description/FunctionInvokerBase.cs:line 82
+         at Microsoft.Azure.WebJobs.Host.Executors.VoidTaskMethodInvoker`2.InvokeAsync(TReflected instance, Object[] arguments) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/VoidTaskMethodInvoker.cs:line 20
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionInvoker`2.InvokeAsync(Object instance, Object[] arguments) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionInvoker.cs:line 53
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.InvokeWithTimeoutAsync(IFunctionInvoker invoker, ParameterHelper parameterHelper, CancellationTokenSource timeoutTokenSource, CancellationTokenSource functionCancellationTokenSource, Boolean throwOnTimeout, TimeSpan timerInterval, IFunctionInstance instance) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 590
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.ExecuteWithWatchersAsync(IFunctionInstanceEx instance, ParameterHelper parameterHelper, ILogger logger, CancellationTokenSource functionCancellationTokenSource) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 532
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.ExecuteWithLoggingAsync(IFunctionInstanceEx instance, FunctionStartedMessage message, FunctionInstanceLogEntry instanceLogEntry, ParameterHelper parameterHelper, ILogger logger, CancellationToken cancellationToken) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 315
+         --- End of inner exception stack trace ---
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.ExecuteWithLoggingAsync(IFunctionInstanceEx instance, FunctionStartedMessage message, FunctionInstanceLogEntry instanceLogEntry, ParameterHelper parameterHelper, ILogger logger, CancellationToken cancellationToken) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 361
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.TryExecuteAsync(IFunctionInstance functionInstance, CancellationToken cancellationToken) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 113
+fail: Host.Results[0]
+      Microsoft.Azure.WebJobs.Host.FunctionInvocationException: Exception while executing function: Functions.validator
+       ---> Microsoft.Azure.WebJobs.Script.Workers.Rpc.RpcException: Result: Failure
+      Type: 
+      Exception: PoisonFile: required column(s) missing: claim_id, member_name, member_dob, provider_id, service_date, place_of_service, procedure_code
+      Stack: Traceback (most recent call last):
+        File "/azure-functions-host/workers/python/3.12/LINUX/X64/azure_functions_worker/dispatcher.py", line 685, in _handle__invocation_request
+          call_result = await self._loop.run_in_executor(
+        File "/opt/python/3/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+          result = self.fn(*self.args, **self.kwargs)
+        File "/azure-functions-host/workers/python/3.12/LINUX/X64/azure_functions_worker/dispatcher.py", line 1019, in _run_sync_func
+          return ExtensionManager.get_sync_invocation_wrapper(context,
+        File "/azure-functions-host/workers/python/3.12/LINUX/X64/azure_functions_worker/extension.py", line 211, in _raw_invocation_wrapper
+          result = function(**args)
+        File "/home/site/wwwroot/function_app.py", line 23, in validator_fn
+          validator.handle(msg.get_body().decode("utf-8", "replace"), msg.delivery_count, msg.message_id)
+        File "/home/site/wwwroot/claims_azure/validator.py", line 173, in handle
+          return process_file(container_name, blob_name, attempt, message_id)
+        File "/home/site/wwwroot/claims_azure/validator.py", line 95, in process_file
+          return _load(container_name, blob_name, batch_id, attempt, owner, ctx)
+        File "/home/site/wwwroot/claims_azure/validator.py", line 117, in _load
+          rows = validation.parse_csv(body)
+        File "/home/site/wwwroot/claims_app/validation.py", line 35, in parse_csv
+          raise PoisonFile("required column(s) missing: %s" % ", ".join(missing))
+      claims_app.validation.PoisonFile: required column(s) missing: claim_id, member_name, member_dob, provider_id, service_date, place_of_service, procedure_code
+      
+         at Microsoft.Azure.WebJobs.Script.Description.WorkerFunctionInvoker.InvokeCore(Object[] parameters, FunctionInvocationContext context) in /src/azure-functions-host/src/WebJobs.Script.Grpc/WorkerFunctionInvoker.cs:line 103
+         at Microsoft.Azure.WebJobs.Script.Description.FunctionInvokerBase.Invoke(Object[] parameters) in /src/azure-functions-host/src/WebJobs.Script/Description/FunctionInvokerBase.cs:line 82
+         at Microsoft.Azure.WebJobs.Host.Executors.VoidTaskMethodInvoker`2.InvokeAsync(TReflected instance, Object[] arguments) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/VoidTaskMethodInvoker.cs:line 20
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionInvoker`2.InvokeAsync(Object instance, Object[] arguments) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionInvoker.cs:line 53
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.InvokeWithTimeoutAsync(IFunctionInvoker invoker, ParameterHelper parameterHelper, CancellationTokenSource timeoutTokenSource, CancellationTokenSource functionCancellationTokenSource, Boolean throwOnTimeout, TimeSpan timerInterval, IFunctionInstance instance) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 590
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.ExecuteWithWatchersAsync(IFunctionInstanceEx instance, ParameterHelper parameterHelper, ILogger logger, CancellationTokenSource functionCancellationTokenSource) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 532
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.ExecuteWithLoggingAsync(IFunctionInstanceEx instance, FunctionStartedMessage message, FunctionInstanceLogEntry instanceLogEntry, ParameterHelper parameterHelper, ILogger logger, CancellationToken cancellationToken) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 315
+         --- End of inner exception stack trace ---
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.ExecuteWithLoggingAsync(IFunctionInstanceEx instance, FunctionStartedMessage message, FunctionInstanceLogEntry instanceLogEntry, ParameterHelper parameterHelper, ILogger logger, CancellationToken cancellationToken) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 361
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.TryExecuteAsync(IFunctionInstance functionInstance, CancellationToken cancellationToken) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 113
+fail: Azure.Messaging.ServiceBus[104]
+      intake-30b68e20-2c73-44d5-be7e-f6c774d10a7d: User message handler complete: Message: SequenceNumber: 3, Exception: Microsoft.Azure.WebJobs.Host.FunctionInvocationException: Exception while executing function: Functions.validator
+       ---> Microsoft.Azure.WebJobs.Script.Workers.Rpc.RpcException: Result: Failure
+      Type: 
+      Exception: PoisonFile: file is not UTF-8 text (invalid start byte at byte 0)
+      Stack: Traceback (most recent call last):
+        File "/azure-functions-host/workers/python/3.12/LINUX/X64/azure_functions_worker/dispatcher.py", line 685, in _handle__invocation_request
+          call_result = await self._loop.run_in_executor(
+        File "/opt/python/3/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+          result = self.fn(*self.args, **self.kwargs)
+        File "/azure-functions-host/workers/python/3.12/LINUX/X64/azure_functions_worker/dispatcher.py", line 1019, in _run_sync_func
+          return ExtensionManager.get_sync_invocation_wrapper(context,
+        File "/azure-functions-host/workers/python/3.12/LINUX/X64/azure_functions_worker/extension.py", line 211, in _raw_invocation_wrapper
+          result = function(**args)
+        File "/home/site/wwwroot/function_app.py", line 23, in validator_fn
+          validator.handle(msg.get_body().decode("utf-8", "replace"), msg.delivery_count, msg.message_id)
+        File "/home/site/wwwroot/claims_azure/validator.py", line 173, in handle
+          return process_file(container_name, blob_name, attempt, message_id)
+        File "/home/site/wwwroot/claims_azure/validator.py", line 95, in process_file
+          return _load(container_name, blob_name, batch_id, attempt, owner, ctx)
+        File "/home/site/wwwroot/claims_azure/validator.py", line 117, in _load
+          rows = validation.parse_csv(body)
+        File "/home/site/wwwroot/claims_app/validation.py", line 31, in parse_csv
+          raise PoisonFile("file is not UTF-8 text (%s at byte %d)" % (e.reason, e.start)) from None
+      claims_app.validation.PoisonFile: file is not UTF-8 text (invalid start byte at byte 0)
+      
+         at Microsoft.Azure.WebJobs.Script.Description.WorkerFunctionInvoker.InvokeCore(Object[] parameters, FunctionInvocationContext context) in /src/azure-functions-host/src/WebJobs.Script.Grpc/WorkerFunctionInvoker.cs:line 103
+         at Microsoft.Azure.WebJobs.Script.Description.FunctionInvokerBase.Invoke(Object[] parameters) in /src/azure-functions-host/src/WebJobs.Script/Description/FunctionInvokerBase.cs:line 82
+         at Microsoft.Azure.WebJobs.Host.Executors.VoidTaskMethodInvoker`2.InvokeAsync(TReflected instance, Object[] arguments) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/VoidTaskMethodInvoker.cs:line 20
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionInvoker`2.InvokeAsync(Object instance, Object[] arguments) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionInvoker.cs:line 53
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.InvokeWithTimeoutAsync(IFunctionInvoker invoker, ParameterHelper parameterHelper, CancellationTokenSource timeoutTokenSource, CancellationTokenSource functionCancellationTokenSource, Boolean throwOnTimeout, TimeSpan timerInterval, IFunctionInstance instance) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 590
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.ExecuteWithWatchersAsync(IFunctionInstanceEx instance, ParameterHelper parameterHelper, ILogger logger, CancellationTokenSource functionCancellationTokenSource) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 532
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.ExecuteWithLoggingAsync(IFunctionInstanceEx instance, FunctionStartedMessage message, FunctionInstanceLogEntry instanceLogEntry, ParameterHelper parameterHelper, ILogger logger, CancellationToken cancellationToken) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 315
+         --- End of inner exception stack trace ---
+         at Microsoft.Azure.WebJobs.ServiceBus.MessageProcessor.CompleteProcessingMessageAsync(ServiceBusMessageActions actions, ServiceBusReceivedMessage message, FunctionResult result, CancellationToken cancellationToken)
+         at Microsoft.Azure.WebJobs.ServiceBus.Listeners.ServiceBusListener.ProcessMessageAsync(ProcessMessageEventArgs args)
+         at Azure.Messaging.ServiceBus.ServiceBusProcessor.OnProcessMessageAsync(ProcessMessageEventArgs args)
+         at Azure.Messaging.ServiceBus.ReceiverManager.OnMessageHandler(EventArgs args)
+         at Azure.Messaging.ServiceBus.ReceiverManager.ProcessOneMessage(ServiceBusReceivedMessage triggerMessage, CancellationToken cancellationToken), LockToken: <lock-token>
+fail: Azure.Messaging.ServiceBus[104]
+      intake-30b68e20-2c73-44d5-be7e-f6c774d10a7d: User message handler complete: Message: SequenceNumber: 2, Exception: Microsoft.Azure.WebJobs.Host.FunctionInvocationException: Exception while executing function: Functions.validator
+       ---> Microsoft.Azure.WebJobs.Script.Workers.Rpc.RpcException: Result: Failure
+      Type: 
+      Exception: PoisonFile: required column(s) missing: claim_id, member_name, member_dob, provider_id, service_date, place_of_service, procedure_code
+      Stack: Traceback (most recent call last):
+        File "/azure-functions-host/workers/python/3.12/LINUX/X64/azure_functions_worker/dispatcher.py", line 685, in _handle__invocation_request
+          call_result = await self._loop.run_in_executor(
+        File "/opt/python/3/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+          result = self.fn(*self.args, **self.kwargs)
+        File "/azure-functions-host/workers/python/3.12/LINUX/X64/azure_functions_worker/dispatcher.py", line 1019, in _run_sync_func
+          return ExtensionManager.get_sync_invocation_wrapper(context,
+        File "/azure-functions-host/workers/python/3.12/LINUX/X64/azure_functions_worker/extension.py", line 211, in _raw_invocation_wrapper
+          result = function(**args)
+        File "/home/site/wwwroot/function_app.py", line 23, in validator_fn
+          validator.handle(msg.get_body().decode("utf-8", "replace"), msg.delivery_count, msg.message_id)
+        File "/home/site/wwwroot/claims_azure/validator.py", line 173, in handle
+          return process_file(container_name, blob_name, attempt, message_id)
+        File "/home/site/wwwroot/claims_azure/validator.py", line 95, in process_file
+          return _load(container_name, blob_name, batch_id, attempt, owner, ctx)
+        File "/home/site/wwwroot/claims_azure/validator.py", line 117, in _load
+          rows = validation.parse_csv(body)
+        File "/home/site/wwwroot/claims_app/validation.py", line 35, in parse_csv
+          raise PoisonFile("required column(s) missing: %s" % ", ".join(missing))
+      claims_app.validation.PoisonFile: required column(s) missing: claim_id, member_name, member_dob, provider_id, service_date, place_of_service, procedure_code
+      
+         at Microsoft.Azure.WebJobs.Script.Description.WorkerFunctionInvoker.InvokeCore(Object[] parameters, FunctionInvocationContext context) in /src/azure-functions-host/src/WebJobs.Script.Grpc/WorkerFunctionInvoker.cs:line 103
+         at Microsoft.Azure.WebJobs.Script.Description.FunctionInvokerBase.Invoke(Object[] parameters) in /src/azure-functions-host/src/WebJobs.Script/Description/FunctionInvokerBase.cs:line 82
+         at Microsoft.Azure.WebJobs.Host.Executors.VoidTaskMethodInvoker`2.InvokeAsync(TReflected instance, Object[] arguments) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/VoidTaskMethodInvoker.cs:line 20
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionInvoker`2.InvokeAsync(Object instance, Object[] arguments) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionInvoker.cs:line 53
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.InvokeWithTimeoutAsync(IFunctionInvoker invoker, ParameterHelper parameterHelper, CancellationTokenSource timeoutTokenSource, CancellationTokenSource functionCancellationTokenSource, Boolean throwOnTimeout, TimeSpan timerInterval, IFunctionInstance instance) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 590
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.ExecuteWithWatchersAsync(IFunctionInstanceEx instance, ParameterHelper parameterHelper, ILogger logger, CancellationTokenSource functionCancellationTokenSource) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 532
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.ExecuteWithLoggingAsync(IFunctionInstanceEx instance, FunctionStartedMessage message, FunctionInstanceLogEntry instanceLogEntry, ParameterHelper parameterHelper, ILogger logger, CancellationToken cancellationToken) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 315
+         --- End of inner exception stack trace ---
+         at Microsoft.Azure.WebJobs.ServiceBus.MessageProcessor.CompleteProcessingMessageAsync(ServiceBusMessageActions actions, ServiceBusReceivedMessage message, FunctionResult result, CancellationToken cancellationToken)
+         at Microsoft.Azure.WebJobs.ServiceBus.Listeners.ServiceBusListener.ProcessMessageAsync(ProcessMessageEventArgs args)
+         at Azure.Messaging.ServiceBus.ServiceBusProcessor.OnProcessMessageAsync(ProcessMessageEventArgs args)
+         at Azure.Messaging.ServiceBus.ReceiverManager.OnMessageHandler(EventArgs args)
+         at Azure.Messaging.ServiceBus.ReceiverManager.ProcessOneMessage(ServiceBusReceivedMessage triggerMessage, CancellationToken cancellationToken), LockToken: <lock-token>
+fail: Microsoft.Azure.WebJobs.ServiceBus.Listeners.ServiceBusListener[0]
+      Message processing error (Action=ProcessMessageCallback, EntityPath=intake, Endpoint=servicebus)
+      Microsoft.Azure.WebJobs.Host.FunctionInvocationException: Exception while executing function: Functions.validator
+       ---> Microsoft.Azure.WebJobs.Script.Workers.Rpc.RpcException: Result: Failure
+      Type: 
+      Exception: PoisonFile: required column(s) missing: claim_id, member_name, member_dob, provider_id, service_date, place_of_service, procedure_code
+      Stack: Traceback (most recent call last):
+        File "/azure-functions-host/workers/python/3.12/LINUX/X64/azure_functions_worker/dispatcher.py", line 685, in _handle__invocation_request
+          call_result = await self._loop.run_in_executor(
+        File "/opt/python/3/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+          result = self.fn(*self.args, **self.kwargs)
+        File "/azure-functions-host/workers/python/3.12/LINUX/X64/azure_functions_worker/dispatcher.py", line 1019, in _run_sync_func
+          return ExtensionManager.get_sync_invocation_wrapper(context,
+        File "/azure-functions-host/workers/python/3.12/LINUX/X64/azure_functions_worker/extension.py", line 211, in _raw_invocation_wrapper
+          result = function(**args)
+        File "/home/site/wwwroot/function_app.py", line 23, in validator_fn
+          validator.handle(msg.get_body().decode("utf-8", "replace"), msg.delivery_count, msg.message_id)
+        File "/home/site/wwwroot/claims_azure/validator.py", line 173, in handle
+          return process_file(container_name, blob_name, attempt, message_id)
+        File "/home/site/wwwroot/claims_azure/validator.py", line 95, in process_file
+          return _load(container_name, blob_name, batch_id, attempt, owner, ctx)
+        File "/home/site/wwwroot/claims_azure/validator.py", line 117, in _load
+          rows = validation.parse_csv(body)
+        File "/home/site/wwwroot/claims_app/validation.py", line 35, in parse_csv
+          raise PoisonFile("required column(s) missing: %s" % ", ".join(missing))
+      claims_app.validation.PoisonFile: required column(s) missing: claim_id, member_name, member_dob, provider_id, service_date, place_of_service, procedure_code
+      
+         at Microsoft.Azure.WebJobs.Script.Description.WorkerFunctionInvoker.InvokeCore(Object[] parameters, FunctionInvocationContext context) in /src/azure-functions-host/src/WebJobs.Script.Grpc/WorkerFunctionInvoker.cs:line 103
+         at Microsoft.Azure.WebJobs.Script.Description.FunctionInvokerBase.Invoke(Object[] parameters) in /src/azure-functions-host/src/WebJobs.Script/Description/FunctionInvokerBase.cs:line 82
+         at Microsoft.Azure.WebJobs.Host.Executors.VoidTaskMethodInvoker`2.InvokeAsync(TReflected instance, Object[] arguments) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/VoidTaskMethodInvoker.cs:line 20
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionInvoker`2.InvokeAsync(Object instance, Object[] arguments) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionInvoker.cs:line 53
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.InvokeWithTimeoutAsync(IFunctionInvoker invoker, ParameterHelper parameterHelper, CancellationTokenSource timeoutTokenSource, CancellationTokenSource functionCancellationTokenSource, Boolean throwOnTimeout, TimeSpan timerInterval, IFunctionInstance instance) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 590
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.ExecuteWithWatchersAsync(IFunctionInstanceEx instance, ParameterHelper parameterHelper, ILogger logger, CancellationTokenSource functionCancellationTokenSource) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 532
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.ExecuteWithLoggingAsync(IFunctionInstanceEx instance, FunctionStartedMessage message, FunctionInstanceLogEntry instanceLogEntry, ParameterHelper parameterHelper, ILogger logger, CancellationToken cancellationToken) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 315
+         --- End of inner exception stack trace ---
+         at Microsoft.Azure.WebJobs.ServiceBus.MessageProcessor.CompleteProcessingMessageAsync(ServiceBusMessageActions actions, ServiceBusReceivedMessage message, FunctionResult result, CancellationToken cancellationToken)
+         at Microsoft.Azure.WebJobs.ServiceBus.Listeners.ServiceBusListener.ProcessMessageAsync(ProcessMessageEventArgs args)
+         at Azure.Messaging.ServiceBus.ServiceBusProcessor.OnProcessMessageAsync(ProcessMessageEventArgs args)
+         at Azure.Messaging.ServiceBus.ReceiverManager.OnMessageHandler(EventArgs args)
+         at Azure.Messaging.ServiceBus.ReceiverManager.ProcessOneMessage(ServiceBusReceivedMessage triggerMessage, CancellationToken cancellationToken)
+fail: Microsoft.Azure.WebJobs.ServiceBus.Listeners.ServiceBusListener[0]
+      Message processing error (Action=ProcessMessageCallback, EntityPath=intake, Endpoint=servicebus)
+      Microsoft.Azure.WebJobs.Host.FunctionInvocationException: Exception while executing function: Functions.validator
+       ---> Microsoft.Azure.WebJobs.Script.Workers.Rpc.RpcException: Result: Failure
+      Type: 
+      Exception: PoisonFile: file is not UTF-8 text (invalid start byte at byte 0)
+      Stack: Traceback (most recent call last):
+        File "/azure-functions-host/workers/python/3.12/LINUX/X64/azure_functions_worker/dispatcher.py", line 685, in _handle__invocation_request
+          call_result = await self._loop.run_in_executor(
+        File "/opt/python/3/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+          result = self.fn(*self.args, **self.kwargs)
+        File "/azure-functions-host/workers/python/3.12/LINUX/X64/azure_functions_worker/dispatcher.py", line 1019, in _run_sync_func
+          return ExtensionManager.get_sync_invocation_wrapper(context,
+        File "/azure-functions-host/workers/python/3.12/LINUX/X64/azure_functions_worker/extension.py", line 211, in _raw_invocation_wrapper
+          result = function(**args)
+        File "/home/site/wwwroot/function_app.py", line 23, in validator_fn
+          validator.handle(msg.get_body().decode("utf-8", "replace"), msg.delivery_count, msg.message_id)
+        File "/home/site/wwwroot/claims_azure/validator.py", line 173, in handle
+          return process_file(container_name, blob_name, attempt, message_id)
+        File "/home/site/wwwroot/claims_azure/validator.py", line 95, in process_file
+          return _load(container_name, blob_name, batch_id, attempt, owner, ctx)
+        File "/home/site/wwwroot/claims_azure/validator.py", line 117, in _load
+          rows = validation.parse_csv(body)
+        File "/home/site/wwwroot/claims_app/validation.py", line 31, in parse_csv
+          raise PoisonFile("file is not UTF-8 text (%s at byte %d)" % (e.reason, e.start)) from None
+      claims_app.validation.PoisonFile: file is not UTF-8 text (invalid start byte at byte 0)
+      
+         at Microsoft.Azure.WebJobs.Script.Description.WorkerFunctionInvoker.InvokeCore(Object[] parameters, FunctionInvocationContext context) in /src/azure-functions-host/src/WebJobs.Script.Grpc/WorkerFunctionInvoker.cs:line 103
+         at Microsoft.Azure.WebJobs.Script.Description.FunctionInvokerBase.Invoke(Object[] parameters) in /src/azure-functions-host/src/WebJobs.Script/Description/FunctionInvokerBase.cs:line 82
+         at Microsoft.Azure.WebJobs.Host.Executors.VoidTaskMethodInvoker`2.InvokeAsync(TReflected instance, Object[] arguments) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/VoidTaskMethodInvoker.cs:line 20
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionInvoker`2.InvokeAsync(Object instance, Object[] arguments) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionInvoker.cs:line 53
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.InvokeWithTimeoutAsync(IFunctionInvoker invoker, ParameterHelper parameterHelper, CancellationTokenSource timeoutTokenSource, CancellationTokenSource functionCancellationTokenSource, Boolean throwOnTimeout, TimeSpan timerInterval, IFunctionInstance instance) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 590
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.ExecuteWithWatchersAsync(IFunctionInstanceEx instance, ParameterHelper parameterHelper, ILogger logger, CancellationTokenSource functionCancellationTokenSource) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 532
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.ExecuteWithLoggingAsync(IFunctionInstanceEx instance, FunctionStartedMessage message, FunctionInstanceLogEntry instanceLogEntry, ParameterHelper parameterHelper, ILogger logger, CancellationToken cancellationToken) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 315
+         --- End of inner exception stack trace ---
+         at Microsoft.Azure.WebJobs.ServiceBus.MessageProcessor.CompleteProcessingMessageAsync(ServiceBusMessageActions actions, ServiceBusReceivedMessage message, FunctionResult result, CancellationToken cancellationToken)
+         at Microsoft.Azure.WebJobs.ServiceBus.Listeners.ServiceBusListener.ProcessMessageAsync(ProcessMessageEventArgs args)
+         at Azure.Messaging.ServiceBus.ServiceBusProcessor.OnProcessMessageAsync(ProcessMessageEventArgs args)
+         at Azure.Messaging.ServiceBus.ReceiverManager.OnMessageHandler(EventArgs args)
+         at Azure.Messaging.ServiceBus.ReceiverManager.ProcessOneMessage(ServiceBusReceivedMessage triggerMessage, CancellationToken cancellationToken)
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T02:08:14.353+00:00", "level": "INFO", "function": "validator", "message": "claims written", "correlation_id": "corr-5817429da3cd45d183e241923b0a0559", "batch_id": "fb87b8-e2e", "attempt": 1, "loaded": 20}
+info: Function.validator[1]
+      Executing 'Functions.validator' (Reason='(null)', Id=447869f0-8717-40f8-812e-037b2b82086b)
+info: Function.validator[0]
+      Trigger Details: MessageId: eed258dd-e2e3-40df-aed4-4804a424fd16, SequenceNumber: 5, DeliveryCount: 1, EnqueuedTimeUtc: 2026-11-29T02:08:13.6370000+00:00, LockedUntilUtc: 2026-11-29T02:08:44.3630000+00:00, SessionId: (null)
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T02:08:14.373+00:00", "level": "INFO", "function": "validator", "message": "file received", "correlation_id": "corr-574f775244e0493bbced2d1079eca655", "batch_id": "fb87b8-transient-failure", "attempt": 1, "container": "inbound", "blob": "fb87b8-transient-failure.csv", "size_bytes": 447}
+warn: Function.validator.User[0]
+      {"ts": "2026-11-29T02:08:14.393+00:00", "level": "WARNING", "function": "validator", "message": "chaos: failing the first attempt on purpose", "correlation_id": "corr-574f775244e0493bbced2d1079eca655", "batch_id": "fb87b8-transient-failure", "attempt": 1}
+fail: Function.validator.User[0]
+      {"ts": "2026-11-29T02:08:14.394+00:00", "level": "ERROR", "function": "validator", "message": "file failed, Service Bus will retry it", "correlation_id": "corr-574f775244e0493bbced2d1079eca655", "batch_id": "fb87b8-transient-failure", "attempt": 1, "error_type": "RuntimeError", "error": "chaos: simulated downstream failure on attempt 1"}
+fail: Function.validator[3]
+      Executed 'Functions.validator' (Failed, Id=447869f0-8717-40f8-812e-037b2b82086b, Duration=33ms)
+      Microsoft.Azure.WebJobs.Host.FunctionInvocationException: Exception while executing function: Functions.validator
+       ---> Microsoft.Azure.WebJobs.Script.Workers.Rpc.RpcException: Result: Failure
+      Type: 
+      Exception: RuntimeError: chaos: simulated downstream failure on attempt 1
+      Stack: Traceback (most recent call last):
+        File "/azure-functions-host/workers/python/3.12/LINUX/X64/azure_functions_worker/dispatcher.py", line 685, in _handle__invocation_request
+          call_result = await self._loop.run_in_executor(
+        File "/opt/python/3/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+          result = self.fn(*self.args, **self.kwargs)
+        File "/azure-functions-host/workers/python/3.12/LINUX/X64/azure_functions_worker/dispatcher.py", line 1019, in _run_sync_func
+          return ExtensionManager.get_sync_invocation_wrapper(context,
+        File "/azure-functions-host/workers/python/3.12/LINUX/X64/azure_functions_worker/extension.py", line 211, in _raw_invocation_wrapper
+          result = function(**args)
+        File "/home/site/wwwroot/function_app.py", line 23, in validator_fn
+          validator.handle(msg.get_body().decode("utf-8", "replace"), msg.delivery_count, msg.message_id)
+        File "/home/site/wwwroot/claims_azure/validator.py", line 173, in handle
+          return process_file(container_name, blob_name, attempt, message_id)
+        File "/home/site/wwwroot/claims_azure/validator.py", line 95, in process_file
+          return _load(container_name, blob_name, batch_id, attempt, owner, ctx)
+        File "/home/site/wwwroot/claims_azure/validator.py", line 116, in _load
+          _chaos(metadata, attempt, log)
+        File "/home/site/wwwroot/claims_azure/validator.py", line 78, in _chaos
+          raise RuntimeError("chaos: simulated downstream failure on attempt 1")
+      RuntimeError: chaos: simulated downstream failure on attempt 1
+      
+         at Microsoft.Azure.WebJobs.Script.Description.WorkerFunctionInvoker.InvokeCore(Object[] parameters, FunctionInvocationContext context) in /src/azure-functions-host/src/WebJobs.Script.Grpc/WorkerFunctionInvoker.cs:line 103
+         at Microsoft.Azure.WebJobs.Script.Description.FunctionInvokerBase.Invoke(Object[] parameters) in /src/azure-functions-host/src/WebJobs.Script/Description/FunctionInvokerBase.cs:line 82
+         at Microsoft.Azure.WebJobs.Host.Executors.VoidTaskMethodInvoker`2.InvokeAsync(TReflected instance, Object[] arguments) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/VoidTaskMethodInvoker.cs:line 20
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionInvoker`2.InvokeAsync(Object instance, Object[] arguments) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionInvoker.cs:line 53
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.InvokeWithTimeoutAsync(IFunctionInvoker invoker, ParameterHelper parameterHelper, CancellationTokenSource timeoutTokenSource, CancellationTokenSource functionCancellationTokenSource, Boolean throwOnTimeout, TimeSpan timerInterval, IFunctionInstance instance) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 590
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.ExecuteWithWatchersAsync(IFunctionInstanceEx instance, ParameterHelper parameterHelper, ILogger logger, CancellationTokenSource functionCancellationTokenSource) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 532
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.ExecuteWithLoggingAsync(IFunctionInstanceEx instance, FunctionStartedMessage message, FunctionInstanceLogEntry instanceLogEntry, ParameterHelper parameterHelper, ILogger logger, CancellationToken cancellationToken) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 315
+         --- End of inner exception stack trace ---
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.ExecuteWithLoggingAsync(IFunctionInstanceEx instance, FunctionStartedMessage message, FunctionInstanceLogEntry instanceLogEntry, ParameterHelper parameterHelper, ILogger logger, CancellationToken cancellationToken) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 361
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.TryExecuteAsync(IFunctionInstance functionInstance, CancellationToken cancellationToken) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 113
+fail: Host.Results[0]
+      Microsoft.Azure.WebJobs.Host.FunctionInvocationException: Exception while executing function: Functions.validator
+       ---> Microsoft.Azure.WebJobs.Script.Workers.Rpc.RpcException: Result: Failure
+      Type: 
+      Exception: RuntimeError: chaos: simulated downstream failure on attempt 1
+      Stack: Traceback (most recent call last):
+        File "/azure-functions-host/workers/python/3.12/LINUX/X64/azure_functions_worker/dispatcher.py", line 685, in _handle__invocation_request
+          call_result = await self._loop.run_in_executor(
+        File "/opt/python/3/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+          result = self.fn(*self.args, **self.kwargs)
+        File "/azure-functions-host/workers/python/3.12/LINUX/X64/azure_functions_worker/dispatcher.py", line 1019, in _run_sync_func
+          return ExtensionManager.get_sync_invocation_wrapper(context,
+        File "/azure-functions-host/workers/python/3.12/LINUX/X64/azure_functions_worker/extension.py", line 211, in _raw_invocation_wrapper
+          result = function(**args)
+        File "/home/site/wwwroot/function_app.py", line 23, in validator_fn
+          validator.handle(msg.get_body().decode("utf-8", "replace"), msg.delivery_count, msg.message_id)
+        File "/home/site/wwwroot/claims_azure/validator.py", line 173, in handle
+          return process_file(container_name, blob_name, attempt, message_id)
+        File "/home/site/wwwroot/claims_azure/validator.py", line 95, in process_file
+          return _load(container_name, blob_name, batch_id, attempt, owner, ctx)
+        File "/home/site/wwwroot/claims_azure/validator.py", line 116, in _load
+          _chaos(metadata, attempt, log)
+        File "/home/site/wwwroot/claims_azure/validator.py", line 78, in _chaos
+          raise RuntimeError("chaos: simulated downstream failure on attempt 1")
+      RuntimeError: chaos: simulated downstream failure on attempt 1
+      
+         at Microsoft.Azure.WebJobs.Script.Description.WorkerFunctionInvoker.InvokeCore(Object[] parameters, FunctionInvocationContext context) in /src/azure-functions-host/src/WebJobs.Script.Grpc/WorkerFunctionInvoker.cs:line 103
+         at Microsoft.Azure.WebJobs.Script.Description.FunctionInvokerBase.Invoke(Object[] parameters) in /src/azure-functions-host/src/WebJobs.Script/Description/FunctionInvokerBase.cs:line 82
+         at Microsoft.Azure.WebJobs.Host.Executors.VoidTaskMethodInvoker`2.InvokeAsync(TReflected instance, Object[] arguments) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/VoidTaskMethodInvoker.cs:line 20
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionInvoker`2.InvokeAsync(Object instance, Object[] arguments) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionInvoker.cs:line 53
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.InvokeWithTimeoutAsync(IFunctionInvoker invoker, ParameterHelper parameterHelper, CancellationTokenSource timeoutTokenSource, CancellationTokenSource functionCancellationTokenSource, Boolean throwOnTimeout, TimeSpan timerInterval, IFunctionInstance instance) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 590
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.ExecuteWithWatchersAsync(IFunctionInstanceEx instance, ParameterHelper parameterHelper, ILogger logger, CancellationTokenSource functionCancellationTokenSource) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 532
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.ExecuteWithLoggingAsync(IFunctionInstanceEx instance, FunctionStartedMessage message, FunctionInstanceLogEntry instanceLogEntry, ParameterHelper parameterHelper, ILogger logger, CancellationToken cancellationToken) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 315
+         --- End of inner exception stack trace ---
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.ExecuteWithLoggingAsync(IFunctionInstanceEx instance, FunctionStartedMessage message, FunctionInstanceLogEntry instanceLogEntry, ParameterHelper parameterHelper, ILogger logger, CancellationToken cancellationToken) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 361
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.TryExecuteAsync(IFunctionInstance functionInstance, CancellationToken cancellationToken) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 113
+fail: Azure.Messaging.ServiceBus[104]
+      intake-30b68e20-2c73-44d5-be7e-f6c774d10a7d: User message handler complete: Message: SequenceNumber: 5, Exception: Microsoft.Azure.WebJobs.Host.FunctionInvocationException: Exception while executing function: Functions.validator
+       ---> Microsoft.Azure.WebJobs.Script.Workers.Rpc.RpcException: Result: Failure
+      Type: 
+      Exception: RuntimeError: chaos: simulated downstream failure on attempt 1
+      Stack: Traceback (most recent call last):
+        File "/azure-functions-host/workers/python/3.12/LINUX/X64/azure_functions_worker/dispatcher.py", line 685, in _handle__invocation_request
+          call_result = await self._loop.run_in_executor(
+        File "/opt/python/3/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+          result = self.fn(*self.args, **self.kwargs)
+        File "/azure-functions-host/workers/python/3.12/LINUX/X64/azure_functions_worker/dispatcher.py", line 1019, in _run_sync_func
+          return ExtensionManager.get_sync_invocation_wrapper(context,
+        File "/azure-functions-host/workers/python/3.12/LINUX/X64/azure_functions_worker/extension.py", line 211, in _raw_invocation_wrapper
+          result = function(**args)
+        File "/home/site/wwwroot/function_app.py", line 23, in validator_fn
+          validator.handle(msg.get_body().decode("utf-8", "replace"), msg.delivery_count, msg.message_id)
+        File "/home/site/wwwroot/claims_azure/validator.py", line 173, in handle
+          return process_file(container_name, blob_name, attempt, message_id)
+        File "/home/site/wwwroot/claims_azure/validator.py", line 95, in process_file
+          return _load(container_name, blob_name, batch_id, attempt, owner, ctx)
+        File "/home/site/wwwroot/claims_azure/validator.py", line 116, in _load
+          _chaos(metadata, attempt, log)
+        File "/home/site/wwwroot/claims_azure/validator.py", line 78, in _chaos
+          raise RuntimeError("chaos: simulated downstream failure on attempt 1")
+      RuntimeError: chaos: simulated downstream failure on attempt 1
+      
+         at Microsoft.Azure.WebJobs.Script.Description.WorkerFunctionInvoker.InvokeCore(Object[] parameters, FunctionInvocationContext context) in /src/azure-functions-host/src/WebJobs.Script.Grpc/WorkerFunctionInvoker.cs:line 103
+         at Microsoft.Azure.WebJobs.Script.Description.FunctionInvokerBase.Invoke(Object[] parameters) in /src/azure-functions-host/src/WebJobs.Script/Description/FunctionInvokerBase.cs:line 82
+         at Microsoft.Azure.WebJobs.Host.Executors.VoidTaskMethodInvoker`2.InvokeAsync(TReflected instance, Object[] arguments) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/VoidTaskMethodInvoker.cs:line 20
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionInvoker`2.InvokeAsync(Object instance, Object[] arguments) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionInvoker.cs:line 53
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.InvokeWithTimeoutAsync(IFunctionInvoker invoker, ParameterHelper parameterHelper, CancellationTokenSource timeoutTokenSource, CancellationTokenSource functionCancellationTokenSource, Boolean throwOnTimeout, TimeSpan timerInterval, IFunctionInstance instance) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 590
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.ExecuteWithWatchersAsync(IFunctionInstanceEx instance, ParameterHelper parameterHelper, ILogger logger, CancellationTokenSource functionCancellationTokenSource) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 532
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.ExecuteWithLoggingAsync(IFunctionInstanceEx instance, FunctionStartedMessage message, FunctionInstanceLogEntry instanceLogEntry, ParameterHelper parameterHelper, ILogger logger, CancellationToken cancellationToken) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 315
+         --- End of inner exception stack trace ---
+         at Microsoft.Azure.WebJobs.ServiceBus.MessageProcessor.CompleteProcessingMessageAsync(ServiceBusMessageActions actions, ServiceBusReceivedMessage message, FunctionResult result, CancellationToken cancellationToken)
+         at Microsoft.Azure.WebJobs.ServiceBus.Listeners.ServiceBusListener.ProcessMessageAsync(ProcessMessageEventArgs args)
+         at Azure.Messaging.ServiceBus.ServiceBusProcessor.OnProcessMessageAsync(ProcessMessageEventArgs args)
+         at Azure.Messaging.ServiceBus.ReceiverManager.OnMessageHandler(EventArgs args)
+         at Azure.Messaging.ServiceBus.ReceiverManager.ProcessOneMessage(ServiceBusReceivedMessage triggerMessage, CancellationToken cancellationToken), LockToken: <lock-token>
+fail: Microsoft.Azure.WebJobs.ServiceBus.Listeners.ServiceBusListener[0]
+      Message processing error (Action=ProcessMessageCallback, EntityPath=intake, Endpoint=servicebus)
+      Microsoft.Azure.WebJobs.Host.FunctionInvocationException: Exception while executing function: Functions.validator
+       ---> Microsoft.Azure.WebJobs.Script.Workers.Rpc.RpcException: Result: Failure
+      Type: 
+      Exception: RuntimeError: chaos: simulated downstream failure on attempt 1
+      Stack: Traceback (most recent call last):
+        File "/azure-functions-host/workers/python/3.12/LINUX/X64/azure_functions_worker/dispatcher.py", line 685, in _handle__invocation_request
+          call_result = await self._loop.run_in_executor(
+        File "/opt/python/3/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+          result = self.fn(*self.args, **self.kwargs)
+        File "/azure-functions-host/workers/python/3.12/LINUX/X64/azure_functions_worker/dispatcher.py", line 1019, in _run_sync_func
+          return ExtensionManager.get_sync_invocation_wrapper(context,
+        File "/azure-functions-host/workers/python/3.12/LINUX/X64/azure_functions_worker/extension.py", line 211, in _raw_invocation_wrapper
+          result = function(**args)
+        File "/home/site/wwwroot/function_app.py", line 23, in validator_fn
+          validator.handle(msg.get_body().decode("utf-8", "replace"), msg.delivery_count, msg.message_id)
+        File "/home/site/wwwroot/claims_azure/validator.py", line 173, in handle
+          return process_file(container_name, blob_name, attempt, message_id)
+        File "/home/site/wwwroot/claims_azure/validator.py", line 95, in process_file
+          return _load(container_name, blob_name, batch_id, attempt, owner, ctx)
+        File "/home/site/wwwroot/claims_azure/validator.py", line 116, in _load
+          _chaos(metadata, attempt, log)
+        File "/home/site/wwwroot/claims_azure/validator.py", line 78, in _chaos
+          raise RuntimeError("chaos: simulated downstream failure on attempt 1")
+      RuntimeError: chaos: simulated downstream failure on attempt 1
+      
+         at Microsoft.Azure.WebJobs.Script.Description.WorkerFunctionInvoker.InvokeCore(Object[] parameters, FunctionInvocationContext context) in /src/azure-functions-host/src/WebJobs.Script.Grpc/WorkerFunctionInvoker.cs:line 103
+         at Microsoft.Azure.WebJobs.Script.Description.FunctionInvokerBase.Invoke(Object[] parameters) in /src/azure-functions-host/src/WebJobs.Script/Description/FunctionInvokerBase.cs:line 82
+         at Microsoft.Azure.WebJobs.Host.Executors.VoidTaskMethodInvoker`2.InvokeAsync(TReflected instance, Object[] arguments) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/VoidTaskMethodInvoker.cs:line 20
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionInvoker`2.InvokeAsync(Object instance, Object[] arguments) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionInvoker.cs:line 53
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.InvokeWithTimeoutAsync(IFunctionInvoker invoker, ParameterHelper parameterHelper, CancellationTokenSource timeoutTokenSource, CancellationTokenSource functionCancellationTokenSource, Boolean throwOnTimeout, TimeSpan timerInterval, IFunctionInstance instance) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 590
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.ExecuteWithWatchersAsync(IFunctionInstanceEx instance, ParameterHelper parameterHelper, ILogger logger, CancellationTokenSource functionCancellationTokenSource) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 532
+         at Microsoft.Azure.WebJobs.Host.Executors.FunctionExecutor.ExecuteWithLoggingAsync(IFunctionInstanceEx instance, FunctionStartedMessage message, FunctionInstanceLogEntry instanceLogEntry, ParameterHelper parameterHelper, ILogger logger, CancellationToken cancellationToken) in /_/src/Microsoft.Azure.WebJobs.Host/Executors/FunctionExecutor.cs:line 315
+         --- End of inner exception stack trace ---
+         at Microsoft.Azure.WebJobs.ServiceBus.MessageProcessor.CompleteProcessingMessageAsync(ServiceBusMessageActions actions, ServiceBusReceivedMessage message, FunctionResult result, CancellationToken cancellationToken)
+         at Microsoft.Azure.WebJobs.ServiceBus.Listeners.ServiceBusListener.ProcessMessageAsync(ProcessMessageEventArgs args)
+         at Azure.Messaging.ServiceBus.ServiceBusProcessor.OnProcessMessageAsync(ProcessMessageEventArgs args)
+         at Azure.Messaging.ServiceBus.ReceiverManager.OnMessageHandler(EventArgs args)
+         at Azure.Messaging.ServiceBus.ReceiverManager.ProcessOneMessage(ServiceBusReceivedMessage triggerMessage, CancellationToken cancellationToken)
+warn: Function.validator.User[0]
+      {"ts": "2026-11-29T02:08:14.896+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "correlation_id": "corr-5817429da3cd45d183e241923b0a0559", "batch_id": "fb87b8-e2e", "attempt": 1, "row_number": 3, "claim_id": "CLM-08011724", "reasons": ["PAID_AMOUNT_MORE_THAN_2_DECIMALS"]}
+warn: Function.validator.User[0]
+      {"ts": "2026-11-29T02:08:14.906+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "correlation_id": "corr-5817429da3cd45d183e241923b0a0559", "batch_id": "fb87b8-e2e", "attempt": 1, "row_number": 7, "claim_id": "CLM-41848607", "reasons": ["PAID_AMOUNT_OUT_OF_RANGE"]}
+warn: Function.validator.User[0]
+      {"ts": "2026-11-29T02:08:14.913+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "correlation_id": "corr-5817429da3cd45d183e241923b0a0559", "batch_id": "fb87b8-e2e", "attempt": 1, "row_number": 8, "claim_id": "CLM-25301563", "reasons": ["INVALID_MEMBER_ID"]}
+warn: Function.validator.User[0]
+      {"ts": "2026-11-29T02:08:14.921+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "correlation_id": "corr-5817429da3cd45d183e241923b0a0559", "batch_id": "fb87b8-e2e", "attempt": 1, "row_number": 15, "claim_id": "CLM-81742769", "reasons": ["SERVICE_DATE_IN_FUTURE"]}
+warn: Function.validator.User[0]
+      {"ts": "2026-11-29T02:08:14.930+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "correlation_id": "corr-5817429da3cd45d183e241923b0a0559", "batch_id": "fb87b8-e2e", "attempt": 1, "row_number": 20, "claim_id": "CLM-15926930", "reasons": ["UNKNOWN_PLACE_OF_SERVICE"]}
+warn: Function.validator.User[0]
+      {"ts": "2026-11-29T02:08:14.937+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "correlation_id": "corr-5817429da3cd45d183e241923b0a0559", "batch_id": "fb87b8-e2e", "attempt": 1, "row_number": 23, "claim_id": "CLM-43231511", "reasons": ["INVALID_PROVIDER_ID"]}
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T02:08:16.437+00:00", "level": "INFO", "function": "validator", "message": "load complete", "correlation_id": "corr-5817429da3cd45d183e241923b0a0559", "batch_id": "fb87b8-e2e", "attempt": 1, "received": 26, "loaded": 20, "rejected": 6}
+info: Function.validator[2]
+      Executed 'Functions.validator' (Succeeded, Id=543dc9e9-dbce-4386-931c-00a6c3551004, Duration=2757ms)
+info: Function.claims_api[1]
+      Executing 'Functions.claims_api' (Reason='This function was programmatically called via the host APIs.', Id=c98959df-91fa-4d6f-a9bd-6f97cc2f9509)
+info: Function.claims_api.User[0]
+      {"ts": "2026-11-29T02:08:17.486+00:00", "level": "INFO", "function": "api", "message": "claim returned", "correlation_id": "c98959df-91fa-4d6f-a9bd-6f97cc2f9509", "claim_id": "CLM-30145785"}
+info: Function.claims_api[2]
+      Executed 'Functions.claims_api' (Succeeded, Id=c98959df-91fa-4d6f-a9bd-6f97cc2f9509, Duration=19ms)
+info: Function.claims_api[1]
+      Executing 'Functions.claims_api' (Reason='This function was programmatically called via the host APIs.', Id=3c2330f4-b281-4ad6-90ae-6ad97b8ec05e)
+info: Function.claims_api.User[0]
+      {"ts": "2026-11-29T02:08:17.510+00:00", "level": "INFO", "function": "api", "message": "claim returned", "correlation_id": "3c2330f4-b281-4ad6-90ae-6ad97b8ec05e", "claim_id": "CLM-66036177"}
+info: Function.claims_api[2]
+      Executed 'Functions.claims_api' (Succeeded, Id=3c2330f4-b281-4ad6-90ae-6ad97b8ec05e, Duration=9ms)
+info: Function.claims_api[1]
+      Executing 'Functions.claims_api' (Reason='This function was programmatically called via the host APIs.', Id=c9f09b80-3bf1-4ec1-9108-5022a40abdc9)
+warn: Function.claims_api.User[0]
+      {"ts": "2026-11-29T02:08:17.542+00:00", "level": "WARNING", "function": "api", "message": "request rejected: missing or wrong API key", "correlation_id": "c9f09b80-3bf1-4ec1-9108-5022a40abdc9", "path": "/claims/CLM-30145785"}
+info: Function.claims_api[2]
+      Executed 'Functions.claims_api' (Succeeded, Id=c9f09b80-3bf1-4ec1-9108-5022a40abdc9, Duration=3ms)
+info: Function.claims_api[1]
+      Executing 'Functions.claims_api' (Reason='This function was programmatically called via the host APIs.', Id=a2d78595-ef6f-4755-8485-3953d5a1385b)
+warn: Function.claims_api.User[0]
+      {"ts": "2026-11-29T02:08:17.552+00:00", "level": "WARNING", "function": "api", "message": "request rejected: missing or wrong API key", "correlation_id": "a2d78595-ef6f-4755-8485-3953d5a1385b", "path": "/claims/CLM-30145785"}
+info: Function.claims_api[2]
+      Executed 'Functions.claims_api' (Succeeded, Id=a2d78595-ef6f-4755-8485-3953d5a1385b, Duration=3ms)
+info: Function.claims_api[1]
+      Executing 'Functions.claims_api' (Reason='This function was programmatically called via the host APIs.', Id=01675953-eeb7-4271-ac9d-5dbe63c399f8)
+info: Function.claims_api.User[0]
+      {"ts": "2026-11-29T02:08:17.566+00:00", "level": "INFO", "function": "api", "message": "claim not found", "correlation_id": "01675953-eeb7-4271-ac9d-5dbe63c399f8", "claim_id": "CLM-00000000"}
+info: Function.claims_api[2]
+      Executed 'Functions.claims_api' (Succeeded, Id=01675953-eeb7-4271-ac9d-5dbe63c399f8, Duration=8ms)
+info: Function.claims_api[1]
+      Executing 'Functions.claims_api' (Reason='This function was programmatically called via the host APIs.', Id=8e008ec2-6cd4-43b2-be0a-768713e169d9)
+info: Function.claims_api.User[0]
+      {"ts": "2026-11-29T02:08:17.581+00:00", "level": "INFO", "function": "api", "message": "claim not found", "correlation_id": "8e008ec2-6cd4-43b2-be0a-768713e169d9", "claim_id": "CLM-25301563"}
+info: Function.claims_api[2]
+      Executed 'Functions.claims_api' (Succeeded, Id=8e008ec2-6cd4-43b2-be0a-768713e169d9, Duration=7ms)
+info: Function.claims_api[1]
+      Executing 'Functions.claims_api' (Reason='This function was programmatically called via the host APIs.', Id=32b3f93c-b560-4159-90bf-1d6b92dfe7d4)
+info: Function.claims_api.User[0]
+      {"ts": "2026-11-29T02:08:17.603+00:00", "level": "INFO", "function": "api", "message": "batch returned", "correlation_id": "32b3f93c-b560-4159-90bf-1d6b92dfe7d4", "batch_id": "fb87b8-e2e"}
+info: Function.claims_api[2]
+      Executed 'Functions.claims_api' (Succeeded, Id=32b3f93c-b560-4159-90bf-1d6b92dfe7d4, Duration=15ms)
+info: Function.claims_api[1]
+      Executing 'Functions.claims_api' (Reason='This function was programmatically called via the host APIs.', Id=12a2db28-b630-4a41-9b91-9f4cf54ee9e5)
+info: Function.claims_api.User[0]
+      {"ts": "2026-11-29T02:08:34.067+00:00", "level": "INFO", "function": "api", "message": "claim returned", "correlation_id": "api-4c27772e80c74d31b8eb1a9745b9b353", "claim_id": "CLM-30145785"}
+info: Function.claims_api[2]
+      Executed 'Functions.claims_api' (Succeeded, Id=12a2db28-b630-4a41-9b91-9f4cf54ee9e5, Duration=8ms)
+info: Function.validator[1]
+      Executing 'Functions.validator' (Reason='(null)', Id=5d85fb1c-e5ed-4d95-be0b-eb4944e062bf)
+info: Function.validator[0]
+      Trigger Details: MessageId: fa3fec7d-1e5e-433d-9bd4-61dd32307bb9, SequenceNumber: 6, DeliveryCount: 1, EnqueuedTimeUtc: 2026-11-29T02:08:34.7600000+00:00, LockedUntilUtc: 2026-11-29T02:09:04.7930000+00:00, SessionId: (null)
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T02:08:34.802+00:00", "level": "INFO", "function": "validator", "message": "file received", "correlation_id": "corr-4b6528af5a094dfeb354a026136c8952", "batch_id": "fb87b8-duplicate-event", "attempt": 1, "container": "inbound", "blob": "fb87b8-duplicate-event.csv", "size_bytes": 781}
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T02:08:34.904+00:00", "level": "INFO", "function": "validator", "message": "claims written", "correlation_id": "corr-4b6528af5a094dfeb354a026136c8952", "batch_id": "fb87b8-duplicate-event", "attempt": 1, "loaded": 6}
+warn: Function.validator.User[0]
+      {"ts": "2026-11-29T02:08:35.374+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "correlation_id": "corr-4b6528af5a094dfeb354a026136c8952", "batch_id": "fb87b8-duplicate-event", "attempt": 1, "row_number": 5, "claim_id": "CLM-22917963", "reasons": ["INVALID_MEMBER_ID"]}
+warn: Function.validator.User[0]
+      {"ts": "2026-11-29T02:08:35.382+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "correlation_id": "corr-4b6528af5a094dfeb354a026136c8952", "batch_id": "fb87b8-duplicate-event", "attempt": 1, "row_number": 9, "claim_id": "CLM-30781357", "reasons": ["UNKNOWN_PLACE_OF_SERVICE"]}
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T02:08:36.937+00:00", "level": "INFO", "function": "validator", "message": "load complete", "correlation_id": "corr-4b6528af5a094dfeb354a026136c8952", "batch_id": "fb87b8-duplicate-event", "attempt": 1, "received": 8, "loaded": 6, "rejected": 2}
+info: Function.validator[2]
+      Executed 'Functions.validator' (Succeeded, Id=5d85fb1c-e5ed-4d95-be0b-eb4944e062bf, Duration=2143ms)
+info: Function.validator[1]
+      Executing 'Functions.validator' (Reason='(null)', Id=b629005d-a9c5-407d-8867-3ce045fbba13)
+info: Function.validator[0]
+      Trigger Details: MessageId: cbd5ec5d-abf3-471e-b74a-57fcbe0d8530, SequenceNumber: 7, DeliveryCount: 1, EnqueuedTimeUtc: 2026-11-29T02:08:39.0590000+00:00, LockedUntilUtc: 2026-11-29T02:09:09.0840000+00:00, SessionId: (null)
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T02:08:39.092+00:00", "level": "INFO", "function": "validator", "message": "file received", "correlation_id": "corr-4b6528af5a094dfeb354a026136c8952", "batch_id": "fb87b8-duplicate-event", "attempt": 1, "container": "inbound", "blob": "fb87b8-duplicate-event.csv", "size_bytes": 781}
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T02:08:39.102+00:00", "level": "INFO", "function": "validator", "message": "duplicate event: batch already loaded or in progress, skipping", "correlation_id": "corr-4b6528af5a094dfeb354a026136c8952", "batch_id": "fb87b8-duplicate-event", "attempt": 1}
+info: Function.validator[2]
+      Executed 'Functions.validator' (Succeeded, Id=b629005d-a9c5-407d-8867-3ce045fbba13, Duration=17ms)
+info: Function.validator[1]
+      Executing 'Functions.validator' (Reason='(null)', Id=abde6692-0b7c-4184-9ab0-06e13be897f8)
+info: Function.validator[0]
+      Trigger Details: MessageId: b0d04758-2433-45e2-bbf7-aa1f65f4c673, SequenceNumber: 8, DeliveryCount: 1, EnqueuedTimeUtc: 2026-11-29T02:08:40.0630000+00:00, LockedUntilUtc: 2026-11-29T02:09:10.0700000+00:00, SessionId: (null)
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T02:08:40.079+00:00", "level": "INFO", "function": "validator", "message": "file received", "correlation_id": "corr-4b6528af5a094dfeb354a026136c8952", "batch_id": "fb87b8-duplicate-event", "attempt": 1, "container": "inbound", "blob": "fb87b8-duplicate-event.csv", "size_bytes": 781}
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T02:08:40.087+00:00", "level": "INFO", "function": "validator", "message": "duplicate event: batch already loaded or in progress, skipping", "correlation_id": "corr-4b6528af5a094dfeb354a026136c8952", "batch_id": "fb87b8-duplicate-event", "attempt": 1}
+info: Function.validator[2]
+      Executed 'Functions.validator' (Succeeded, Id=abde6692-0b7c-4184-9ab0-06e13be897f8, Duration=17ms)
+info: Function.validator[1]
+      Executing 'Functions.validator' (Reason='(null)', Id=f1bb5313-1e7f-43ef-93df-bf63bd3700d8)
+info: Function.validator[0]
+      Trigger Details: MessageId: 9602bf7a-7ad9-416e-a30c-43d7ddbab4ae, SequenceNumber: 9, DeliveryCount: 1, EnqueuedTimeUtc: 2026-11-29T02:08:47.8790000+00:00, LockedUntilUtc: 2026-11-29T02:09:17.8870000+00:00, SessionId: (null)
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T02:08:47.895+00:00", "level": "INFO", "function": "validator", "message": "file received", "correlation_id": "corr-a9be938b191842229478119a90da05ce", "batch_id": "fb87b8-same-file-twice", "attempt": 1, "container": "inbound", "blob": "fb87b8-same-file-twice.csv", "size_bytes": 609}
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T02:08:47.948+00:00", "level": "INFO", "function": "validator", "message": "claims written", "correlation_id": "corr-a9be938b191842229478119a90da05ce", "batch_id": "fb87b8-same-file-twice", "attempt": 1, "loaded": 5}
+warn: Function.validator.User[0]
+      {"ts": "2026-11-29T02:08:48.434+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "correlation_id": "corr-a9be938b191842229478119a90da05ce", "batch_id": "fb87b8-same-file-twice", "attempt": 1, "row_number": 6, "claim_id": "CLM-00992730", "reasons": ["INVALID_MEMBER_ID"]}
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T02:08:49.983+00:00", "level": "INFO", "function": "validator", "message": "load complete", "correlation_id": "corr-a9be938b191842229478119a90da05ce", "batch_id": "fb87b8-same-file-twice", "attempt": 1, "received": 6, "loaded": 5, "rejected": 1}
+info: Function.validator[2]
+      Executed 'Functions.validator' (Succeeded, Id=f1bb5313-1e7f-43ef-93df-bf63bd3700d8, Duration=2096ms)
+info: Function.validator[1]
+      Executing 'Functions.validator' (Reason='(null)', Id=3e3b0d78-0e28-4c69-8d07-2500b1053ec1)
+info: Function.validator[0]
+      Trigger Details: MessageId: 7adaa5d9-8cf5-42df-b03b-5bff9a15f641, SequenceNumber: 10, DeliveryCount: 1, EnqueuedTimeUtc: 2026-11-29T02:08:51.9150000+00:00, LockedUntilUtc: 2026-11-29T02:09:21.9410000+00:00, SessionId: (null)
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T02:08:51.948+00:00", "level": "INFO", "function": "validator", "message": "file received", "correlation_id": "corr-a9be938b191842229478119a90da05ce", "batch_id": "fb87b8-same-file-twice", "attempt": 1, "container": "inbound", "blob": "fb87b8-same-file-twice.csv", "size_bytes": 609}
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T02:08:51.956+00:00", "level": "INFO", "function": "validator", "message": "duplicate event: batch already loaded or in progress, skipping", "correlation_id": "corr-a9be938b191842229478119a90da05ce", "batch_id": "fb87b8-same-file-twice", "attempt": 1}
+info: Function.validator[2]
+      Executed 'Functions.validator' (Succeeded, Id=3e3b0d78-0e28-4c69-8d07-2500b1053ec1, Duration=15ms)
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T02:08:54.205+00:00", "level": "INFO", "function": "validator", "message": "claims written", "correlation_id": "corr-b387d4cfa7fc471583b6b1250fc6448a", "batch_id": "fb87b8-timeout-first-attempt", "attempt": 1, "loaded": 4}
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T02:08:55.218+00:00", "level": "INFO", "function": "validator", "message": "load complete", "correlation_id": "corr-b387d4cfa7fc471583b6b1250fc6448a", "batch_id": "fb87b8-timeout-first-attempt", "attempt": 1, "received": 4, "loaded": 4, "rejected": 0}
+info: Function.validator[2]
+      Executed 'Functions.validator' (Succeeded, Id=5cfa7bf0-364d-4189-b18c-b84e2938a8e0, Duration=41532ms)
+fail: Azure.Messaging.ServiceBus[18]
+      intake-30b68e20-2c73-44d5-be7e-f6c774d10a7d-Receiver: CompleteAsync Exception: Azure.Messaging.ServiceBus.ServiceBusException: The lock supplied is invalid. Either the lock expired, or the message has already been removed from the queue. For more information please see https://aka.ms/ServiceBusExceptions . Reference:99fbf29e-21e0-41b6-b437-c27be38d76c8, TrackingId:4f704d7d000000010000001e6b0b890a_G0_B0, SystemTracker:gi::G0:24:amqp://servicebus/-2d3e3fe7;0:5:6:source(address:/intake,filter:[]), bi::in-connection25(G0-26)::session28::link30, Timestamp:2026-11-29T02:08:55 (MessageLockLost). For troubleshooting information, see https://aka.ms/azsdk/net/servicebus/exceptions/troubleshoot.
+         at Azure.Messaging.ServiceBus.Amqp.AmqpReceiver.DisposeMessageAsync(Guid lockToken, Outcome outcome, DispositionStatus disposition, TimeSpan timeout, IDictionary`2 propertiesToModify, String deadLetterReason, String deadLetterDescription)
+         at Azure.Messaging.ServiceBus.Amqp.AmqpReceiver.CompleteInternalAsync(Guid lockToken, TimeSpan timeout)
+         at Azure.Messaging.ServiceBus.Amqp.AmqpReceiver.<>c.<<CompleteAsync>b__47_0>d.MoveNext()
+      --- End of stack trace from previous location ---
+         at Azure.Messaging.ServiceBus.ServiceBusRetryPolicy.<>c__23`1.<<RunOperation>b__23_0>d.MoveNext()
+      --- End of stack trace from previous location ---
+         at Azure.Messaging.ServiceBus.ServiceBusRetryPolicy.RunOperation[T1,TResult](Func`4 operation, T1 t1, TransportConnectionScope scope, CancellationToken cancellationToken, Boolean logTimeoutRetriesAsVerbose)
+         at Azure.Messaging.ServiceBus.ServiceBusRetryPolicy.RunOperation[T1,TResult](Func`4 operation, T1 t1, TransportConnectionScope scope, CancellationToken cancellationToken, Boolean logTimeoutRetriesAsVerbose)
+         at Azure.Messaging.ServiceBus.ServiceBusRetryPolicy.RunOperation[T1](Func`4 operation, T1 t1, TransportConnectionScope scope, CancellationToken cancellationToken)
+         at Azure.Messaging.ServiceBus.Amqp.AmqpReceiver.CompleteAsync(Guid lockToken, CancellationToken cancellationToken)
+         at Azure.Messaging.ServiceBus.ServiceBusReceiver.CompleteMessageAsync(ServiceBusReceivedMessage message, CancellationToken cancellationToken). LockToken = 60c4e821-8670-48bb-984c-6c48a40cbe35
+fail: Microsoft.Azure.WebJobs.ServiceBus.Listeners.ServiceBusListener[0]
+      Message processing error (Action=Complete, EntityPath=intake, Endpoint=servicebus)
+      Azure.Messaging.ServiceBus.ServiceBusException: The lock supplied is invalid. Either the lock expired, or the message has already been removed from the queue. For more information please see https://aka.ms/ServiceBusExceptions . Reference:99fbf29e-21e0-41b6-b437-c27be38d76c8, TrackingId:4f704d7d000000010000001e6b0b890a_G0_B0, SystemTracker:gi::G0:24:amqp://servicebus/-2d3e3fe7;0:5:6:source(address:/intake,filter:[]), bi::in-connection25(G0-26)::session28::link30, Timestamp:2026-11-29T02:08:55 (MessageLockLost). For troubleshooting information, see https://aka.ms/azsdk/net/servicebus/exceptions/troubleshoot.
+         at Azure.Messaging.ServiceBus.Amqp.AmqpReceiver.DisposeMessageAsync(Guid lockToken, Outcome outcome, DispositionStatus disposition, TimeSpan timeout, IDictionary`2 propertiesToModify, String deadLetterReason, String deadLetterDescription)
+         at Azure.Messaging.ServiceBus.Amqp.AmqpReceiver.CompleteInternalAsync(Guid lockToken, TimeSpan timeout)
+         at Azure.Messaging.ServiceBus.Amqp.AmqpReceiver.<>c.<<CompleteAsync>b__47_0>d.MoveNext()
+      --- End of stack trace from previous location ---
+         at Azure.Messaging.ServiceBus.ServiceBusRetryPolicy.<>c__23`1.<<RunOperation>b__23_0>d.MoveNext()
+      --- End of stack trace from previous location ---
+         at Azure.Messaging.ServiceBus.ServiceBusRetryPolicy.RunOperation[T1,TResult](Func`4 operation, T1 t1, TransportConnectionScope scope, CancellationToken cancellationToken, Boolean logTimeoutRetriesAsVerbose)
+         at Azure.Messaging.ServiceBus.ServiceBusRetryPolicy.RunOperation[T1,TResult](Func`4 operation, T1 t1, TransportConnectionScope scope, CancellationToken cancellationToken, Boolean logTimeoutRetriesAsVerbose)
+         at Azure.Messaging.ServiceBus.ServiceBusRetryPolicy.RunOperation[T1](Func`4 operation, T1 t1, TransportConnectionScope scope, CancellationToken cancellationToken)
+         at Azure.Messaging.ServiceBus.Amqp.AmqpReceiver.CompleteAsync(Guid lockToken, CancellationToken cancellationToken)
+         at Azure.Messaging.ServiceBus.ServiceBusReceiver.CompleteMessageAsync(ServiceBusReceivedMessage message, CancellationToken cancellationToken)
+         at Azure.Messaging.ServiceBus.ReceiverManager.ProcessOneMessage(ServiceBusReceivedMessage triggerMessage, CancellationToken cancellationToken)
+info: Function.validator[1]
+      Executing 'Functions.validator' (Reason='(null)', Id=dfee003b-e1fe-4969-a162-59357204074a)
+info: Function.validator[0]
+      Trigger Details: MessageId: 6696a4ef-b788-40f8-ae74-f88f95a49a7d, SequenceNumber: 11, DeliveryCount: 1, EnqueuedTimeUtc: 2026-11-29T02:08:58.9880000+00:00, LockedUntilUtc: 2026-11-29T02:09:29.0130000+00:00, SessionId: (null)
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T02:08:59.021+00:00", "level": "INFO", "function": "validator", "message": "file received", "correlation_id": "corr-33bea6ba8ace4fd9878ba8c6e4851d59", "batch_id": "fb87b8-correction", "attempt": 1, "container": "inbound", "blob": "fb87b8-correction.csv", "size_bytes": 444}
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T02:08:59.066+00:00", "level": "INFO", "function": "validator", "message": "claims written", "correlation_id": "corr-33bea6ba8ace4fd9878ba8c6e4851d59", "batch_id": "fb87b8-correction", "attempt": 1, "loaded": 4}
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T02:09:00.094+00:00", "level": "INFO", "function": "validator", "message": "load complete", "correlation_id": "corr-33bea6ba8ace4fd9878ba8c6e4851d59", "batch_id": "fb87b8-correction", "attempt": 1, "received": 4, "loaded": 4, "rejected": 0}
+info: Function.validator[2]
+      Executed 'Functions.validator' (Succeeded, Id=dfee003b-e1fe-4969-a162-59357204074a, Duration=1081ms)
+info: Function.validator[1]
+      Executing 'Functions.validator' (Reason='(null)', Id=a1679775-4add-4610-a70b-cd8ccd351e7b)
+info: Function.validator[0]
+      Trigger Details: MessageId: fa128f77-f31e-473b-8ecb-b811c0740281, SequenceNumber: 12, DeliveryCount: 1, EnqueuedTimeUtc: 2026-11-29T02:09:01.0280000+00:00, LockedUntilUtc: 2026-11-29T02:09:31.0360000+00:00, SessionId: (null)
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T02:09:01.043+00:00", "level": "INFO", "function": "validator", "message": "file received", "correlation_id": "corr-33bea6ba8ace4fd9878ba8c6e4851d59", "batch_id": "fb87b8-correction", "attempt": 1, "container": "inbound", "blob": "fb87b8-correction.csv", "size_bytes": 433}
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T02:09:01.090+00:00", "level": "INFO", "function": "validator", "message": "claims written", "correlation_id": "corr-33bea6ba8ace4fd9878ba8c6e4851d59", "batch_id": "fb87b8-correction", "attempt": 1, "loaded": 4}
+info: Function.validator.User[0]
+      {"ts": "2026-11-29T02:09:02.103+00:00", "level": "INFO", "function": "validator", "message": "load complete", "correlation_id": "corr-33bea6ba8ace4fd9878ba8c6e4851d59", "batch_id": "fb87b8-correction", "attempt": 1, "received": 4, "loaded": 4, "rejected": 0}
+info: Function.validator[2]
+      Executed 'Functions.validator' (Succeeded, Id=a1679775-4add-4610-a70b-cd8ccd351e7b, Duration=1067ms)
+info: Function.claims_api[1]
+      Executing 'Functions.claims_api' (Reason='This function was programmatically called via the host APIs.', Id=475f8cc7-e0e1-40fe-9a8d-5f9d1599045a)
+info: Function.claims_api.User[0]
+      {"ts": "2026-11-29T02:09:24.349+00:00", "level": "INFO", "function": "api", "message": "claim returned", "correlation_id": "475f8cc7-e0e1-40fe-9a8d-5f9d1599045a", "claim_id": "CLM-30145785"}
+info: Function.claims_api[2]
+      Executed 'Functions.claims_api' (Succeeded, Id=475f8cc7-e0e1-40fe-9a8d-5f9d1599045a, Duration=7ms)
+info: Function.claims_api[1]
+      Executing 'Functions.claims_api' (Reason='This function was programmatically called via the host APIs.', Id=c46f44af-314d-4f55-b2a6-98bd974766a0)
+warn: Function.claims_api.User[0]
+      {"ts": "2026-11-29T02:09:24.356+00:00", "level": "WARNING", "function": "api", "message": "request rejected: missing or wrong API key", "correlation_id": "c46f44af-314d-4f55-b2a6-98bd974766a0", "path": "/claims/CLM-30145785"}
+info: Function.claims_api[2]
+      Executed 'Functions.claims_api' (Succeeded, Id=c46f44af-314d-4f55-b2a6-98bd974766a0, Duration=3ms)
+info: Function.summary_rerun[1]
+      Executing 'Functions.summary_rerun' (Reason='This function was programmatically called via the host APIs.', Id=88c1db30-e660-45aa-941f-ce1f4b8df19a)
+info: Function.summary_rerun.User[0]
+      {"ts": "2026-11-29T02:09:27.362+00:00", "level": "INFO", "function": "summary", "message": "summary written", "correlation_id": "summary-rerun-88c1db30-e660-45aa-941f-ce1f4b8df19a", "load_date": "2026-11-29", "key": "summaries/2026-11-29.json", "claims_loaded": 39, "batches": 5}
+info: Function.summary_rerun[2]
+      Executed 'Functions.summary_rerun' (Succeeded, Id=88c1db30-e660-45aa-941f-ce1f4b8df19a, Duration=41ms)

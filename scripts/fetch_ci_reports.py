@@ -18,7 +18,7 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from cloudtest.reporting import markdown_summary  # noqa: E402
+from cloudtest.reporting import markdown_summary, scrub_local_details  # noqa: E402
 
 DEST = os.path.join(ROOT, "results", "ci", "latest")
 KEEP = {  # artifact -> [(path inside the artifact, path under DEST)]
@@ -60,6 +60,8 @@ def main():
                 if os.path.exists(s) and not os.path.exists(d):
                     os.makedirs(os.path.dirname(d), exist_ok=True)
                     (shutil.copytree if os.path.isdir(s) else shutil.copy2)(s, d)
+
+    scrub_local_details(DEST, ROOT)  # masks passwords the emulators print, lock tokens and local paths
 
     lines = ["# CI reports: run %s" % run["databaseId"], "",
              "Downloaded from GitHub Actions with `python scripts/fetch_ci_reports.py`. These are the real outputs of "

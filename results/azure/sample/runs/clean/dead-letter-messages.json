@@ -1,0 +1,62 @@
+[
+  {
+    "body": {
+      "id": "3857da74-7238-403c-928a-beb4eae75832",
+      "topic": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/local/providers/Microsoft.Storage/storageAccounts/devstoreaccount1",
+      "subject": "/blobServices/default/containers/inbound/blobs/baf9d0-poison-missing-columns.csv",
+      "eventType": "Microsoft.Storage.BlobCreated",
+      "eventTime": "2026-11-29T01:39:28.062848+00:00",
+      "data": {
+        "api": "PutBlob",
+        "contentType": "application/octet-stream",
+        "contentLength": 37,
+        "blobType": "BlockBlob",
+        "eTag": "0x2003917ABA935A0",
+        "url": "http://azurite:10000/devstoreaccount1/inbound/baf9d0-poison-missing-columns.csv",
+        "sequencer": "0000000000000000000661605d2a299f"
+      },
+      "dataVersion": "",
+      "metadataVersion": "1"
+    },
+    "attributes": {
+      "subject": null,
+      "correlation_id": null,
+      "delivery_count": 3,
+      "application_properties": {
+        "DeadLetterReason": "MaxDeliveryCountExceeded",
+        "DeadLetterErrorDescription": "Message could not be consumed after 3 delivery attempts."
+      },
+      "dead_letter_reason": "MaxDeliveryCountExceeded"
+    }
+  },
+  {
+    "body": {
+      "id": "51766351-74f1-44be-b9f8-fbb2205cb792",
+      "topic": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/local/providers/Microsoft.Storage/storageAccounts/devstoreaccount1",
+      "subject": "/blobServices/default/containers/inbound/blobs/baf9d0-poison-not-utf8.csv",
+      "eventType": "Microsoft.Storage.BlobCreated",
+      "eventTime": "2026-11-29T01:39:28.073770+00:00",
+      "data": {
+        "api": "PutBlob",
+        "contentType": "application/octet-stream",
+        "contentLength": 33,
+        "blobType": "BlockBlob",
+        "eTag": "0x1F28CC44C7A02A0",
+        "url": "http://azurite:10000/devstoreaccount1/inbound/baf9d0-poison-not-utf8.csv",
+        "sequencer": "0000000000000000000661605d2a543d"
+      },
+      "dataVersion": "",
+      "metadataVersion": "1"
+    },
+    "attributes": {
+      "subject": null,
+      "correlation_id": null,
+      "delivery_count": 3,
+      "application_properties": {
+        "DeadLetterReason": "MaxDeliveryCountExceeded",
+        "DeadLetterErrorDescription": "Message could not be consumed after 3 delivery attempts."
+      },
+      "dead_letter_reason": "MaxDeliveryCountExceeded"
+    }
+  }
+]

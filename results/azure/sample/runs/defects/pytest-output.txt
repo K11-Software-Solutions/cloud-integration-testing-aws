@@ -1,0 +1,320 @@
+$ python -m pytest azure_tests -p no:cacheprovider -rfE --tb=short -v --mode defects --junitxml results\azure\sample\runs\defects\junit.xml --html results\azure\sample\runs\defects\report.html --self-contained-html
+# started 2026-11-29T01:40:46Z, exit code 1, 635 s
+
+============================= test session starts =============================
+platform win32 -- Python 3.11.0, pytest-8.4.2, pluggy-1.6.0 -- ~\AppData\Local\Programs\Python\Python311\python.exe
+metadata: {'Python': '3.11.0', 'Platform': 'Windows-10-10.0.26300-SP0', 'Packages': {'pytest': '8.4.2', 'pluggy': '1.6.0'}, 'Plugins': {'allure-pytest': '2.15.3', 'anyio': '4.11.0', 'deepeval': '3.7.8', 'langsmith': '0.8.9', 'asyncio': '1.3.0', 'base-url': '2.1.0', 'html': '4.1.1', 'json-report': '1.5.0', 'metadata': '3.1.1', 'repeat': '0.9.4', 'rerunfailures': '12.0', 'timeout': '2.4.0', 'respx': '0.23.1'}, 'Target': 'azure-emulators', 'Mode': 'defects', 'Defects': 'D01,D02,D03,D04,D05,D06,D07,D08,D09,D10', 'Emulators': 'Azurite 3.38.0, Service Bus emulator 2.0.1, Cosmos DB emulator vnext-EN20261019', 'Functions host': 'azure-functions/python:4.1055.300-9-python3.12', 'Base URL': ''}
+cloud lab: target=azure-emulators mode=defects defects=D01,D02,D03,D04,D05,D06,D07,D08,D09,D10
+rootdir: ~\OneDrive\Documents\automation\k11-tech\cloud-integration-testing-aws
+configfile: pytest.ini
+plugins: allure-pytest-2.15.3, anyio-4.11.0, deepeval-3.7.8, langsmith-0.8.9, asyncio-1.3.0, base-url-2.1.0, html-4.1.1, json-report-1.5.0, metadata-3.1.1, repeat-0.9.4, rerunfailures-12.0, timeout-2.4.0, respx-0.23.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 68 items
+
+azure_tests/test_01_deployment.py::test_every_function_is_loaded_by_the_host PASSED [  1%]
+azure_tests/test_01_deployment.py::test_each_function_has_the_expected_trigger PASSED [  2%]
+azure_tests/test_01_deployment.py::test_validator_is_triggered_by_the_intake_queue PASSED [  4%]
+azure_tests/test_01_deployment.py::test_event_grid_sends_only_inbound_csv_blob_created_events_to_intake PASSED [  5%]
+azure_tests/test_01_deployment.py::test_cosmos_containers_have_the_partition_keys_the_code_reads_by PASSED [  7%]
+azure_tests/test_01_deployment.py::test_api_key_is_configured_and_long PASSED [  8%]
+azure_tests/test_02_e2e_load.py::test_batch_record_counts_match_the_file FAILED [ 10%]
+azure_tests/test_02_e2e_load.py::test_every_valid_claim_is_in_cosmos_with_exact_values PASSED [ 11%]
+azure_tests/test_02_e2e_load.py::test_money_is_stored_as_an_exact_string_not_a_float PASSED [ 13%]
+azure_tests/test_02_e2e_load.py::test_no_invalid_claim_is_in_cosmos PASSED [ 14%]
+azure_tests/test_02_e2e_load.py::test_claims_for_the_batch_equal_loaded_count FAILED [ 16%]
+azure_tests/test_02_e2e_load.py::test_load_date_is_today_utc PASSED      [ 17%]
+azure_tests/test_03_api.py::test_get_claim_returns_what_is_in_cosmos PASSED [ 19%]
+azure_tests/test_03_api.py::test_get_claim_returns_only_public_fields_no_phi FAILED [ 20%]
+azure_tests/test_03_api.py::test_missing_api_key_is_401 PASSED           [ 22%]
+azure_tests/test_03_api.py::test_wrong_api_key_is_401 PASSED             [ 23%]
+azure_tests/test_03_api.py::test_unknown_claim_is_404 PASSED             [ 25%]
+azure_tests/test_03_api.py::test_rejected_claim_is_not_served PASSED     [ 26%]
+azure_tests/test_03_api.py::test_get_batch_counts_agree_with_cosmos FAILED [ 27%]
+azure_tests/test_04_rejects_and_topic.py::test_each_invalid_row_is_on_the_rejects_queue_with_its_reason PASSED [ 29%]
+azure_tests/test_04_rejects_and_topic.py::test_reject_messages_carry_no_phi PASSED [ 30%]
+azure_tests/test_04_rejects_and_topic.py::test_exactly_one_load_complete_message_per_batch PASSED [ 32%]
+azure_tests/test_04_rejects_and_topic.py::test_load_complete_counts_are_right FAILED [ 33%]
+azure_tests/test_04_rejects_and_topic.py::test_load_complete_has_subject_and_batch_id_property_for_subscription_filters PASSED [ 35%]
+azure_tests/test_04_rejects_and_topic.py::test_messages_carry_the_correlation_id_as_a_message_property PASSED [ 36%]
+azure_tests/test_05_logs_and_tracing.py::test_one_search_by_correlation_id_shows_the_whole_journey FAILED [ 38%]
+azure_tests/test_05_logs_and_tracing.py::test_every_validator_log_line_for_a_batch_has_the_correlation_id FAILED [ 39%]
+azure_tests/test_05_logs_and_tracing.py::test_api_logs_the_callers_correlation_id FAILED [ 41%]
+azure_tests/test_05_logs_and_tracing.py::test_log_lines_are_json_with_level_and_function PASSED [ 42%]
+azure_tests/test_05_logs_and_tracing.py::test_log_analytics_keeps_logs_30_days_in_the_template PASSED [ 44%]
+azure_tests/test_06_idempotency.py::test_duplicate_event_does_not_change_the_data FAILED [ 45%]
+azure_tests/test_06_idempotency.py::test_same_file_uploaded_twice_is_loaded_once_although_the_etag_changed FAILED [ 47%]
+azure_tests/test_06_idempotency.py::test_corrected_file_with_new_content_is_reloaded PASSED [ 48%]
+azure_tests/test_07_poison_and_dead_letter.py::test_poison_file_lands_in_the_dead_letter_queue FAILED [ 50%]
+azure_tests/test_07_poison_and_dead_letter.py::test_dead_letter_reason_is_max_delivery_count_exceeded FAILED [ 51%]
+azure_tests/test_07_poison_and_dead_letter.py::test_poison_file_was_tried_exactly_the_agreed_number_of_times FAILED [ 52%]
+azure_tests/test_07_poison_and_dead_letter.py::test_file_missing_required_columns_lands_in_the_dead_letter_queue FAILED [ 54%]
+azure_tests/test_07_poison_and_dead_letter.py::test_poison_file_leaves_no_partial_data PASSED [ 55%]
+azure_tests/test_08_retry_and_timeout.py::test_transient_failure_is_retried_and_the_file_loads FAILED [ 57%]
+azure_tests/test_08_retry_and_timeout.py::test_timed_out_attempt_is_retried_and_the_file_loads_once PASSED [ 58%]
+azure_tests/test_08_retry_and_timeout.py::test_a_slow_file_that_loaded_was_not_also_dead_lettered FAILED [ 60%]
+azure_tests/test_08_retry_and_timeout.py::test_max_delivery_count_matches_the_agreed_retry_policy FAILED [ 61%]
+azure_tests/test_08_retry_and_timeout.py::test_the_message_lock_outlives_a_running_attempt FAILED [ 63%]
+azure_tests/test_08_retry_and_timeout.py::test_template_dead_letters_expired_messages_and_keeps_them_14_days PASSED [ 64%]
+azure_tests/test_09_throttling.py::test_throttled_write_is_retried_and_nothing_is_lost FAILED [ 66%]
+azure_tests/test_09_throttling.py::test_writer_fails_loudly_when_throttling_never_stops FAILED [ 67%]
+azure_tests/test_09_throttling.py::test_writer_waits_as_long_as_cosmos_says FAILED [ 69%]
+azure_tests/test_09_throttling.py::test_other_errors_are_not_retried PASSED [ 70%]
+azure_tests/test_09_throttling.py::test_sdk_throttle_retries_are_switched_on FAILED [ 72%]
+azure_tests/test_10_secrets.py::test_api_key_app_setting_is_a_key_vault_reference FAILED [ 73%]
+azure_tests/test_10_secrets.py::test_no_other_app_setting_holds_a_key_or_connection_string PASSED [ 75%]
+azure_tests/test_10_secrets.py::test_key_vault_uses_rbac_and_soft_delete PASSED [ 76%]
+azure_tests/test_10_secrets.py::test_source_code_and_template_have_no_secret_literals PASSED [ 77%]
+azure_tests/test_10_secrets.py::test_the_deployed_api_key_is_not_written_anywhere_in_the_repository FAILED [ 79%]
+azure_tests/test_10_secrets.py::test_the_secret_value_never_appears_in_logs PASSED [ 80%]
+azure_tests/test_11_phi_in_logs.py::test_no_member_name_or_date_of_birth_in_any_log FAILED [ 82%]
+azure_tests/test_11_phi_in_logs.py::test_rejected_rows_are_logged_without_phi FAILED [ 83%]
+azure_tests/test_11_phi_in_logs.py::test_no_ssn_like_pattern_in_logs PASSED [ 85%]
+azure_tests/test_11_phi_in_logs.py::test_load_complete_message_has_no_phi PASSED [ 86%]
+azure_tests/test_12_rbac_least_privilege.py::test_no_owner_contributor_or_user_access_admin FAILED [ 88%]
+azure_tests/test_12_rbac_least_privilege.py::test_only_data_plane_roles_from_the_allow_list FAILED [ 89%]
+azure_tests/test_12_rbac_least_privilege.py::test_every_role_assignment_is_scoped_to_one_resource FAILED [ 91%]
+azure_tests/test_12_rbac_least_privilege.py::test_cosmos_data_access_is_scoped_to_the_one_database PASSED [ 92%]
+azure_tests/test_12_rbac_least_privilege.py::test_local_keys_are_switched_off_everywhere PASSED [ 94%]
+azure_tests/test_12_rbac_least_privilege.py::test_function_app_uses_a_managed_identity_and_https_only PASSED [ 95%]
+azure_tests/test_13_nightly_summary.py::test_timer_runs_at_six_utc_every_day PASSED [ 97%]
+azure_tests/test_13_nightly_summary.py::test_rerun_route_needs_a_function_key PASSED [ 98%]
+azure_tests/test_13_nightly_summary.py::test_summary_reconciles_with_cosmos_and_the_batch_records FAILED [100%]Running teardown with pytest sessionfinish...
+
+
+================================== FAILURES ===================================
+___________________ test_batch_record_counts_match_the_file ___________________
+azure_tests\test_02_e2e_load.py:12: in test_batch_record_counts_match_the_file
+    assert rec["loaded"] == len(exp["valid"])
+E   AssertionError: assert 26 == 20
+E    +  where 20 = len([{'claim_id': 'CLM-17852450', 'member_dob': '1962-01-07', 'member_id': 'M2552104', 'member_name': 'Rowan Fakeworth', ...}, {'claim_id': 'CLM-07493870', 'member_dob': '1984-09-07', 'member_id': 'M8056089', 'member_name': 'Dakota Labfield', ...}, {'claim_id': 'CLM-49073297', 'member_dob': '2009-06-23', 'member_id': 'M2575399', 'member_name': 'Finley Demoford', ...}, {'claim_id': 'CLM-57363791', 'member_dob': '1969-03-10', 'member_id': 'M3917677', 'member_name': 'Reese Stubbins', ...}, {'claim_id': 'CLM-58114395', 'member_dob': '1969-03-30', 'member_id': 'M8265422', 'member_name': 'Parker Demoford', ...}, {'claim_id': 'CLM-61839020', 'member_dob': '1987-01-28', 'member_id': 'M1792679', 'member_name': 'Finley Demoford', ...}, ...])
+________________ test_claims_for_the_batch_equal_loaded_count _________________
+azure_tests\test_02_e2e_load.py:41: in test_claims_for_the_batch_equal_loaded_count
+    assert len(items) == loaded.record["loaded"] == len(loaded.expected["valid"])
+E   assert 20 == 26
+E    +  where 20 = len([{'_attachments': 'attachments/', '_etag': '"faf279c7-7022-4d93-bbad-9be8671cbb16"', '_rid': 'GQAAALAAAACpEwAAai4AAAAAAAA=', '_ts': 1795916508, ...}, {'_attachments': 'attachments/', '_etag': '"9b3ab41c-8f6e-4e7a-ab6c-a1c04b8db1ca"', '_rid': 'GQAAALAAAACqEwAAey4AAAAAAAA=', '_ts': 1795916508, ...}, {'_attachments': 'attachments/', '_etag': '"c55f6ef1-03fc-4ace-a73f-996aa22d32d1"', '_rid': 'GQAAALAAAACrEwAAjS4AAAAAAAA=', '_ts': 1795916508, ...}, {'_attachments': 'attachments/', '_etag': '"18e1153e-c56e-4fc3-9ab3-59d6d465a76d"', '_rid': 'GQAAALAAAACsEwAAoC4AAAAAAAA=', '_ts': 1795916508, ...}, {'_attachments': 'attachments/', '_etag': '"d5ac43b9-9d44-4c4e-92f1-c5d5bb8b0a43"', '_rid': 'GQAAALAAAACtEwAAsy4AAAAAAAA=', '_ts': 1795916508, ...}, {'_attachments': 'attachments/', '_etag': '"ef8c7556-f9d7-4838-bc2d-4ed76de9cd92"', '_rid': 'GQAAALAAAACuEwAAxi4AAAAAAAA=', '_ts': 1795916508, ...}, ...])
+______________ test_get_claim_returns_only_public_fields_no_phi _______________
+azure_tests\test_03_api.py:23: in test_get_claim_returns_only_public_fields_no_phi
+    assert not (PHI_COLUMNS & set(body)), "PHI fields returned: %s" % sorted(PHI_COLUMNS & set(body))
+E   AssertionError: PHI fields returned: ['member_dob', 'member_name']
+E   assert not ({'member_dob', 'member_name'} & {'batch_id', 'claim_id', 'correlation_id', 'load_date', 'member_dob', 'member_id', ...})
+E    +  where {'batch_id', 'claim_id', 'correlation_id', 'load_date', 'member_dob', 'member_id', ...} = set({'batch_id': 'e22977-e2e', 'claim_id': 'CLM-07493870', 'correlation_id': 'corr-1bfd3f1d61684690b6b1c9c58326a760', 'load_date': '2026-11-29', ...})
+___________________ test_get_batch_counts_agree_with_cosmos ___________________
+azure_tests\test_03_api.py:48: in test_get_batch_counts_agree_with_cosmos
+    assert int(body["loaded"]) == body["claims_in_table"] == len(loaded.expected["valid"])
+E   assert 26 == 20
+E    +  where 26 = int(26)
+_____________________ test_load_complete_counts_are_right _____________________
+azure_tests\test_04_rejects_and_topic.py:36: in test_load_complete_counts_are_right
+    assert body["loaded"] == len(loaded.expected["valid"])
+E   AssertionError: assert 26 == 20
+E    +  where 20 = len([{'claim_id': 'CLM-17852450', 'member_dob': '1962-01-07', 'member_id': 'M2552104', 'member_name': 'Rowan Fakeworth', ...}, {'claim_id': 'CLM-07493870', 'member_dob': '1984-09-07', 'member_id': 'M8056089', 'member_name': 'Dakota Labfield', ...}, {'claim_id': 'CLM-49073297', 'member_dob': '2009-06-23', 'member_id': 'M2575399', 'member_name': 'Finley Demoford', ...}, {'claim_id': 'CLM-57363791', 'member_dob': '1969-03-10', 'member_id': 'M3917677', 'member_name': 'Reese Stubbins', ...}, {'claim_id': 'CLM-58114395', 'member_dob': '1969-03-30', 'member_id': 'M8265422', 'member_name': 'Parker Demoford', ...}, {'claim_id': 'CLM-61839020', 'member_dob': '1987-01-28', 'member_id': 'M1792679', 'member_name': 'Finley Demoford', ...}, ...])
+__________ test_one_search_by_correlation_id_shows_the_whole_journey __________
+azure_tests\test_05_logs_and_tracing.py:16: in test_one_search_by_correlation_id_shows_the_whole_journey
+    steps = wait_until(lambda: (lambda s: s if "load complete" in s else None)(_journey(lab, loaded)),
+cloudtest\wait.py:29: in wait_until
+    raise WaitTimeout("Timed out after %.0f s waiting for %s (%s)" % (timeout, what, detail))
+E   cloudtest.wait.WaitTimeout: Timed out after 45 s waiting for log lines for corr-1bfd3f1d61684690b6b1c9c58326a760 (last value: None)
+______ test_every_validator_log_line_for_a_batch_has_the_correlation_id _______
+azure_tests\test_05_logs_and_tracing.py:26: in test_every_validator_log_line_for_a_batch_has_the_correlation_id
+    assert not missing, "%d line(s) without the correlation id, e.g. %r" % (len(missing), missing[:3])
+E   AssertionError: 9 line(s) without the correlation id, e.g. ['file received', 'claims written', 'claim rejected']
+E   assert not ['file received', 'claims written', 'claim rejected', 'claim rejected', 'claim rejected', 'claim rejected', ...]
+__________________ test_api_logs_the_callers_correlation_id ___________________
+azure_tests\test_05_logs_and_tracing.py:33: in test_api_logs_the_callers_correlation_id
+    lines = wait_until(lambda: json_lines(lab.log_lines(cid, ["api"])), timeout=30, what="API log line with %s" % cid)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+cloudtest\wait.py:29: in wait_until
+    raise WaitTimeout("Timed out after %.0f s waiting for %s (%s)" % (timeout, what, detail))
+E   cloudtest.wait.WaitTimeout: Timed out after 30 s waiting for API log line with api-217f95ceea1f4ced895b4b8206a2f171 (last value: [])
+________________ test_duplicate_event_does_not_change_the_data ________________
+azure_tests\test_06_idempotency.py:30: in test_duplicate_event_does_not_change_the_data
+    assert (after["received"], after["loaded"], after["rejected"]) == (first["received"], first["loaded"], first["rejected"])
+E   AssertionError: assert (24, 24, 6) == (8, 8, 2)
+E     
+E     At index 0 diff: 24 != 8
+E     
+E     Full diff:
+E       (
+E     -     8,
+E     -     8,...
+E     
+E     ...Full output truncated (6 lines hidden), use '-vv' to show
+___ test_same_file_uploaded_twice_is_loaded_once_although_the_etag_changed ____
+azure_tests\test_06_idempotency.py:47: in test_same_file_uploaded_twice_is_loaded_once_although_the_etag_changed
+    assert len(lab.topic_for(batch)) == 1
+E   assert 2 == 1
+E    +  where 2 = len([{'attributes': {'application_properties': {'batch_id': 'e22977-same-file-twice'}, 'correlation_id': 'corr-9a296148dbfe4488992f6cebb89507dc', 'dead_letter_reason': None, 'delivery_count': 0, ...}, 'body': {'batch_id': 'e22977-same-file-twice', 'correlation_id': 'corr-9a296148dbfe4488992f6cebb89507dc', 'load_date': '2026-11-29', 'loaded': 6, ...}, 'id': '8bf363b4-dc2a-4abf-b59b-c973a86a2976', 'raw': '{"batch_id": "e22977-same-file-twice", "correlation_id": "corr-9a296148dbfe4488992f6cebb89507dc", "received": 6, "loaded": 6, "rejected": 1, "load_date": "2026-11-29"}'}, {'attributes': {'application_properties': {'batch_id': 'e22977-same-file-twice'}, 'correlation_id': 'corr-9a296148dbfe4488992f6cebb89507dc', 'dead_letter_reason': None, 'delivery_count': 0, ...}, 'body': {'batch_id': 'e22977-same-file-twice', 'correlation_id': 'corr-9a296148dbfe4488992f6cebb89507dc', 'load_date': '2026-11-29', 'loaded': 6, ...}, 'id': '8506e1fe-53aa-48c8-be17-23d10a50774e', 'raw': '{"batch_id": "e22977-same-file-twice", "correlation_id": "corr-9a296148dbfe4488992f6cebb89507dc", "received": 6, "loaded": 6, "rejected": 1, "load_date": "2026-11-29"}'}])
+E    +    where [{'attributes': {'application_properties': {'batch_id': 'e22977-same-file-twice'}, 'correlation_id': 'corr-9a296148dbfe4488992f6cebb89507dc', 'dead_letter_reason': None, 'delivery_count': 0, ...}, 'body': {'batch_id': 'e22977-same-file-twice', 'correlation_id': 'corr-9a296148dbfe4488992f6cebb89507dc', 'load_date': '2026-11-29', 'loaded': 6, ...}, 'id': '8bf363b4-dc2a-4abf-b59b-c973a86a2976', 'raw': '{"batch_id": "e22977-same-file-twice", "correlation_id": "corr-9a296148dbfe4488992f6cebb89507dc", "received": 6, "loaded": 6, "rejected": 1, "load_date": "2026-11-29"}'}, {'attributes': {'application_properties': {'batch_id': 'e22977-same-file-twice'}, 'correlation_id': 'corr-9a296148dbfe4488992f6cebb89507dc', 'dead_letter_reason': None, 'delivery_count': 0, ...}, 'body': {'batch_id': 'e22977-same-file-twice', 'correlation_id': 'corr-9a296148dbfe4488992f6cebb89507dc', 'load_date': '2026-11-29', 'loaded': 6, ...}, 'id': '8506e1fe-53aa-48c8-be17-23d10a50774e', 'raw': '{"batch_id": "e22977-same-file-twice", "correlation_id": "corr-9a296148dbfe4488992f6cebb89507dc", "received": 6, "loaded": 6, "rejected": 1, "load_date": "2026-11-29"}'}] = topic_for(Batch(batch_id='e22977-same-file-twice', key='e22977-same-file-twice.csv', correlation_id='corr-9a296148dbfe4488992f6cebb89507dc', etag='0x27C72F440128F00', rows=[{'claim_id': 'CLM-93283385', 'member_id': 'X8377001', 'member_name': 'Hayden Demoford', 'member_dob': '1953-05-03', 'provider_id': 'P56360', 'service_date': '2026-11-20', 'place_of_service': '22', 'procedure_code': '37810', 'paid_amount': '3008.80'}, {'claim_id': 'CLM-81296394', 'member_id': 'M0173943', 'member_name': 'Quinn Fakeworth', 'member_dob': '1976-10-28', 'provider_id': 'P12983', 'service_date': '2026-08-13', 'place_of_service': '11', 'procedure_code': '58861', 'paid_amount': '3210.74'}, {'claim_id': 'CLM-64545193', 'member_id': 'M9861735', 'member_name': 'Rowan Fakeworth', 'member_dob': '2010-06-25', 'provider_id': 'P36497', 'service_date': '2026-08-18', 'place_of_service': '23', 'procedure_code': '15193', 'paid_amount': '248.97'}, {'claim_id': 'CLM-15005785', 'member_id': 'M4677058', 'member_name': 'Hayden Mockridge', 'member_dob': '2007-09-17', 'provider_id': 'P72768', 'service_date': '2026-08-11', 'place_of_service': '23', 'procedure_code': '15200', 'paid_amount': '1931.85'}, {'claim_id': 'CLM-67272454', 'm...vice_date': '2026-08-11', 'place_of_service': '23', 'procedure_code': '15200', 'paid_amount': '1931.85'}, {'claim_id': 'CLM-81296394', 'member_id': 'M0173943', 'member_name': 'Quinn Fakeworth', 'member_dob': '1976-10-28', 'provider_id': 'P12983', 'service_date': '2026-08-13', 'place_of_service': '11', 'procedure_code': '58861', 'paid_amount': '3210.74'}, {'claim_id': 'CLM-59891523', 'member_id': 'M5438735', 'member_name': 'Rowan Synthby', 'member_dob': '1953-03-24', 'provider_id': 'P74136', 'service_date': '2026-09-10', 'place_of_service': '11', 'procedure_code': '43713', 'paid_amount': '2176.85'}, {'claim_id': 'CLM-67272454', 'member_id': 'M8212322', 'member_name': 'Jordan Demoford', 'member_dob': '1979-08-23', 'provider_id': 'P31292', 'service_date': '2026-08-05', 'place_of_service': '11', 'procedure_code': '59135', 'paid_amount': '1696.61'}, {'claim_id': 'CLM-64545193', 'member_id': 'M9861735', 'member_name': 'Rowan Fakeworth', 'member_dob': '2010-06-25', 'provider_id': 'P36497', 'service_date': '2026-08-18', 'place_of_service': '23', 'procedure_code': '15193', 'paid_amount': '248.97'}], 'invalid': [{'claim_id': 'CLM-93283385', 'reason': 'INVALID_MEMBER_ID', 'row_number': 2}]}))
+E    +      where topic_for = <conftest.Lab object at 0x000001F53F06D690>.topic_for
+_______________ test_poison_file_lands_in_the_dead_letter_queue _______________
+azure_tests\test_07_poison_and_dead_letter.py:19: in test_poison_file_lands_in_the_dead_letter_queue
+    assert lab.settle(batch, DLQ_WAIT) == "dlq", "poison file was not dead-lettered within %d s" % DLQ_WAIT
+E   AssertionError: poison file was not dead-lettered within 120 s
+E   assert 'timeout' == 'dlq'
+E     
+E     - dlq
+E     + timeout
+___________ test_dead_letter_reason_is_max_delivery_count_exceeded ____________
+azure_tests\test_07_poison_and_dead_letter.py:25: in test_dead_letter_reason_is_max_delivery_count_exceeded
+    assert lab.settle(batch, DLQ_WAIT) == "dlq"
+E   AssertionError: assert 'timeout' == 'dlq'
+E     
+E     - dlq
+E     + timeout
+________ test_poison_file_was_tried_exactly_the_agreed_number_of_times ________
+azure_tests\test_07_poison_and_dead_letter.py:31: in test_poison_file_was_tried_exactly_the_agreed_number_of_times
+    assert lab.settle(batch, DLQ_WAIT) == "dlq"
+E   AssertionError: assert 'timeout' == 'dlq'
+E     
+E     - dlq
+E     + timeout
+______ test_file_missing_required_columns_lands_in_the_dead_letter_queue ______
+azure_tests\test_07_poison_and_dead_letter.py:37: in test_file_missing_required_columns_lands_in_the_dead_letter_queue
+    assert lab.settle(batch, DLQ_WAIT) == "dlq"
+E   AssertionError: assert 'timeout' == 'dlq'
+E     
+E     - dlq
+E     + timeout
+____________ test_transient_failure_is_retried_and_the_file_loads _____________
+azure_tests\test_08_retry_and_timeout.py:33: in test_transient_failure_is_retried_and_the_file_loads
+    assert lab.settle(batch) == "complete", "a file that fails once must not end up in the dead-letter queue"
+E   AssertionError: a file that fails once must not end up in the dead-letter queue
+E   assert 'timeout' == 'complete'
+E     
+E     - complete
+E     + timeout
+___________ test_a_slow_file_that_loaded_was_not_also_dead_lettered ___________
+azure_tests\test_08_retry_and_timeout.py:54: in test_a_slow_file_that_loaded_was_not_also_dead_lettered
+    assert lab.dlq_for(batch) == [], "the file loaded, but its message was also dead-lettered (the lock expired mid-attempt)"
+E   AssertionError: the file loaded, but its message was also dead-lettered (the lock expired mid-attempt)
+E   assert [{'attributes...sion": "1"}'}] == []
+E     
+E     Left contains one more item: {'attributes': {'application_properties': {'DeadLetterErrorDescription': 'Message could not be consumed after 1 delive...eout-first-attempt.csv", "sequencer": "00000000000000000006616065853fb5"}, "dataVersion": "", "metadataVersion": "1"}'}
+E     
+E     Full diff:
+E     - []
+E     + [
+E     +     {...
+E     
+E     ...Full output truncated (42 lines hidden), use '-vv' to show
+___________ test_max_delivery_count_matches_the_agreed_retry_policy ___________
+azure_tests\test_08_retry_and_timeout.py:58: in test_max_delivery_count_matches_the_agreed_retry_policy
+    assert _intake_config()["MaxDeliveryCount"] == AGREED_MAX_DELIVERIES, "deployed intake queue (emulator config)"
+E   AssertionError: deployed intake queue (emulator config)
+E   assert 1 == 3
+______________ test_the_message_lock_outlives_a_running_attempt _______________
+azure_tests\test_08_retry_and_timeout.py:68: in test_the_message_lock_outlives_a_running_attempt
+    assert lock >= timeout or renewal >= timeout, \
+E   AssertionError: lock 30 s, function timeout 60 s, auto-renewal 0 s: a slow attempt loses its lock
+E   assert (30 >= 60 or 0 >= 60)
+_____________ test_throttled_write_is_retried_and_nothing_is_lost _____________
+azure_tests\test_09_throttling.py:52: in test_throttled_write_is_retried_and_nothing_is_lost
+    assert len(c.stored) == 3, "throttled claims were dropped"
+E   AssertionError: throttled claims were dropped
+E   assert 1 == 3
+E    +  where 1 = len({'CLM-00000002': {'claim_id': 'CLM-00000002', 'id': 'CLM-00000002'}})
+E    +    where {'CLM-00000002': {'claim_id': 'CLM-00000002', 'id': 'CLM-00000002'}} = <test_09_throttling.FakeContainer object at 0x000001F53F517250>.stored
+____________ test_writer_fails_loudly_when_throttling_never_stops _____________
+azure_tests\test_09_throttling.py:58: in test_writer_fails_loudly_when_throttling_never_stops
+    with pytest.raises(w.ThrottledError):
+E   Failed: DID NOT RAISE <class 'claims_azure.writer.ThrottledError'>
+__________________ test_writer_waits_as_long_as_cosmos_says ___________________
+azure_tests\test_09_throttling.py:67: in test_writer_waits_as_long_as_cosmos_says
+    assert sleeps == [0.25]
+E   assert [] == [0.25]
+E     
+E     Right contains one more item: 0.25
+E     
+E     Full diff:
+E     + []
+E     - [
+E     -     0.25,
+E     - ]
+__________________ test_sdk_throttle_retries_are_switched_on __________________
+azure_tests\test_09_throttling.py:81: in test_sdk_throttle_retries_are_switched_on
+    assert settings["retry_throttle_total"] >= 3
+E   assert 1 >= 3
+______________ test_api_key_app_setting_is_a_key_vault_reference ______________
+azure_tests\test_10_secrets.py:24: in test_api_key_app_setting_is_a_key_vault_reference
+    assert parameters["apiKeyLiteral"] == "", "the deployment passes a literal API key instead of the reference"
+E   AssertionError: the deployment passes a literal API key instead of the reference
+E   assert 'k11-lab-hard...-azure-000001' == ''
+E     
+E     + k11-lab-hardcoded-api-key-azure-000001
+_____ test_the_deployed_api_key_is_not_written_anywhere_in_the_repository _____
+azure_tests\test_10_secrets.py:60: in test_the_deployed_api_key_is_not_written_anywhere_in_the_repository
+    assert not found, "the API key in use is a literal in %s" % found
+E   AssertionError: the API key in use is a literal in ['infra\\azure\\defects.py']
+E   assert not ['infra\\azure\\defects.py']
+_______________ test_no_member_name_or_date_of_birth_in_any_log _______________
+azure_tests\test_11_phi_in_logs.py:21: in test_no_member_name_or_date_of_birth_in_any_log
+    wait_until(lambda: lab.log_lines(loaded.correlation_id), timeout=30, what="logs for the e2e batch")
+cloudtest\wait.py:29: in wait_until
+    raise WaitTimeout("Timed out after %.0f s waiting for %s (%s)" % (timeout, what, detail))
+E   cloudtest.wait.WaitTimeout: Timed out after 30 s waiting for logs for the e2e batch (last value: [])
+__________________ test_rejected_rows_are_logged_without_phi __________________
+azure_tests\test_11_phi_in_logs.py:32: in test_rejected_rows_are_logged_without_phi
+    assert "member_name" not in line and "member_dob" not in line, line
+E   AssertionError: {"ts": "2026-11-29T01:41:49.471+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "batch_id": "e22977-e2e", "attempt": 1, "record": {"claim_id": "CLM-52054626", "member_id": "M6995453", "member_name": "Taylor Stubbins", "member_dob": "1976-12-04", "provider_id": "P23707", "service_date": "2026-12-28", "place_of_service": "11", "procedure_code": "47763", "paid_amount": "126.99"}, "reasons": ["SERVICE_DATE_IN_FUTURE"]}
+E   assert ('member_name' not in '{"ts": "202...IN_FUTURE"]}'
+E     
+E     'member_name' is contained here:
+E     ?                                                                                                                                                                                                                            ^^
+E       {"ts": "2026-11-29T01:41:49.471+00:00", "level": "WARNING", "function": "validator", "message": "claim rejected", "batch_id": "e22977-e2e", "attempt": 1, "record": {"claim_id": "CLM-52054626", "member_id": "M6995453", "member_name": "Taylor Stubbins", "member_dob": "1976-12-04", "provider_id": "P23707", "service_date": "2026-12-28",...
+E     
+E     ...Full output truncated (2 lines hidden), use '-vv' to show)
+_______________ test_no_owner_contributor_or_user_access_admin ________________
+azure_tests\test_12_rbac_least_privilege.py:51: in test_no_owner_contributor_or_user_access_admin
+    assert not broad, "broad management-plane role(s) granted: %s" % broad
+E   AssertionError: broad management-plane role(s) granted: ['Contributor']
+E   assert not ['Contributor']
+_______________ test_only_data_plane_roles_from_the_allow_list ________________
+azure_tests\test_12_rbac_least_privilege.py:56: in test_only_data_plane_roles_from_the_allow_list
+    assert not unknown, "roles outside the allow list: %s" % unknown
+E   AssertionError: roles outside the allow list: ['b24988ac-6180-42a0-ab88-20f7382dd24c']
+E   assert not ['b24988ac-6180-42a0-ab88-20f7382dd24c']
+____________ test_every_role_assignment_is_scoped_to_one_resource _____________
+azure_tests\test_12_rbac_least_privilege.py:62: in test_every_role_assignment_is_scoped_to_one_resource
+    assert not unscoped, "role assignment(s) at resource-group scope: %s" % unscoped
+E   AssertionError: role assignment(s) at resource-group scope: ["[guid(resourceGroup().id, resourceId('Microsoft.Web/sites', variables('appName')), variables('roles').contributor)]"]
+E   assert not ["[guid(resourceGroup().id, resourceId('Microsoft.Web/sites', variables('appName')), variables('roles').contributor)]"]
+__________ test_summary_reconciles_with_cosmos_and_the_batch_records __________
+azure_tests\test_13_nightly_summary.py:39: in test_summary_reconciles_with_cosmos_and_the_batch_records
+    assert stored["claims_loaded"] == sum(int(b["loaded"]) for b in complete), \
+E   AssertionError: summary and batch records disagree on claims loaded
+E   assert 39 == 74
+E    +  where 74 = sum(<generator object test_summary_reconciles_with_cosmos_and_the_batch_records.<locals>.<genexpr> at 0x000001F53F4B73E0>)
+- generated xml file: ~\OneDrive\Documents\automation\k11-tech\cloud-integration-testing-aws\results\azure\sample\runs\defects\junit.xml -
+- Generated html report: results/azure/sample/runs/defects/report.html -
+=========================== short test summary info ===========================
+FAILED azure_tests/test_02_e2e_load.py::test_batch_record_counts_match_the_file
+FAILED azure_tests/test_02_e2e_load.py::test_claims_for_the_batch_equal_loaded_count
+FAILED azure_tests/test_03_api.py::test_get_claim_returns_only_public_fields_no_phi
+FAILED azure_tests/test_03_api.py::test_get_batch_counts_agree_with_cosmos - ...
+FAILED azure_tests/test_04_rejects_and_topic.py::test_load_complete_counts_are_right
+FAILED azure_tests/test_05_logs_and_tracing.py::test_one_search_by_correlation_id_shows_the_whole_journey
+FAILED azure_tests/test_05_logs_and_tracing.py::test_every_validator_log_line_for_a_batch_has_the_correlation_id
+FAILED azure_tests/test_05_logs_and_tracing.py::test_api_logs_the_callers_correlation_id
+FAILED azure_tests/test_06_idempotency.py::test_duplicate_event_does_not_change_the_data
+FAILED azure_tests/test_06_idempotency.py::test_same_file_uploaded_twice_is_loaded_once_although_the_etag_changed
+FAILED azure_tests/test_07_poison_and_dead_letter.py::test_poison_file_lands_in_the_dead_letter_queue
+FAILED azure_tests/test_07_poison_and_dead_letter.py::test_dead_letter_reason_is_max_delivery_count_exceeded
+FAILED azure_tests/test_07_poison_and_dead_letter.py::test_poison_file_was_tried_exactly_the_agreed_number_of_times
+FAILED azure_tests/test_07_poison_and_dead_letter.py::test_file_missing_required_columns_lands_in_the_dead_letter_queue
+FAILED azure_tests/test_08_retry_and_timeout.py::test_transient_failure_is_retried_and_the_file_loads
+FAILED azure_tests/test_08_retry_and_timeout.py::test_a_slow_file_that_loaded_was_not_also_dead_lettered
+FAILED azure_tests/test_08_retry_and_timeout.py::test_max_delivery_count_matches_the_agreed_retry_policy
+FAILED azure_tests/test_08_retry_and_timeout.py::test_the_message_lock_outlives_a_running_attempt
+FAILED azure_tests/test_09_throttling.py::test_throttled_write_is_retried_and_nothing_is_lost
+FAILED azure_tests/test_09_throttling.py::test_writer_fails_loudly_when_throttling_never_stops
+FAILED azure_tests/test_09_throttling.py::test_writer_waits_as_long_as_cosmos_says
+FAILED azure_tests/test_09_throttling.py::test_sdk_throttle_retries_are_switched_on
+FAILED azure_tests/test_10_secrets.py::test_api_key_app_setting_is_a_key_vault_reference
+FAILED azure_tests/test_10_secrets.py::test_the_deployed_api_key_is_not_written_anywhere_in_the_repository
+FAILED azure_tests/test_11_phi_in_logs.py::test_no_member_name_or_date_of_birth_in_any_log
+FAILED azure_tests/test_11_phi_in_logs.py::test_rejected_rows_are_logged_without_phi
+FAILED azure_tests/test_12_rbac_least_privilege.py::test_no_owner_contributor_or_user_access_admin
+FAILED azure_tests/test_12_rbac_least_privilege.py::test_only_data_plane_roles_from_the_allow_list
+FAILED azure_tests/test_12_rbac_least_privilege.py::test_every_role_assignment_is_scoped_to_one_resource
+FAILED azure_tests/test_13_nightly_summary.py::test_summary_reconciles_with_cosmos_and_the_batch_records
+================== 30 failed, 38 passed in 623.74s (0:10:23) ==================

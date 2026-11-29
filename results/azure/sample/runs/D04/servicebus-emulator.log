@@ -1,0 +1,46 @@
+info: EmulatorLauncher[0]
+      Emulator Service is Launching On Platform:CBL-Mariner/Linux,X64
+info: EmulatorHealthCheckHelper[0]
+      Waiting for 10 seconds before starting the health check for SQL
+info: SQL-Setup[0]
+      Dropping databases 'SbMessageContainerDatabase00001' at 'Data Source=sqlserver,1433;User id=sa;Password=<masked>;Initial Catalog=master;Encrypt=false;'...
+info: SQL-Setup[0]
+      Dropping databases 'SbGatewayDatabase' at 'Data Source=sqlserver,1433;User id=sa;Password=<masked>;Initial Catalog=master;Encrypt=false;'...
+info: SQL-Setup[0]
+      Creating database 'SbGatewayDatabase' at 'Data Source=sqlserver,1433;User id=sa;Password=<masked>;Initial Catalog=master;Encrypt=false;'...
+info: SQL-Setup[0]
+      CREATE DATABASE SbGatewayDatabase
+info: SQL-Setup[0]
+      Creating database 'SbMessageContainerDatabase00001' at 'Data Source=sqlserver,1433;User id=sa;Password=<masked>;Initial Catalog=master;Encrypt=false;'...
+info: SQL-Setup[0]
+      CREATE DATABASE SbMessageContainerDatabase00001
+info: a.G.aGp[0]
+      Instantiating service components
+info: a.G.aGX[0]
+      ServiceBus Emulator is launching with config :{"Namespaces":[{"Name":"sbemulatorns","Queues":[{"Name":"intake","Properties":{"DeadLetteringOnMessageExpiration":false,"DefaultMessageTimeToLive":"PT1H","DuplicateDetectionHistoryTimeWindow":"PT20S","ForwardDeadLetteredMessagesTo":"","ForwardTo":"","LockDuration":"PT30S","MaxDeliveryCount":3,"RequiresDuplicateDetection":false,"RequiresSession":false}},{"Name":"rejects","Properties":{"DeadLetteringOnMessageExpiration":false,"DefaultMessageTimeToLive":"PT1H","DuplicateDetectionHistoryTimeWindow":"PT20S","ForwardDeadLetteredMessagesTo":"","ForwardTo":"","LockDuration":"PT30S","MaxDeliveryCount":10,"RequiresDuplicateDetection":false,"RequiresSession":false}}],"Topics":[{"Name":"load-complete","Properties":{"DefaultMessageTimeToLive":"PT1H","DuplicateDetectionHistoryTimeWindow":"PT20S","RequiresDuplicateDetection":false},"Subscriptions":[{"Name":"lab-tests","Properties":{"DeadLetteringOnMessageExpiration":false,"DefaultMessageTimeToLive":"PT1H","DuplicateDetectionHistoryTimeWindow":"PT20S","ForwardDeadLetteredMessagesTo":"","ForwardTo":"","LockDuration":"PT30S","MaxDeliveryCount":10,"RequiresSession":false},"Rules":[]}]}]}],"Logging":{"Type":"File"}}
+info: a.G.aGX[0]
+      Creating user defined entities for SB Emulator
+info: a.G.aGX[0]
+      Creating queue: intake 
+info: a.G.aGX[0]
+      Creating queue: rejects 
+info: a.G.aGX[0]
+      Creating topic: load-complete 
+info: a.G.aGX[0]
+      Creating subscription lab-tests for topic: load-complete 
+info: a.G.aGX[0]
+      Processing filters for subscription lab-tests for topic: load-complete 
+info: a.G.aGX[0]
+      Triggering Entity Sync
+info: a.G.aGX[0]
+      Entity Sync complete; Operation Result:True
+info: a.G.aGX[0]
+      User defined entities created for SB Emulator
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /ServiceBus_Emulator
+info: a.G.aGp[0]
+      Emulator Service is Successfully Up! ; Use connection string: "Endpoint=sb://localhost;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=SAS_KEY_VALUE;UseDevelopmentEmulator=true;". For more networking-options refer: "https://github.com/Azure/azure-service-bus-emulator-installer?tab=readme-ov-file#interact-with-the-emulator"

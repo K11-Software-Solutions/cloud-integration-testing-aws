@@ -15,6 +15,9 @@
   <a href="#quick-start">Quick start</a> ·
   <a href="results/sample/defect_matrix.md">Defect matrix</a> ·
   <a href="docs/tutorials/14-interview-qa.md">Interview Q&amp;A</a>
+  <br><a href="docs/Cloud_Integration_Testing_Azure_Manual.pdf"><b>📗 Azure manual (PDF)</b></a> ·
+  <a href="#azure-version">Azure version</a> ·
+  <a href="results/azure/sample/defect_matrix.md">Azure defect matrix</a>
 </p>
 
 ---
@@ -28,7 +31,7 @@
 | [`docs/tutorials/`](docs/tutorials/) | 15 Markdown tutorials (00–14) with hands-on steps, self-checks and answers |
 | [`infra/`](infra/) | One CloudFormation template for the whole stack, the deploy script (LocalStack or AWS), the defect catalogue |
 | [`app/claims_app/`](app/claims_app/) | The three Python 3.12 Lambda functions (validator, nightly summary, claims API) and their shared code |
-| [`cloudtest/`](cloudtest/) | The test layer: small interfaces (storage, queue, table, logs, notifications), AWS adapters, `wait_until`; Azure and GCP sketches |
+| [`cloudtest/`](cloudtest/) | The test layer: small interfaces (storage, queue, table, logs, notifications), AWS and Azure adapters, `wait_until`; a GCP sketch |
 | [`tests/`](tests/) | 88 pytest tests in 14 files, one per test type |
 | [`data/`](data/) | Synthetic claims generator (seeded; no real patient data) |
 | [`perf/`](perf/) | k6 functional smoke script for the API |
@@ -37,6 +40,13 @@
 | [`results/ci/latest/`](results/ci/latest/README.md) | Reports from the latest GitHub Actions run on `main`: HTML, Allure, JUnit and evidence |
 | [`.github/workflows/`](.github/workflows/) | CI: offline tests, clean mode on a LocalStack service container, and a job where defects mode must fail |
 | [`docs/Cloud_Integration_Testing_AWS_Guide.pdf`](docs/Cloud_Integration_Testing_AWS_Guide.pdf) | The whole path as a designed PDF guide |
+| **Azure version** | |
+| [`docs/azure/`](docs/azure/) | 13 Markdown chapters (00–12) for the Azure version |
+| [`app/azure_functions/`](app/azure_functions/) | Four Python 3.12 Azure Functions (Service Bus, HTTP and timer triggers) and their Dockerfile |
+| [`infra/azure/`](infra/azure/) | `main.bicep` (and its compiled `main.json`), the local deploy to the emulators, the Azure defect catalogue, the Event Grid stand-in |
+| [`azure_tests/`](azure_tests/) | 68 pytest tests in 13 files, mirroring `tests/` |
+| [`results/azure/sample/`](results/azure/sample/) | Real outputs on the emulators: summary, defect matrix, and per run an HTML report and the evidence |
+| [`docs/Cloud_Integration_Testing_Azure_Manual.pdf`](docs/Cloud_Integration_Testing_Azure_Manual.pdf) | The Azure manual as a designed PDF |
 
 ## Quick start
 
@@ -132,6 +142,56 @@ Each defect was switched on **alone** on a freshly deployed stack ([`results/sam
 | **Part 5 · Interview** ||||
 | 14 | [Interview Q&A](docs/tutorials/14-interview-qa.md) | – | "Describe your cloud testing experience" with an honest lab framing; 16 questions with answers |
 
+## Azure version
+
+The same claims intake rebuilt from Azure managed services, with its own suite and its own manual ([PDF](docs/Cloud_Integration_Testing_Azure_Manual.pdf), [chapters](docs/azure/)). It runs on **Microsoft's local emulators in Docker: no Azure subscription, no bill**.
+
+![Claims intake on Azure managed services](docs/images/architecture_azure.png)
+
+Blob Storage → Event Grid `BlobCreated` → Service Bus queue (3 deliveries, then `$DeadLetterQueue`) → Python Azure Function → Cosmos DB, a rejects queue and a Service Bus topic; a timer trigger for the nightly summary; an HTTP-triggered API with its key behind a Key Vault reference; managed identity and data-plane RBAC roles, all in one Bicep file.
+
+```powershell
+pip install -r requirements.txt
+python -m pytest azure_tests -m offline       # throttling and static Bicep/RBAC checks: no Docker needed
+python -m pytest azure_tests                  # deploys to the emulators, then every test (clean mode)
+python -m pytest azure_tests --mode defects   # all ten Azure defects on: tests fail on purpose
+python infra/azure/deploy_local.py --down     # stop the emulators
+```
+
+| Emulated locally | Stand-in or static check only |
+|---|---|
+| Blob Storage (Azurite 3.38.0), Service Bus (emulator 2.0.1), Cosmos DB (emulator vnext-EN20261019), the **real** Azure Functions host (4.1055.300) | Event Grid (a 60-line stand-in that sends the same event), Key Vault and RBAC (checked in the compiled template; no emulator enforces RBAC), Application Insights (logs read from the host console; the KQL adapter is written but not run) |
+
+> **Licence terms.** Starting the Service Bus emulator and SQL Server accepts Microsoft's licence terms for those images (`ACCEPT_EULA=Y` in [`docker-compose.azure.yml`](docker-compose.azure.yml)). Read them first.
+
+What did not port from AWS, and why it matters, is the subject of [chapter 00](docs/azure/00-what-changes-on-azure.md): event and message shapes, settings checks, IAM becoming RBAC, and three behaviour differences that changed the code (Azure blob ETags change on every write, Service Bus redelivers at once, Cosmos DB has no cross-partition batch write).
+
+Real runs on the emulators ([`results/azure/sample/summary.md`](results/azure/sample/summary.md), evidence for every run in [`results/azure/sample/runs/`](results/azure/sample/runs/)). Lab results with synthetic data, not measurements of Azure:
+
+| Mode | Tests | Passed | Failed | Wall time (incl. deploy) |
+|---|---|---|---|---|
+| clean | 68 | 68 | 0 | 147 s |
+| defects (all ten on) | 68 | 38 | 30 | 635 s |
+| each defect alone | 10 runs | | 1 to 9 failed per defect | see the [Azure matrix](results/azure/sample/defect_matrix.md) |
+
+Every Azure defect is caught by at least one test. GitHub Actions runs the same suite on every pull request.
+
+| # | Chapter | You will learn |
+|---|---|---|
+| 00 | [What changes on Azure, and what doesn't](docs/azure/00-what-changes-on-azure.md) | Service mapping; what carried over; what had to be rewritten; real vs stand-in |
+| 01 | [Local setup: the Azure emulators](docs/azure/01-local-setup-emulators.md) | The containers, "deploy" without Azure, the Event Grid stand-in, version traps |
+| 02 | [Architecture and test design](docs/azure/02-architecture-and-test-design.md) | The flow, risks per hop, static vs behaviour checks |
+| 03 | [Event-driven end-to-end tests and waits](docs/azure/03-event-driven-e2e-and-waits.md) | Polling, settle once, test-owned subscriptions, Event Grid event shape |
+| 04 | [Data checks in Cosmos DB and the API](docs/azure/04-data-checks-cosmos-and-api.md) | Partition keys, cross-partition queries, money as strings, the API contract |
+| 05 | [Logs and tracing](docs/azure/05-logs-and-tracing.md) | Application Insights and KQL, the local log stand-in, correlation ids |
+| 06 | [Retries, dead-lettering and idempotency](docs/azure/06-retries-dead-letter-idempotency.md) | Delivery count, `$DeadLetterQueue`, the ETag trap, lease owners |
+| 07 | [Timeouts, locks and throttling](docs/azure/07-timeouts-locks-throttling.md) | Lock vs function timeout, worker restarts, HTTP 429, an SDK trap |
+| 08 | [RBAC, managed identity and Key Vault](docs/azure/08-rbac-identity-key-vault.md) | Data-plane roles, scopes, Key Vault references, static vs enforced |
+| 09 | [PHI in logs and the defect hunt](docs/azure/09-phi-and-defect-hunt.md) | Ten planted Azure defects and the tests that catch them |
+| 10 | [Real Azure (outline, NOT RUN)](docs/azure/10-real-azure-not-run.md) | What only a subscription shows; a safe plan to test it |
+| 11 | [CI and reports](docs/azure/11-ci-and-reports.md) | Emulators in GitHub Actions, the Bicep build check, reports |
+| 12 | [Interview Q&A for Azure](docs/azure/12-interview-qa-azure.md) | An honest lab framing and 14 questions with answers |
+
 ## How it was checked
 
 Real runs on Windows 11, Docker 28.1, Python 3.11, boto3 1.44.13, LocalStack 4.14.0 community image ([`results/sample/summary.md`](results/sample/summary.md)):
@@ -146,7 +206,7 @@ Real runs on Windows 11, Docker 28.1, Python 3.11, boto3 1.44.13, LocalStack 4.1
 - **GitHub Actions** reproduces the same numbers on a GitHub-hosted runner (clean 88/88; all defects 56 passed, 32 failed). The reports of the latest `main` run (HTML, Allure, JUnit and evidence) are committed in [`results/ci/latest/`](results/ci/latest/README.md); refresh them with `python scripts/fetch_ci_reports.py`.
 - k6 2.4.0 functional smoke against the local API: [`results/sample/k6_smoke.txt`](results/sample/k6_smoke.txt). Functional checks only; LocalStack timings are not AWS performance numbers.
 - Wall times are laptop timings, dominated by deliberate waits (the 30-second SQS visibility timeout between retries).
-- **Not run:** anything on a real AWS account ([tutorial 11](docs/tutorials/11-non-functional-on-real-aws.md) is an outline): performance, autoscaling, real throttling, IAM enforcement, X-Ray, CloudWatch alarms. IAM is covered by static policy checks only, because the free LocalStack image does not enforce IAM. Nothing was run on Azure or Google Cloud ([tutorial 13](docs/tutorials/13-azure-gcp-mapping.md) is a mapping; the adapters there are sketches).
+- **Not run:** anything on a real AWS account ([tutorial 11](docs/tutorials/11-non-functional-on-real-aws.md) is an outline): performance, autoscaling, real throttling, IAM enforcement, X-Ray, CloudWatch alarms. IAM is covered by static policy checks only, because the free LocalStack image does not enforce IAM. Nothing was run on a real Azure subscription or on Google Cloud: the Azure version runs on local emulators ([Azure version](#azure-version)), its real-Azure chapter is an outline, and the GCP adapters are sketches.
 
 ## About
 

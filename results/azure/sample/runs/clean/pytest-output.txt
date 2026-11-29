@@ -1,0 +1,86 @@
+$ python -m pytest azure_tests -p no:cacheprovider -rfE --tb=short -v --mode clean --junitxml results\azure\sample\runs\clean\junit.xml --html results\azure\sample\runs\clean\report.html --self-contained-html
+# started 2026-11-29T01:38:19Z, exit code 0, 147 s
+
+============================= test session starts =============================
+platform win32 -- Python 3.11.0, pytest-8.4.2, pluggy-1.6.0 -- ~\AppData\Local\Programs\Python\Python311\python.exe
+metadata: {'Python': '3.11.0', 'Platform': 'Windows-10-10.0.26300-SP0', 'Packages': {'pytest': '8.4.2', 'pluggy': '1.6.0'}, 'Plugins': {'allure-pytest': '2.15.3', 'anyio': '4.11.0', 'deepeval': '3.7.8', 'langsmith': '0.8.9', 'asyncio': '1.3.0', 'base-url': '2.1.0', 'html': '4.1.1', 'json-report': '1.5.0', 'metadata': '3.1.1', 'repeat': '0.9.4', 'rerunfailures': '12.0', 'timeout': '2.4.0', 'respx': '0.23.1'}, 'Target': 'azure-emulators', 'Mode': 'clean', 'Defects': 'none', 'Emulators': 'Azurite 3.38.0, Service Bus emulator 2.0.1, Cosmos DB emulator vnext-EN20261019', 'Functions host': 'azure-functions/python:4.1055.300-9-python3.12', 'Base URL': ''}
+cloud lab: target=azure-emulators mode=clean defects=none
+rootdir: ~\OneDrive\Documents\automation\k11-tech\cloud-integration-testing-aws
+configfile: pytest.ini
+plugins: allure-pytest-2.15.3, anyio-4.11.0, deepeval-3.7.8, langsmith-0.8.9, asyncio-1.3.0, base-url-2.1.0, html-4.1.1, json-report-1.5.0, metadata-3.1.1, repeat-0.9.4, rerunfailures-12.0, timeout-2.4.0, respx-0.23.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 68 items
+
+azure_tests/test_01_deployment.py::test_every_function_is_loaded_by_the_host PASSED [  1%]
+azure_tests/test_01_deployment.py::test_each_function_has_the_expected_trigger PASSED [  2%]
+azure_tests/test_01_deployment.py::test_validator_is_triggered_by_the_intake_queue PASSED [  4%]
+azure_tests/test_01_deployment.py::test_event_grid_sends_only_inbound_csv_blob_created_events_to_intake PASSED [  5%]
+azure_tests/test_01_deployment.py::test_cosmos_containers_have_the_partition_keys_the_code_reads_by PASSED [  7%]
+azure_tests/test_01_deployment.py::test_api_key_is_configured_and_long PASSED [  8%]
+azure_tests/test_02_e2e_load.py::test_batch_record_counts_match_the_file PASSED [ 10%]
+azure_tests/test_02_e2e_load.py::test_every_valid_claim_is_in_cosmos_with_exact_values PASSED [ 11%]
+azure_tests/test_02_e2e_load.py::test_money_is_stored_as_an_exact_string_not_a_float PASSED [ 13%]
+azure_tests/test_02_e2e_load.py::test_no_invalid_claim_is_in_cosmos PASSED [ 14%]
+azure_tests/test_02_e2e_load.py::test_claims_for_the_batch_equal_loaded_count PASSED [ 16%]
+azure_tests/test_02_e2e_load.py::test_load_date_is_today_utc PASSED      [ 17%]
+azure_tests/test_03_api.py::test_get_claim_returns_what_is_in_cosmos PASSED [ 19%]
+azure_tests/test_03_api.py::test_get_claim_returns_only_public_fields_no_phi PASSED [ 20%]
+azure_tests/test_03_api.py::test_missing_api_key_is_401 PASSED           [ 22%]
+azure_tests/test_03_api.py::test_wrong_api_key_is_401 PASSED             [ 23%]
+azure_tests/test_03_api.py::test_unknown_claim_is_404 PASSED             [ 25%]
+azure_tests/test_03_api.py::test_rejected_claim_is_not_served PASSED     [ 26%]
+azure_tests/test_03_api.py::test_get_batch_counts_agree_with_cosmos PASSED [ 27%]
+azure_tests/test_04_rejects_and_topic.py::test_each_invalid_row_is_on_the_rejects_queue_with_its_reason PASSED [ 29%]
+azure_tests/test_04_rejects_and_topic.py::test_reject_messages_carry_no_phi PASSED [ 30%]
+azure_tests/test_04_rejects_and_topic.py::test_exactly_one_load_complete_message_per_batch PASSED [ 32%]
+azure_tests/test_04_rejects_and_topic.py::test_load_complete_counts_are_right PASSED [ 33%]
+azure_tests/test_04_rejects_and_topic.py::test_load_complete_has_subject_and_batch_id_property_for_subscription_filters PASSED [ 35%]
+azure_tests/test_04_rejects_and_topic.py::test_messages_carry_the_correlation_id_as_a_message_property PASSED [ 36%]
+azure_tests/test_05_logs_and_tracing.py::test_one_search_by_correlation_id_shows_the_whole_journey PASSED [ 38%]
+azure_tests/test_05_logs_and_tracing.py::test_every_validator_log_line_for_a_batch_has_the_correlation_id PASSED [ 39%]
+azure_tests/test_05_logs_and_tracing.py::test_api_logs_the_callers_correlation_id PASSED [ 41%]
+azure_tests/test_05_logs_and_tracing.py::test_log_lines_are_json_with_level_and_function PASSED [ 42%]
+azure_tests/test_05_logs_and_tracing.py::test_log_analytics_keeps_logs_30_days_in_the_template PASSED [ 44%]
+azure_tests/test_06_idempotency.py::test_duplicate_event_does_not_change_the_data PASSED [ 45%]
+azure_tests/test_06_idempotency.py::test_same_file_uploaded_twice_is_loaded_once_although_the_etag_changed PASSED [ 47%]
+azure_tests/test_06_idempotency.py::test_corrected_file_with_new_content_is_reloaded PASSED [ 48%]
+azure_tests/test_07_poison_and_dead_letter.py::test_poison_file_lands_in_the_dead_letter_queue PASSED [ 50%]
+azure_tests/test_07_poison_and_dead_letter.py::test_dead_letter_reason_is_max_delivery_count_exceeded PASSED [ 51%]
+azure_tests/test_07_poison_and_dead_letter.py::test_poison_file_was_tried_exactly_the_agreed_number_of_times PASSED [ 52%]
+azure_tests/test_07_poison_and_dead_letter.py::test_file_missing_required_columns_lands_in_the_dead_letter_queue PASSED [ 54%]
+azure_tests/test_07_poison_and_dead_letter.py::test_poison_file_leaves_no_partial_data PASSED [ 55%]
+azure_tests/test_08_retry_and_timeout.py::test_transient_failure_is_retried_and_the_file_loads PASSED [ 57%]
+azure_tests/test_08_retry_and_timeout.py::test_timed_out_attempt_is_retried_and_the_file_loads_once PASSED [ 58%]
+azure_tests/test_08_retry_and_timeout.py::test_a_slow_file_that_loaded_was_not_also_dead_lettered PASSED [ 60%]
+azure_tests/test_08_retry_and_timeout.py::test_max_delivery_count_matches_the_agreed_retry_policy PASSED [ 61%]
+azure_tests/test_08_retry_and_timeout.py::test_the_message_lock_outlives_a_running_attempt PASSED [ 63%]
+azure_tests/test_08_retry_and_timeout.py::test_template_dead_letters_expired_messages_and_keeps_them_14_days PASSED [ 64%]
+azure_tests/test_09_throttling.py::test_throttled_write_is_retried_and_nothing_is_lost PASSED [ 66%]
+azure_tests/test_09_throttling.py::test_writer_fails_loudly_when_throttling_never_stops PASSED [ 67%]
+azure_tests/test_09_throttling.py::test_writer_waits_as_long_as_cosmos_says PASSED [ 69%]
+azure_tests/test_09_throttling.py::test_other_errors_are_not_retried PASSED [ 70%]
+azure_tests/test_09_throttling.py::test_sdk_throttle_retries_are_switched_on PASSED [ 72%]
+azure_tests/test_10_secrets.py::test_api_key_app_setting_is_a_key_vault_reference PASSED [ 73%]
+azure_tests/test_10_secrets.py::test_no_other_app_setting_holds_a_key_or_connection_string PASSED [ 75%]
+azure_tests/test_10_secrets.py::test_key_vault_uses_rbac_and_soft_delete PASSED [ 76%]
+azure_tests/test_10_secrets.py::test_source_code_and_template_have_no_secret_literals PASSED [ 77%]
+azure_tests/test_10_secrets.py::test_the_deployed_api_key_is_not_written_anywhere_in_the_repository PASSED [ 79%]
+azure_tests/test_10_secrets.py::test_the_secret_value_never_appears_in_logs PASSED [ 80%]
+azure_tests/test_11_phi_in_logs.py::test_no_member_name_or_date_of_birth_in_any_log PASSED [ 82%]
+azure_tests/test_11_phi_in_logs.py::test_rejected_rows_are_logged_without_phi PASSED [ 83%]
+azure_tests/test_11_phi_in_logs.py::test_no_ssn_like_pattern_in_logs PASSED [ 85%]
+azure_tests/test_11_phi_in_logs.py::test_load_complete_message_has_no_phi PASSED [ 86%]
+azure_tests/test_12_rbac_least_privilege.py::test_no_owner_contributor_or_user_access_admin PASSED [ 88%]
+azure_tests/test_12_rbac_least_privilege.py::test_only_data_plane_roles_from_the_allow_list PASSED [ 89%]
+azure_tests/test_12_rbac_least_privilege.py::test_every_role_assignment_is_scoped_to_one_resource PASSED [ 91%]
+azure_tests/test_12_rbac_least_privilege.py::test_cosmos_data_access_is_scoped_to_the_one_database PASSED [ 92%]
+azure_tests/test_12_rbac_least_privilege.py::test_local_keys_are_switched_off_everywhere PASSED [ 94%]
+azure_tests/test_12_rbac_least_privilege.py::test_function_app_uses_a_managed_identity_and_https_only PASSED [ 95%]
+azure_tests/test_13_nightly_summary.py::test_timer_runs_at_six_utc_every_day PASSED [ 97%]
+azure_tests/test_13_nightly_summary.py::test_rerun_route_needs_a_function_key PASSED [ 98%]
+azure_tests/test_13_nightly_summary.py::test_summary_reconciles_with_cosmos_and_the_batch_records PASSED [100%]Running teardown with pytest sessionfinish...
+
+
+- generated xml file: ~\OneDrive\Documents\automation\k11-tech\cloud-integration-testing-aws\results\azure\sample\runs\clean\junit.xml -
+- Generated html report: results/azure/sample/runs/clean/report.html -
+======================= 68 passed in 137.46s (0:02:17) ========================

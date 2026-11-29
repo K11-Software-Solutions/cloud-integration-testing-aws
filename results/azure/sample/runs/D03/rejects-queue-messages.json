@@ -1,0 +1,164 @@
+[
+  {
+    "body": {
+      "batch_id": "0960b8-e2e",
+      "correlation_id": "corr-e4bc8c271e284683baa4160fa0383f19",
+      "row_number": 4,
+      "claim_id": "CLM-38058317",
+      "reasons": [
+        "UNKNOWN_PLACE_OF_SERVICE"
+      ]
+    },
+    "attributes": {
+      "subject": null,
+      "correlation_id": "corr-e4bc8c271e284683baa4160fa0383f19",
+      "delivery_count": 0,
+      "application_properties": {},
+      "dead_letter_reason": null
+    }
+  },
+  {
+    "body": {
+      "batch_id": "0960b8-e2e",
+      "correlation_id": "corr-e4bc8c271e284683baa4160fa0383f19",
+      "row_number": 5,
+      "claim_id": "CLM-63427335",
+      "reasons": [
+        "PAID_AMOUNT_MORE_THAN_2_DECIMALS"
+      ]
+    },
+    "attributes": {
+      "subject": null,
+      "correlation_id": "corr-e4bc8c271e284683baa4160fa0383f19",
+      "delivery_count": 0,
+      "application_properties": {},
+      "dead_letter_reason": null
+    }
+  },
+  {
+    "body": {
+      "batch_id": "0960b8-e2e",
+      "correlation_id": "corr-e4bc8c271e284683baa4160fa0383f19",
+      "row_number": 8,
+      "claim_id": "CLM-15649622",
+      "reasons": [
+        "INVALID_MEMBER_ID"
+      ]
+    },
+    "attributes": {
+      "subject": null,
+      "correlation_id": "corr-e4bc8c271e284683baa4160fa0383f19",
+      "delivery_count": 0,
+      "application_properties": {},
+      "dead_letter_reason": null
+    }
+  },
+  {
+    "body": {
+      "batch_id": "0960b8-e2e",
+      "correlation_id": "corr-e4bc8c271e284683baa4160fa0383f19",
+      "row_number": 12,
+      "claim_id": "CLM-13065970",
+      "reasons": [
+        "INVALID_PROVIDER_ID"
+      ]
+    },
+    "attributes": {
+      "subject": null,
+      "correlation_id": "corr-e4bc8c271e284683baa4160fa0383f19",
+      "delivery_count": 0,
+      "application_properties": {},
+      "dead_letter_reason": null
+    }
+  },
+  {
+    "body": {
+      "batch_id": "0960b8-e2e",
+      "correlation_id": "corr-e4bc8c271e284683baa4160fa0383f19",
+      "row_number": 25,
+      "claim_id": "CLM-54253336",
+      "reasons": [
+        "PAID_AMOUNT_OUT_OF_RANGE"
+      ]
+    },
+    "attributes": {
+      "subject": null,
+      "correlation_id": "corr-e4bc8c271e284683baa4160fa0383f19",
+      "delivery_count": 0,
+      "application_properties": {},
+      "dead_letter_reason": null
+    }
+  },
+  {
+    "body": {
+      "batch_id": "0960b8-e2e",
+      "correlation_id": "corr-e4bc8c271e284683baa4160fa0383f19",
+      "row_number": 26,
+      "claim_id": "CLM-51636937",
+      "reasons": [
+        "SERVICE_DATE_IN_FUTURE"
+      ]
+    },
+    "attributes": {
+      "subject": null,
+      "correlation_id": "corr-e4bc8c271e284683baa4160fa0383f19",
+      "delivery_count": 0,
+      "application_properties": {},
+      "dead_letter_reason": null
+    }
+  },
+  {
+    "body": {
+      "batch_id": "0960b8-duplicate-event",
+      "correlation_id": "corr-d00a81c6a3ce4b679a24e8184f307e93",
+      "row_number": 7,
+      "claim_id": "CLM-28538325",
+      "reasons": [
+        "INVALID_MEMBER_ID"
+      ]
+    },
+    "attributes": {
+      "subject": null,
+      "correlation_id": "corr-d00a81c6a3ce4b679a24e8184f307e93",
+      "delivery_count": 0,
+      "application_properties": {},
+      "dead_letter_reason": null
+    }
+  },
+  {
+    "body": {
+      "batch_id": "0960b8-duplicate-event",
+      "correlation_id": "corr-d00a81c6a3ce4b679a24e8184f307e93",
+      "row_number": 8,
+      "claim_id": "CLM-12590993",
+      "reasons": [
+        "UNKNOWN_PLACE_OF_SERVICE"
+      ]
+    },
+    "attributes": {
+      "subject": null,
+      "correlation_id": "corr-d00a81c6a3ce4b679a24e8184f307e93",
+      "delivery_count": 0,
+      "application_properties": {},
+      "dead_letter_reason": null
+    }
+  },
+  {
+    "body": {
+      "batch_id": "0960b8-same-file-twice",
+      "correlation_id": "corr-a24bf667e4a844138017d3ca968b6152",
+      "row_number": 7,
+      "claim_id": "CLM-79180753",
+      "reasons": [
+        "INVALID_MEMBER_ID"
+      ]
+    },
+    "attributes": {
+      "subject": null,
+      "correlation_id": "corr-a24bf667e4a844138017d3ca968b6152",
+      "delivery_count": 0,
+      "application_properties": {},
+      "dead_letter_reason": null
+    }
+  }
+]

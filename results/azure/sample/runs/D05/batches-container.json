@@ -1,0 +1,91 @@
+[
+  {
+    "id": "fb87b8-correction",
+    "batch_id": "fb87b8-correction",
+    "fingerprint": "7b05a0a8d8db7ff344ec67814698e4ad5302f6b76ef5ff0e336e4fdb58a25273",
+    "status": "COMPLETE",
+    "correlation_id": "corr-33bea6ba8ace4fd9878ba8c6e4851d59",
+    "blob_etag": "0x26EEC54AE9DA0A0",
+    "lease_until": 0,
+    "owner": "fa128f77-f31e-473b-8ecb-b811c0740281",
+    "received": 4,
+    "loaded": 4,
+    "rejected": 0
+  },
+  {
+    "id": "fb87b8-duplicate-event",
+    "batch_id": "fb87b8-duplicate-event",
+    "fingerprint": "fbe919c063c3ea1b913b26e12a3a109aef8229a0c1f7dba149a26d1dd0b2028f",
+    "status": "COMPLETE",
+    "correlation_id": "corr-4b6528af5a094dfeb354a026136c8952",
+    "blob_etag": "0x23C969BFF54DB20",
+    "lease_until": 0,
+    "owner": "fa3fec7d-1e5e-433d-9bd4-61dd32307bb9",
+    "received": 8,
+    "loaded": 6,
+    "rejected": 2
+  },
+  {
+    "id": "fb87b8-e2e",
+    "batch_id": "fb87b8-e2e",
+    "fingerprint": "d3722bd39713644e7eb76b8a3b68f2a9afdcd43006a561a8555f2cbb3fd759dd",
+    "status": "COMPLETE",
+    "correlation_id": "corr-5817429da3cd45d183e241923b0a0559",
+    "blob_etag": "0x200AED258CD03E0",
+    "lease_until": 0,
+    "owner": "c4b80ab6-c57e-4f10-98f8-5953ee106cd8",
+    "received": 26,
+    "loaded": 20,
+    "rejected": 6
+  },
+  {
+    "id": "fb87b8-poison-missing-columns",
+    "batch_id": "fb87b8-poison-missing-columns",
+    "fingerprint": "5e87e00bd7774d1898a25a2eb102efa15d199ea0ed60298c109a7329931a7aa4",
+    "status": "IN_PROGRESS",
+    "lease_until": 1795918109,
+    "owner": "94907c4b-a395-43f3-89ca-a5123eea7d4a"
+  },
+  {
+    "id": "fb87b8-poison-not-utf8",
+    "batch_id": "fb87b8-poison-not-utf8",
+    "fingerprint": "5251d4ad0a11b6f32d0365d9846e1ae21119ce9dd7d84f7bc58c36816fb3ff20",
+    "status": "IN_PROGRESS",
+    "lease_until": 1795918109,
+    "owner": "d9f60fd3-f6bb-4682-a1b4-55097c3f2fdc"
+  },
+  {
+    "id": "fb87b8-same-file-twice",
+    "batch_id": "fb87b8-same-file-twice",
+    "fingerprint": "f804cc2bfba6ccaf0d69013df9b3b62b2618b42b04580646061274ad94bb87bc",
+    "status": "COMPLETE",
+    "correlation_id": "corr-a9be938b191842229478119a90da05ce",
+    "blob_etag": "0x1CDDB55B6DBCA50",
+    "lease_until": 0,
+    "owner": "9602bf7a-7ad9-416e-a30c-43d7ddbab4ae",
+    "received": 6,
+    "loaded": 5,
+    "rejected": 1
+  },
+  {
+    "id": "fb87b8-timeout-first-attempt",
+    "batch_id": "fb87b8-timeout-first-attempt",
+    "fingerprint": "6c0700eb06001becd6c29497de6d55cb18994a88169db6e4e2186c3054bb9697",
+    "status": "COMPLETE",
+    "correlation_id": "corr-b387d4cfa7fc471583b6b1250fc6448a",
+    "blob_etag": "0x269318D9B4608E0",
+    "lease_until": 0,
+    "owner": "6c8b23b2-a713-4cfa-8a55-07ae226a02ec",
+    "received": 4,
+    "loaded": 4,
+    "rejected": 0
+  },
+  {
+    "id": "fb87b8-transient-failure",
+    "batch_id": "fb87b8-transient-failure",
+    "fingerprint": "40ba21ac3ba4c4c98f7485af5387f804be6c029398a8093c33c410914bf49e43",
+    "status": "IN_PROGRESS",
+    "lease_until": 1795918109,
+    "owner": "eed258dd-e2e3-40df-aed4-4804a424fd16"
+  }
+]
